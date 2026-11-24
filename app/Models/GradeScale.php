@@ -18,6 +18,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property int $id
  * @property SchoolLevel $level
  * @property string $name
+ * @property int|null $promotion_min_average the year's average needed to be recommended for promotion
  * @property-read Collection<int, GradeBand> $bands highest first
  */
 class GradeScale extends Model
@@ -61,6 +62,6 @@ class GradeScale extends Model
      */
     protected function casts(): array
     {
-        return ['level' => SchoolLevel::class];
+        return ['level' => SchoolLevel::class, 'promotion_min_average' => 'integer'];
     }
 }
