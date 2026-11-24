@@ -35,7 +35,20 @@
                 <form wire:submit="promote" class="flex flex-col gap-3">
                     @foreach ($this->enrolments as $enrolment)
                         <div class="grid items-center gap-3 sm:grid-cols-[1fr_10rem_10rem]" wire:key="decision-{{ $enrolment->student_id }}">
-                            <div>{{ $enrolment->student->full_name }} <flux:text size="sm" class="inline font-mono">{{ $enrolment->student->admission_number }}</flux:text></div>
+                            @php($rec = $this->recommendations[$enrolment->student_id] ?? null)
+                            <div class="min-w-0">
+                                <div>{{ $enrolment->student->full_name }} <flux:text size="sm" class="inline font-mono">{{ $enrolment->student->admission_number }}</flux:text></div>
+                                @if ($rec && $rec['average'] !== null)
+                                    <flux:text size="sm" data-test="recommendation">
+                                        {{ __('Year average :avg.', ['avg' => rtrim(rtrim(number_format($rec['average'], 1), '0'), '.')]) }}
+                                        @if ($rec['minimum'] !== null)
+                                            <span @class(['font-medium', 'text-amber-700 dark:text-amber-400' => $rec['recommended'] === 'repeat'])>
+                                                {{ $rec['recommended'] === 'repeat' ? __('Recommended to repeat (needs :n).', ['n' => $rec['minimum']]) : __('Recommended to move up.') }}
+                                            </span>
+                                        @endif
+                                    </flux:text>
+                                @endif
+                            </div>
                             <flux:select wire:model.live="decisions.{{ $enrolment->student_id }}.action">
                                 <flux:select.option value="promote">{{ __('Promote') }}</flux:select.option>
                                 <flux:select.option value="repeat">{{ __('Repeat') }}</flux:select.option>
@@ -53,6 +66,15 @@
                             @endif
                         </div>
                     @endforeach
+
+                    @if ($this->overriding())
+                        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/40" data-test="override">
+                            <flux:text size="sm" class="mb-2">{{ __('Some decisions go against the recommendation. That is the head\'s call: give a short reason. It is kept in the activity log.') }}</flux:text>
+                            <flux:input wire:model="reason" :label="__('Reason')" :placeholder="__('e.g. Was ill for most of second term; doing well now')" />
+                            <flux:error name="reason" />
+                        </div>
+                    @endif
+                    <flux:error name="decisions" />
 
                     <div>
                         <flux:button type="submit" variant="primary" data-test="promote-button">{{ __('Apply to :count students', ['count' => $this->enrolments->count()]) }}</flux:button>
