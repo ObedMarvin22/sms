@@ -1630,3 +1630,21 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
 - **17:00 summary:** `homework:summary` (weekdays at 17:00) sends one push per family with
   notices on, e.g. "Kofi: Mathematics, Science". Nothing on a day with no new homework.
 - **Context panel:** the teacher's "About {child}" panel shows the child's three latest homework.
+
+## 2026-11-30 — Pickup persons (Sprint 8 step 2)
+
+- **Who may add or remove:** a guardian with **full** access to the child. Every guardian who
+  sees the child (full or limited) sees the list and is told of every change (in-app notice
+  "pickup", and a push on devices with notices on). Any full-access guardian may remove a
+  person, even one another guardian added: safety comes first.
+- **Registering:** name, Ghana phone (not the parent's own), relationship, kind (relative,
+  driver, rider, other); vehicle and plate for drivers and riders; which children; permanent
+  or from/until dates. **A photo is required for a permanent person** (photos only; private
+  disk under `pickup/{school}/`). The person stays "pending" until the parent enters the
+  6-digit code texted to the parent's own phone: 10 minutes, 5 tries, a new code on request.
+- **The PIN:** on confirmation the person gets a personal 6-digit PIN by SMS. Only its hash is
+  kept, and the app never shows it. "Send a new PIN" replaces it. Codes and PINs always go by SMS
+  (event `pickup_code`) and use the school's credit; 5 SMS-sending calls a minute per parent.
+- **Removing** takes effect at once: status "removed", the PIN hash cleared, the record kept
+  (never deleted) and logged (`pickup` log).
+- The parent app: Children → "Who can collect".

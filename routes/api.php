@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\ChildReportCardsController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
 use App\Http\Controllers\Api\V1\ParentAuthController;
+use App\Http\Controllers\Api\V1\PickupPersonsController;
 use App\Http\Controllers\Api\V1\PushSubscriptionsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -67,6 +68,15 @@ Route::domain('{school}.'.config('app.base_domain'))
 
                 Route::get('announcements', [AnnouncementsController::class, 'index'])->name('announcements.index');
                 Route::get('announcements/{announcement}', [AnnouncementsController::class, 'show'])->whereNumber('announcement')->name('announcements.show');
+
+                // Who may collect the children (Sprint 8). SMS-sending calls share a tight limit.
+                Route::get('pickup-persons', [PickupPersonsController::class, 'index'])->name('pickup.index');
+                Route::post('pickup-persons', [PickupPersonsController::class, 'store'])->middleware('throttle:parent-pickup')->name('pickup.store');
+                Route::post('pickup-persons/{person}/confirm', [PickupPersonsController::class, 'confirm'])->whereNumber('person')->middleware('throttle:parent-pickup')->name('pickup.confirm');
+                Route::post('pickup-persons/{person}/resend-code', [PickupPersonsController::class, 'resendCode'])->whereNumber('person')->middleware('throttle:parent-pickup')->name('pickup.resend-code');
+                Route::post('pickup-persons/{person}/resend-pin', [PickupPersonsController::class, 'resendPin'])->whereNumber('person')->middleware('throttle:parent-pickup')->name('pickup.resend-pin');
+                Route::delete('pickup-persons/{person}', [PickupPersonsController::class, 'destroy'])->whereNumber('person')->name('pickup.destroy');
+                Route::get('pickup-persons/{person}/photo', [PickupPersonsController::class, 'photo'])->whereNumber('person')->name('pickup.photo');
 
                 // Web push on this phone (Sprint 7): the browser's push subscription.
                 Route::post('push-subscriptions', [PushSubscriptionsController::class, 'store'])->name('push.store');

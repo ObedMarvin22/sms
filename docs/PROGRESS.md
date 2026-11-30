@@ -295,7 +295,7 @@ child's house master or a head; the three parent backlog items below built in th
 
 - [x] 1. Homework: teachers set homework by class and subject (with a file); parents see it per
       child; the teacher's context panel shows it; a 17:00 push summary.
-- [ ] 2. Pickup persons: parents register them (photo, phone, relationship, vehicle), for some
+- [x] 2. Pickup persons: parents register them (photo, phone, relationship, vehicle), for some
       children, permanent or for dates; SMS confirmation code; personal PIN; removal at once;
       every guardian told of changes.
 - [ ] 3. One-time substitutes before the cut-off: a same-day code by SMS; class teacher and gate

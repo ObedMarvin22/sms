@@ -8,6 +8,7 @@ import Children from './pages/Children.vue';
 import Conversation from './pages/Conversation.vue';
 import Messages from './pages/Messages.vue';
 import News from './pages/News.vue';
+import Pickup from './pages/Pickup.vue';
 import Notifications from './pages/Notifications.vue';
 import SetPassword from './pages/SetPassword.vue';
 import SignIn from './pages/SignIn.vue';
@@ -23,6 +24,7 @@ export const router = createRouter({
         { path: '/messages', name: 'messages', component: Messages },
         { path: '/messages/:id(\\d+)', name: 'conversation', component: Conversation, props: (route) => ({ id: Number(route.params.id) }) },
         { path: '/news', name: 'news', component: News },
+        { path: '/pickup', name: 'pickup', component: Pickup },
         { path: '/news/:id(\\d+)', name: 'announcement', component: Announcement, props: (route) => ({ id: Number(route.params.id) }) },
         { path: '/notifications', name: 'notifications', component: Notifications },
         { path: '/account', name: 'account', component: Account },
