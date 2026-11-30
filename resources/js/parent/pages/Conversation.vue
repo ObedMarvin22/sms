@@ -24,6 +24,24 @@ const sending = ref(false);
 const sendError = ref(null);
 
 
+// Report the conversation to the school (safeguarding): a reason, then sent.
+const reporting = ref(false);
+const reportReason = ref('');
+const reportError = ref(null);
+const reported = ref(false);
+
+async function sendReport() {
+    reportError.value = null;
+    try {
+        await api(`messages/${props.id}/report`, { method: 'POST', body: { reason: reportReason.value } });
+        reported.value = true;
+        reporting.value = false;
+        reportReason.value = '';
+    } catch (e) {
+        reportError.value = e.field('reason') ?? e.message;
+    }
+}
+
 const lastId = computed(() => messages.value.at(-1)?.id ?? 0);
 const lastMine = computed(() => [...messages.value].reverse().find((m) => m.from_me)?.id ?? null);
 
@@ -163,9 +181,23 @@ onBeforeUnmount(() => {
                     <p class="text-sm text-muted">About {{ thread.child.name }}</p>
                 </div>
             </header>
-            <p v-if="expectation" class="mt-3 flex items-center gap-2 text-sm text-muted">
-                <Icon name="clock" size="size-4" class="shrink-0" /> {{ expectation }}
-            </p>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+                <p v-if="expectation" class="flex items-center gap-2"><Icon name="clock" size="size-4" class="shrink-0" /> {{ expectation }}</p>
+                <button v-if="!reporting && !reported" type="button" class="press inline-flex items-center gap-1 font-bold" data-test="report" @click="reporting = true">
+                    <Icon name="flag" size="size-4" /> Report
+                </button>
+            </div>
+            <p v-if="reported" class="mt-3 rounded-xl bg-surface p-3 text-sm ring-1 ring-line" role="status">Thank you. The head or an administrator will look into it. The teacher is not told that you reported it.</p>
+            <form v-if="reporting" class="mt-3 rounded-2xl bg-surface p-4 ring-1 ring-line" @submit.prevent="sendReport">
+                <label for="report-reason" class="font-bold">What is wrong?</label>
+                <p class="text-sm text-muted">The head or an administrator will read the conversation and decide what to do.</p>
+                <textarea id="report-reason" v-model="reportReason" rows="3" maxlength="1000" class="mt-2 w-full rounded-xl bg-paper px-3 py-2 ring-1 ring-line outline-none focus:ring-2 focus:ring-school"></textarea>
+                <p v-if="reportError" class="mt-1 text-sm text-absent" role="alert">{{ reportError }}</p>
+                <div class="mt-2 flex justify-end gap-2">
+                    <button type="button" class="press rounded-lg px-3 py-2 text-sm font-bold text-muted" @click="reporting = false">Cancel</button>
+                    <button type="submit" class="press rounded-lg bg-absent px-3 py-2 text-sm font-bold text-white">Send report</button>
+                </div>
+            </form>
 
             <ol class="mt-5 flex flex-col pb-4" aria-live="polite" data-test="messages">
                 <li v-if="messages.length === 0" class="rounded-2xl bg-surface p-5 text-center text-sm text-muted ring-1 ring-line">

@@ -57,6 +57,8 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('messages', [ChatController::class, 'index'])->name('messages.index');
                 Route::get('messages/{thread}', [ChatController::class, 'show'])->whereNumber('thread')->name('messages.show');
                 Route::get('messages/{thread}/attachments/{message}', [ChatController::class, 'attachment'])->whereNumber(['thread', 'message'])->name('messages.attachment');
+                Route::post('messages/{thread}/report', [ChatController::class, 'report'])->whereNumber('thread')
+                    ->middleware('throttle:parent-chat')->name('messages.report');
                 Route::post('messages/{thread}', [ChatController::class, 'send'])->whereNumber('thread')
                     ->middleware('throttle:parent-chat')->name('messages.send');
 

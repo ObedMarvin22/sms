@@ -6,6 +6,7 @@ use App\Actions\Chat\ChatRules;
 use App\Actions\Chat\ListChatThreads;
 use App\Actions\Chat\MarkChatThreadRead;
 use App\Actions\Chat\OpenChatThread;
+use App\Actions\Chat\ReportChatThread;
 use App\Actions\Chat\SendChatMessage;
 use App\Actions\ParentApp\FindParentChild;
 use App\Enums\ChatSide;
@@ -117,6 +118,17 @@ class ChatController extends ParentController
         $message = $send->handle($chat, $request->user() ?? abort(403), (string) $request->input('body', ''), $file instanceof UploadedFile ? $file : null);
 
         return (new ChatMessageResource($message))->response()->setStatusCode(201);
+    }
+
+    /**
+     * The parent reports the conversation (safeguarding). The teacher is not told.
+     */
+    public function report(Request $request, int $thread, ReportChatThread $report): JsonResponse
+    {
+        $chat = $this->thread($request, $thread);
+        $report->handle($chat, $request->user() ?? abort(403), (string) $request->input('reason', ''));
+
+        return response()->json(['data' => ['reported' => true]], 201);
     }
 
     /**

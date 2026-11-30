@@ -31,6 +31,7 @@ final class StaffNavigation
             new NavItem('Staff', 'users', 'staff.index', PermissionKey::StaffManage, 'People'),
 
             new NavItem('Messages', 'chat-bubble-left-right', 'messages.index', PermissionKey::MessagesParents, 'Parents'),
+            new NavItem('Message review', 'shield-check', 'messages.review', PermissionKey::AuditView, 'Parents'),
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
 
             new NavItem('Register', 'check-circle', 'attendance.register', PermissionKey::AttendanceTake, 'Attendance'),
@@ -60,6 +61,7 @@ final class StaffNavigation
             new NavItem('Class subjects', 'table-cells', 'class-subjects.index', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Assessment', 'chart-pie', 'assessment.schemes', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Grading', 'academic-cap', 'grading.scales', PermissionKey::SettingsManage, 'School setup'),
+            new NavItem('Message settings', 'chat-bubble-left-ellipsis', 'settings.messages', PermissionKey::SettingsManage, 'School setup'),
         ]);
     }
 

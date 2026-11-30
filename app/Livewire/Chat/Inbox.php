@@ -7,6 +7,7 @@ use App\Actions\Chat\ChatRules;
 use App\Actions\Chat\ListChatThreads;
 use App\Actions\Chat\MarkChatThreadRead;
 use App\Actions\Chat\OpenChatThread;
+use App\Actions\Chat\ReportChatThread;
 use App\Actions\Chat\SendChatMessage;
 use App\Actions\Chat\SetQuietHours;
 use App\Enums\ChatSide;
@@ -19,6 +20,7 @@ use App\Models\GuardianStudent;
 use App\Models\Staff;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\Chat\ChatContext;
 use App\Support\Chat\ChatSettings;
 use App\Support\Tenancy\CurrentSchool;
 use Flux\Flux;
@@ -47,6 +49,7 @@ use Livewire\WithFileUploads;
  * @property-read bool $isOpen
  * @property-read GuardianStudent|null $link
  * @property-read Collection<int, Student> $candidates
+ * @property-read array{term: string|null, attendance: array{present: int, total: int}|null, days: list<array{date: string, status: string, label: string}>, marks: list<array{task: string, subject: string, date: string, mark: string}>}|null $context
  */
 #[Title('Messages')]
 class Inbox extends Component
@@ -84,6 +87,11 @@ class Inbox extends Component
      * answer privately here. Worked out once, not on every poll.
      */
     public bool $canMessageClass = false;
+
+    public string $reportReason = '';
+
+    /** The child's attendance and marks beside the conversation; loaded only when shown. */
+    public bool $showContext = false;
 
     public function mount(): void
     {
@@ -277,6 +285,49 @@ class Inbox extends Component
     public function quietHoursLabel(): string
     {
         return $this->staff === null ? '' : ChatSettings::for(app(CurrentSchool::class)->require())->quietHoursFor($this->staff)->describe();
+    }
+
+    /**
+     * The open conversation's child: attendance and marks (ChatContext), when the panel is shown.
+     *
+     * @return array{term: string|null, attendance: array{present: int, total: int}|null, days: list<array{date: string, status: string, label: string}>, marks: list<array{task: string, subject: string, date: string, mark: string}>}|null
+     */
+    #[Computed]
+    public function context(): ?array
+    {
+        return ! $this->showContext || $this->selected === null || $this->staff === null
+            ? null
+            : ChatContext::for($this->selected->student, $this->staff);
+    }
+
+    public function toggleContext(): void
+    {
+        $this->showContext = ! $this->showContext;
+        unset($this->context);
+    }
+
+    public function startReport(): void
+    {
+        $this->reportReason = '';
+        $this->resetErrorBag('reason');
+        Flux::modal('report')->show();
+    }
+
+    public function report(ReportChatThread $reportChatThread): void
+    {
+        if ($this->selected === null) {
+            return;
+        }
+        try {
+            $reportChatThread->handle($this->selected, $this->user(), $this->reportReason);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        $this->reportReason = '';
+        Flux::modal('report')->close();
+        Flux::toast(variant: 'success', text: __('Reported. The head or an administrator will look into it. The parent is not told.'));
     }
 
     public function removeFile(): void

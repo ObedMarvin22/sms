@@ -103,7 +103,54 @@
                                 {{ $selected->student->currentEnrolment?->stream->full_name ?? __('Not in a class this year') }}
                             </div>
                         </div>
+                        <div class="ms-auto flex shrink-0 items-center gap-1">
+                            <flux:button size="sm" :variant="$showContext ? 'filled' : 'ghost'" icon="identification" wire:click="toggleContext" data-test="toggle-context">
+                                <span class="hidden sm:inline">{{ __('About :child', ['child' => $selected->student->first_name]) }}</span>
+                            </flux:button>
+                            <flux:dropdown align="end">
+                                <flux:button size="sm" variant="ghost" icon="ellipsis-vertical" :aria-label="__('More')" />
+                                <flux:menu>
+                                    <flux:menu.item icon="flag" wire:click="startReport" data-test="report">{{ __('Report this conversation') }}</flux:menu.item>
+                                </flux:menu>
+                            </flux:dropdown>
+                        </div>
                     </header>
+
+                    @if ($this->context)
+                        @php($context = $this->context)
+                        <div class="grid grid-cols-1 gap-4 border-b border-zinc-200 bg-zinc-50 px-4 py-3 text-sm sm:grid-cols-2 dark:border-zinc-700 dark:bg-zinc-800/40" data-test="context">
+                            <div class="min-w-0">
+                                <div class="mb-1.5 text-xs font-medium text-zinc-500">{{ __('Attendance this term') }}@if ($context['term']) ({{ $context['term'] }})@endif</div>
+                                @if ($context['attendance'] && $context['attendance']['total'] > 0)
+                                    <div class="font-medium">{{ __(':present of :total days present', $context['attendance']) }}</div>
+                                    <div class="mt-1.5 flex flex-wrap gap-1">
+                                        @foreach ($context['days'] as $day)
+                                            <span @class([
+                                                'rounded px-1.5 py-0.5 text-xs',
+                                                'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200' => $day['status'] === 'present',
+                                                'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200' => $day['status'] === 'late',
+                                                'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200' => $day['status'] === 'absent',
+                                                'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' => $day['status'] === 'excused',
+                                            ]) title="{{ $day['label'] }}">{{ $day['date'] }}: {{ $day['label'] }}</span>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <flux:text size="sm">{{ __('No registers taken yet this term.') }}</flux:text>
+                                @endif
+                            </div>
+                            <div class="min-w-0">
+                                <div class="mb-1.5 text-xs font-medium text-zinc-500">{{ __('Recent marks') }}</div>
+                                @forelse ($context['marks'] as $mark)
+                                    <div class="flex justify-between gap-2">
+                                        <span class="truncate">{{ $mark['subject'] }}: {{ $mark['task'] }} <span class="text-zinc-500">{{ $mark['date'] }}</span></span>
+                                        <span class="shrink-0 font-medium tabular-nums">{{ $mark['mark'] }}</span>
+                                    </div>
+                                @empty
+                                    <flux:text size="sm">{{ __('No marks yet this term.') }}</flux:text>
+                                @endforelse
+                            </div>
+                        </div>
+                    @endif
 
                     <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4"
                          x-data="{ atBottom: true }"
@@ -207,6 +254,21 @@
                 @endif
             </section>
         </div>
+
+        <flux:modal name="report" class="md:w-[28rem]">
+            <form wire:submit="report" class="flex flex-col gap-4">
+                <div>
+                    <flux:heading size="lg">{{ __('Report this conversation') }}</flux:heading>
+                    <flux:text>{{ __('The head or an administrator will read it and decide what to do. The parent is not told that you reported it.') }}</flux:text>
+                </div>
+                <flux:textarea wire:model="reportReason" rows="3" :label="__('What is wrong?')" maxlength="1000" data-test="report-reason" />
+                <flux:error name="reason" />
+                <div class="flex justify-end gap-2">
+                    <flux:modal.close><flux:button variant="ghost">{{ __('Cancel') }}</flux:button></flux:modal.close>
+                    <flux:button type="submit" variant="danger">{{ __('Report') }}</flux:button>
+                </div>
+            </form>
+        </flux:modal>
 
         <flux:modal name="quiet-hours" class="md:w-[28rem]">
             <form wire:submit="saveQuietHours" class="flex flex-col gap-4">
