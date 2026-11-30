@@ -273,10 +273,16 @@ days"; heads review only reported threads or after a logged complaint.
 - [x] 8. Speed (query counts for polling) and demo chat data.
 
 Done when:
-- [ ] a parent and a teacher can chat about a child, and only the right people can (tested)
-- [ ] messages can never be deleted, and every head review is logged (tested)
-- [ ] polling is cheap: the same number of queries for small and large inboxes (tested)
-- [ ] local suite green
+- [x] a parent and a teacher can chat about a child, and only the right people can (tested; both apps checked in the browser)
+- [x] messages can never be deleted, and every head review is logged (tested; the review screen is not browser-checked, heads need two-factor)
+- [x] polling is cheap: the same number of queries for small and large inboxes (tested)
+- [x] local suite green; GitHub CI not checked from here (no `gh`)
+
+**Sprint 7 done (2026-11-30). STOP for review.** Not checked in the browser: Message review and
+Message settings (heads and administrators; heads need two-factor), and a real push arriving on
+a phone (needs VAPID keys on the server and an https site; the embedded browser blocks
+notifications). Deferred: homework in the teacher's context panel (Sprint 8); WhatsApp as the
+urgent fallback (Phase 3); a staff-side badge for unread messages in the sidebar.
 
 - [ ] Sprint 8 — pickup, homework, boarding. **STOP for review.**
 - [ ] Sprint 9 — finance reports and dry run. **STOP for review.**
