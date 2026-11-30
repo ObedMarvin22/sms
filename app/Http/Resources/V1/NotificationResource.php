@@ -5,6 +5,7 @@ namespace App\Http\Resources\V1;
 use App\Models\Notification;
 use App\Notifications\AnnouncementPosted;
 use App\Notifications\PaymentReceived;
+use App\Notifications\PickupPersonChanged;
 use App\Notifications\ReportCardPublished;
 use App\Notifications\StudentAbsent;
 use Illuminate\Http\Request;
@@ -32,6 +33,7 @@ class NotificationResource extends JsonResource
                 PaymentReceived::class => 'payment',
                 AnnouncementPosted::class => 'announcement',
                 ReportCardPublished::class => 'report_card',
+                PickupPersonChanged::class => 'pickup',
                 default => 'notice',
             },
             'message' => $data['message'] ?? '',

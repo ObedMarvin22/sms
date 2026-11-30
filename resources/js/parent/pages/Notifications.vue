@@ -20,6 +20,7 @@ const kinds = {
     payment: { icon: 'check', tone: 'bg-present-soft text-present' },
     announcement: { icon: 'megaphone', tone: 'bg-paper text-ink' },
     notice: { icon: 'bell', tone: 'bg-paper text-ink' },
+    pickup: { icon: 'user', tone: 'bg-late-soft text-late' },
 };
 
 async function load(more = false) {
@@ -47,6 +48,12 @@ async function open(notice) {
     }
     if (notice.kind === 'report_card' && notice.student_id) {
         router.push({ name: 'child', params: { id: notice.student_id }, query: { tab: 'results' } });
+        return;
+    }
+    if (notice.kind === 'pickup') {
+        markRead(notice);
+        router.push({ name: 'pickup' });
+
         return;
     }
     if (notice.kind === 'absence' && notice.student_id) {

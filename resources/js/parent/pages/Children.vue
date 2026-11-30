@@ -93,6 +93,15 @@ watch(() => session.refreshes, load);
 
         <p v-if="children?.length && owing > 0" class="mt-3 px-1 text-sm text-muted">Open a child to see their fees or pay online.</p>
 
+        <RouterLink v-if="children?.length" :to="{ name: 'pickup' }" class="press mt-6 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line hover:bg-paper/60" data-test="pickup-link">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-ink"><Icon name="user" /></span>
+            <span class="flex-1">
+                <span class="block font-bold">Who can collect</span>
+                <span class="text-sm text-muted">Relatives, drivers and riders you trust to pick your children up</span>
+            </span>
+            <Icon name="chevron" size="size-4" class="text-faint" />
+        </RouterLink>
+
         <div v-if="session.installPrompt" class="mt-6 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line">
             <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-ink"><Icon name="install" /></span>
             <p class="flex-1 text-sm">Add the app to your home screen to open it in one tap.</p>
