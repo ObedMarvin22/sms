@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import { api } from '../api.js';
 import { session } from '../session.js';
 import { longDate } from '../format.js';
@@ -12,6 +13,27 @@ const props = defineProps({ id: { type: Number, required: true } });
 const item = ref(null);
 const error = ref(null);
 const gone = ref(false);
+const router = useRouter();
+const opening = ref(null);
+const replyError = ref(null);
+
+// A class teacher's notice is one-way: replies go to a private conversation with them.
+async function reply(option) {
+    replyError.value = null;
+    const draft = { draft: `About "${item.value.title}": ` };
+    if (option.thread_id) {
+        return router.push({ name: 'conversation', params: { id: option.thread_id }, query: draft });
+    }
+    opening.value = option.child_id;
+    try {
+        const thread = (await api(`children/${option.child_id}/teachers/${option.teacher_id}/thread`, { method: 'POST' })).data;
+        router.push({ name: 'conversation', params: { id: thread.id }, query: draft });
+    } catch (e) {
+        replyError.value = e.message;
+    } finally {
+        opening.value = null;
+    }
+}
 
 async function load() {
     item.value = null;
@@ -50,6 +72,23 @@ watch(() => props.id, load);
             </p>
             <!-- Plain text with line breaks kept; never rendered as HTML. -->
             <p class="mt-4 max-w-prose leading-relaxed whitespace-pre-line">{{ item.body }}</p>
+
+            <div v-if="item.reply_to?.length" class="mt-5 border-t border-line pt-4" data-test="reply-privately">
+                <p class="text-sm text-muted">Questions about this? Only you and the teacher see your reply.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button
+                        v-for="option in item.reply_to"
+                        :key="option.child_id"
+                        class="press inline-flex items-center gap-2 rounded-xl bg-school px-4 py-2.5 text-sm font-bold text-school-text disabled:opacity-60"
+                        :disabled="opening !== null"
+                        @click="reply(option)"
+                    >
+                        <Icon name="chat" size="size-4.5" />
+                        {{ opening === option.child_id ? 'Opening…' : `Reply privately to ${option.teacher_name}` }}<template v-if="item.reply_to.length > 1"> about {{ option.child_name }}</template>
+                    </button>
+                </div>
+                <p v-if="replyError" class="mt-2 text-sm text-absent" role="alert">{{ replyError }}</p>
+            </div>
         </article>
     </section>
 </template>

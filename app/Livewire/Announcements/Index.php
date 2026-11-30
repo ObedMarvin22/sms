@@ -24,6 +24,8 @@ use Livewire\WithPagination;
 
 /**
  * Announcements to parents: the list with how many families opened each, and sending a new one.
+ *
+ * @property-read Collection<int, Stream> $streams
  */
 #[Title('Announcements')]
 class Index extends Component
@@ -36,6 +38,14 @@ class Index extends Component
     public function mount(): void
     {
         $this->authorize(PermissionKey::AnnouncementsSend->value);
+
+        // From Messages → "Message the class": open the form, with the class chosen if there is one.
+        if (request()->boolean('new') && $this->streams->isNotEmpty()) {
+            $this->startCreate();
+            if (! $this->canSendToSchool() && $this->streams->count() === 1) {
+                $this->form['stream_ids'] = [(string) $this->streams->sole()->id];
+            }
+        }
     }
 
     private function user(): User
