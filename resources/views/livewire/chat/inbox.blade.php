@@ -16,6 +16,22 @@
         <div>
             <flux:heading size="xl">{{ __('Messages') }}</flux:heading>
             <flux:text>{{ __('Private conversations with the families of the children you teach. Messages are kept by the school and cannot be deleted.') }}</flux:text>
+            @if ($this->staff)
+                <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-500">
+                    <span class="inline-flex items-center gap-1.5" data-test="quiet-hours">
+                        <flux:icon.moon class="size-4" />
+                        {{ __('Quiet hours: :hours', ['hours' => $this->quietHoursLabel()]) }}
+                        <flux:link as="button" wire:click="editQuietHours" class="text-sm">{{ __('Change') }}</flux:link>
+                    </span>
+                    {{-- Web push for this browser (public/staff-sw.js). --}}
+                    <span wire:ignore x-data="staffPush(@js(config('webpush.vapid.public_key')), @js(csrf_token()), @js(route('push.store')))" x-show="state !== 'unsupported'" x-cloak class="inline-flex items-center gap-1.5" data-test="staff-push">
+                        <flux:icon.bell class="size-4" />
+                        <span x-text="state === 'on' ? @js(__('Notifications on in this browser')) : state === 'blocked' ? @js(__('Notifications are blocked in this browser')) : @js(__('Get a notification for new messages'))"></span>
+                        <button type="button" x-show="state === 'off'" x-on:click="turnOn" :disabled="busy" class="font-medium text-zinc-800 underline underline-offset-2 dark:text-white">{{ __('Turn on') }}</button>
+                        <button type="button" x-show="state === 'on'" x-on:click="turnOff" :disabled="busy" class="font-medium text-zinc-800 underline underline-offset-2 dark:text-white">{{ __('Turn off') }}</button>
+                    </span>
+                </div>
+            @endif
         </div>
         <div class="flex flex-wrap gap-2">
             @if ($canMessageClass)
@@ -169,7 +185,11 @@
                                 <flux:button type="submit" variant="primary" icon="paper-airplane" :aria-label="__('Send')" data-test="send" />
                             </div>
                             <flux:error name="body" />
-                            <flux:text size="sm" class="mt-1 hidden sm:block">{{ __('Enter sends; Shift + Enter starts a new line.') }}</flux:text>
+                            <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                                <flux:checkbox wire:model="urgent" data-test="urgent"
+                                               :label="__('Urgent: text the parent if it is unread after :minutes minutes', ['minutes' => $this->urgentMinutes()])" />
+                                <flux:text size="sm" class="hidden sm:block">{{ __('Enter sends; Shift + Enter starts a new line.') }}</flux:text>
+                            </div>
                         </form>
                     @else
                         <div class="border-t border-zinc-200 p-3 dark:border-zinc-700">
@@ -187,6 +207,31 @@
                 @endif
             </section>
         </div>
+
+        <flux:modal name="quiet-hours" class="md:w-[28rem]">
+            <form wire:submit="saveQuietHours" class="flex flex-col gap-4">
+                <div>
+                    <flux:heading size="lg">{{ __('Quiet hours') }}</flux:heading>
+                    <flux:text>{{ __('Parents can still write, and their messages wait in your inbox. You get no notification or email until your quiet hours end.') }}</flux:text>
+                </div>
+                <flux:radio.group wire:model.live="quiet.own">
+                    <flux:radio :value="false" :label="__('Use the school\'s quiet hours')" />
+                    <flux:radio :value="true" :label="__('Set my own')" />
+                </flux:radio.group>
+                @if ($quiet['own'])
+                    <div class="grid grid-cols-2 gap-3">
+                        <flux:input type="time" wire:model="quiet.start" :label="__('From')" />
+                        <flux:input type="time" wire:model="quiet.end" :label="__('Until')" />
+                    </div>
+                    <flux:checkbox wire:model="quiet.weekends" :label="__('Quiet all weekend')" />
+                @endif
+                <flux:error name="quiet" />
+                <div class="flex justify-end gap-2">
+                    <flux:modal.close><flux:button variant="ghost">{{ __('Cancel') }}</flux:button></flux:modal.close>
+                    <flux:button type="submit" variant="primary">{{ __('Save') }}</flux:button>
+                </div>
+            </form>
+        </flux:modal>
 
         <flux:modal name="new-conversation" class="md:w-[32rem]" wire:close="stopPicking">
             <div class="flex flex-col gap-4">

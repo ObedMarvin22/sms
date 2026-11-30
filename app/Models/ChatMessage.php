@@ -21,6 +21,8 @@ use LogicException;
  * @property string|null $attachment_name
  * @property string|null $attachment_mime
  * @property int|null $attachment_size Bytes.
+ * @property bool $urgent A teacher's urgent message: an SMS follows if it stays unread.
+ * @property CarbonImmutable|null $sms_sent_at
  * @property CarbonImmutable $created_at
  * @property-read ChatThread $thread
  */
@@ -33,11 +35,16 @@ class ChatMessage extends Model
     public const MAX_LENGTH = 2000;
 
     /** @var list<string> */
-    protected $fillable = ['chat_thread_id', 'sender', 'sent_by', 'body', 'attachment_path', 'attachment_name', 'attachment_mime', 'attachment_size'];
+    protected $fillable = ['chat_thread_id', 'sender', 'sent_by', 'body', 'attachment_path', 'attachment_name', 'attachment_mime', 'attachment_size', 'urgent'];
 
     protected static function booted(): void
     {
-        static::updating(fn () => throw new LogicException('Chat messages are never edited.'));
+        // Never edited: only the record that the urgent SMS went may be added later.
+        static::updating(function (ChatMessage $message): void {
+            if (array_keys($message->getDirty()) !== ['sms_sent_at']) {
+                throw new LogicException('Chat messages are never edited.');
+            }
+        });
         static::deleting(fn () => throw new LogicException('Chat messages are never deleted.'));
     }
 
@@ -78,6 +85,8 @@ class ChatMessage extends Model
             'sender' => ChatSide::class,
             'created_at' => 'immutable_datetime',
             'attachment_size' => 'integer',
+            'urgent' => 'boolean',
+            'sms_sent_at' => 'immutable_datetime',
         ];
     }
 }

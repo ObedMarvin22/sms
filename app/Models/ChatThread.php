@@ -21,6 +21,7 @@ use LogicException;
  * @property CarbonImmutable|null $last_message_at
  * @property int|null $guardian_read_id
  * @property int|null $staff_read_id
+ * @property int|null $staff_emailed_id The last parent message the teacher was emailed about.
  * @property CarbonImmutable $created_at
  * @property-read Student $student
  * @property-read Guardian $guardian
@@ -110,6 +111,7 @@ class ChatThread extends Model
             'last_message_at' => 'immutable_datetime',
             'guardian_read_id' => 'integer',
             'staff_read_id' => 'integer',
+            'staff_emailed_id' => 'integer',
             'created_at' => 'immutable_datetime',
         ];
     }

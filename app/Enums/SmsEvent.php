@@ -4,13 +4,15 @@ namespace App\Enums;
 
 /**
  * Why an SMS was sent. Absence and payment notices are chosen by each school (stored in its
- * settings as "sms_events"; in-app notices always go). Parent-app codes always go by SMS.
+ * settings as "sms_events"; in-app notices always go). Parent-app codes always go by SMS, and so
+ * does the follow-up to a teacher's urgent chat message (the teacher chose it).
  */
 enum SmsEvent: string
 {
     case Absence = 'absence';
     case Payment = 'payment';
     case Otp = 'otp';
+    case UrgentChat = 'urgent_chat';
 
     public function label(): string
     {
@@ -18,6 +20,7 @@ enum SmsEvent: string
             self::Absence => 'A child is marked absent',
             self::Payment => 'A payment is received',
             self::Otp => 'Parent app code',
+            self::UrgentChat => 'An urgent message from a teacher is unread',
         };
     }
 

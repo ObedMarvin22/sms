@@ -20,6 +20,7 @@
     {{-- Vue (resources/js/parent) mounts here. Only the school's public details are passed in. --}}
     <div id="app"
          data-school-name="{{ $school->name }}"
+         data-push-key="{{ config('webpush.vapid.public_key') }}"
          data-school-logo="{{ $school->logo_path ? route('school.logo') : '' }}"></div>
     <noscript>
         <p style="padding: 1rem">{{ __('The :school parent app needs JavaScript turned on.', ['school' => $school->name]) }}</p>

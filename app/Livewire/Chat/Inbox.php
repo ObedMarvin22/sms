@@ -8,6 +8,7 @@ use App\Actions\Chat\ListChatThreads;
 use App\Actions\Chat\MarkChatThreadRead;
 use App\Actions\Chat\OpenChatThread;
 use App\Actions\Chat\SendChatMessage;
+use App\Actions\Chat\SetQuietHours;
 use App\Enums\ChatSide;
 use App\Enums\GuardianAccess;
 use App\Enums\PermissionKey;
@@ -18,6 +19,8 @@ use App\Models\GuardianStudent;
 use App\Models\Staff;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\Chat\ChatSettings;
+use App\Support\Tenancy\CurrentSchool;
 use Flux\Flux;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\View\View;
@@ -62,6 +65,12 @@ class Inbox extends Component
 
     /** A photo or PDF to send with the next message (checked by ChatAttachment). */
     public ?TemporaryUploadedFile $file = null;
+
+    /** Urgent: if the parent has not read it within the school's delay, they get one SMS. */
+    public bool $urgent = false;
+
+    /** @var array{own: bool, start: string, end: string, weekends: bool} The quiet hours form. */
+    public array $quiet = ['own' => false, 'start' => '18:00', 'end' => '07:00', 'weekends' => true];
 
     public int $limit = self::PAGE;
 
@@ -213,7 +222,7 @@ class Inbox extends Component
         }
 
         try {
-            $sendChatMessage->handle($this->selected, $this->user(), $this->body, $this->file);
+            $sendChatMessage->handle($this->selected, $this->user(), $this->body, $this->file, $this->urgent);
         } catch (ValidationException $e) {
             $this->setErrorBag($e->validator->errors());
 
@@ -222,7 +231,52 @@ class Inbox extends Component
 
         $this->body = '';
         $this->file = null;
+        $this->urgent = false;
         unset($this->threads, $this->selected, $this->messages, $this->hasEarlier);
+    }
+
+    /**
+     * The urgent SMS delay, for the tick's label.
+     */
+    public function urgentMinutes(): int
+    {
+        return ChatSettings::for(app(CurrentSchool::class)->require())->urgentSmsMinutes();
+    }
+
+    public function editQuietHours(): void
+    {
+        if ($this->staff === null) {
+            return;
+        }
+        $hours = ChatSettings::for(app(CurrentSchool::class)->require())->quietHoursFor($this->staff)->toArray();
+        $this->quiet = ['own' => $this->staff->chat_quiet_hours !== null, ...$hours];
+        $this->resetErrorBag('quiet');
+        Flux::modal('quiet-hours')->show();
+    }
+
+    public function saveQuietHours(SetQuietHours $setQuietHours): void
+    {
+        if ($this->staff === null) {
+            return;
+        }
+        try {
+            $setQuietHours->handle($this->staff, $this->quiet['own'] ? $this->quiet : null);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        unset($this->staff);
+        Flux::modal('quiet-hours')->close();
+        Flux::toast(variant: 'success', text: __('Quiet hours saved.'));
+    }
+
+    /**
+     * "18:00–07:00 and weekends", for the header.
+     */
+    public function quietHoursLabel(): string
+    {
+        return $this->staff === null ? '' : ChatSettings::for(app(CurrentSchool::class)->require())->quietHoursFor($this->staff)->describe();
     }
 
     public function removeFile(): void

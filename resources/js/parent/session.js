@@ -28,6 +28,8 @@ export const session = reactive({
     school: {
         name: mount?.dataset.schoolName ?? '',
         logo: mount?.dataset.schoolLogo || null,
+        // The school's public web push key (VAPID); empty when push is not set up.
+        pushKey: mount?.dataset.pushKey || '',
     },
 });
 

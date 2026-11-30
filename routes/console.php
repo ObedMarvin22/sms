@@ -41,3 +41,8 @@ Schedule::command('backup:clean')
     ->withoutOverlapping();
 Schedule::command('backup:monitor')
     ->dailyAt('03:30');
+
+// Chat follow-ups (FollowUpChats): teachers' "unread for an hour" emails and urgent-message SMS.
+Schedule::command('chat:follow-up')
+    ->everyFiveMinutes()
+    ->withoutOverlapping();
