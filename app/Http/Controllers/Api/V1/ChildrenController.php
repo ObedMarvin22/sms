@@ -18,8 +18,9 @@ class ChildrenController extends ParentController
     public function show(Request $request, int $student, FindParentChild $find, ListParentChildren $children): ChildResource
     {
         $guardian = $this->guardian($request);
-        $find->handle($guardian, $student);
+        $link = $find->handle($guardian, $student);
 
-        return new ChildResource($children->handle($guardian, $student)[0]);
+        return (new ChildResource($children->handle($guardian, $student)[0]))
+            ->additional(['homework_new' => ChildHomeworkController::unseen($link)]);
     }
 }

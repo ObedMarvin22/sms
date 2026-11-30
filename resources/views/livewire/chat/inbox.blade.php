@@ -149,6 +149,14 @@
                                     <flux:text size="sm">{{ __('No marks yet this term.') }}</flux:text>
                                 @endforelse
                             </div>
+                            @if ($context['homework'] !== [])
+                                <div class="min-w-0 sm:col-span-2">
+                                    <div class="mb-1.5 text-xs font-medium text-zinc-500">{{ __('Latest homework') }}</div>
+                                    @foreach ($context['homework'] as $homework)
+                                        <div class="truncate">{{ $homework['subject'] }}: {{ $homework['title'] }}@if ($homework['due']) <span class="text-zinc-500">{{ __('due :date', ['date' => $homework['due']]) }}</span>@endif</div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     @endif
 

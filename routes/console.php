@@ -46,3 +46,9 @@ Schedule::command('backup:monitor')
 Schedule::command('chat:follow-up')
     ->everyFiveMinutes()
     ->withoutOverlapping();
+
+// The 17:00 homework summary push to families (SendHomeworkDigest), school days only.
+Schedule::command('homework:summary')
+    ->weekdays()
+    ->dailyAt('17:00')
+    ->withoutOverlapping();

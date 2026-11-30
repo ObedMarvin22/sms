@@ -8,6 +8,7 @@ import AttendanceMonth from '../components/AttendanceMonth.vue';
 import Crest from '../components/Crest.vue';
 import ErrorState from '../components/ErrorState.vue';
 import FeesPanel from '../components/FeesPanel.vue';
+import HomeworkPanel from '../components/HomeworkPanel.vue';
 import Icon from '../components/Icon.vue';
 import RegisterMark from '../components/RegisterMark.vue';
 import ResultsPanel from '../components/ResultsPanel.vue';
@@ -18,14 +19,18 @@ const child = ref(null);
 const month = ref(null); // this month's register summary, for the card
 const error = ref(null);
 const route = useRoute();
-// A report-card notice opens the Results tab (?tab=results).
-const tab = ref(route.query.tab === 'results' ? 'results' : 'attendance');
+// A report-card notice opens Results (?tab=results); the homework summary opens Homework.
+const tab = ref(['results', 'homework'].includes(route.query.tab) ? route.query.tab : 'attendance');
+// Homework the parent has not seen yet, for the tab's badge (cleared when the tab is opened).
+const homeworkNew = ref(0);
+const tabs = computed(() => ['attendance', 'homework', 'results', ...(child.value?.sees_fees ? ['fees'] : [])]);
 
 async function load() {
     error.value = null;
     try {
         const [found, register] = await Promise.all([api(`children/${props.id}`), api(`children/${props.id}/attendance?month=${thisMonth()}`)]);
         child.value = found.data;
+        homeworkNew.value = found.homework_new ?? 0;
         month.value = register.data;
     } catch (e) {
         error.value = e.status === 404 ? 'This child is not on your account.' : e.message;
@@ -96,9 +101,9 @@ watch(() => session.refreshes, load);
             </article>
 
             <div class="space-y-5">
-            <div class="grid rounded-xl bg-line/60 p-1 text-sm font-bold" :class="child.sees_fees ? 'grid-cols-3' : 'grid-cols-2'" role="tablist">
+            <div class="grid rounded-xl bg-line/60 p-1 text-sm font-bold" :class="tabs.length === 4 ? 'grid-cols-4' : 'grid-cols-3'" role="tablist">
                 <button
-                    v-for="name in child.sees_fees ? ['attendance', 'results', 'fees'] : ['attendance', 'results']"
+                    v-for="name in tabs"
                     :key="name"
                     role="tab"
                     :aria-selected="tab === name"
@@ -106,11 +111,12 @@ watch(() => session.refreshes, load);
                     :class="tab === name ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]' : 'text-muted'"
                     @click="tab = name"
                 >
-                    {{ name }}
+                    {{ name }}<span v-if="name === 'homework' && homeworkNew > 0" class="ml-1 rounded-full bg-absent px-1.5 text-[11px] leading-5 text-white">{{ homeworkNew }}<span class="sr-only"> new</span></span>
                 </button>
             </div>
 
             <AttendanceMonth v-if="tab === 'attendance'" :key="`a${child.id}`" :child-id="child.id" />
+            <HomeworkPanel v-else-if="tab === 'homework'" :key="`h${child.id}`" :child-id="child.id" @seen="homeworkNew = 0" />
             <ResultsPanel v-else-if="tab === 'results'" :key="`r${child.id}`" :child-id="child.id" />
             <FeesPanel v-else-if="child.sees_fees" :key="`f${child.id}`" :child-id="child.id" />
             </div>

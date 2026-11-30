@@ -49,7 +49,7 @@ use Livewire\WithFileUploads;
  * @property-read bool $isOpen
  * @property-read GuardianStudent|null $link
  * @property-read Collection<int, Student> $candidates
- * @property-read array{term: string|null, attendance: array{present: int, total: int}|null, days: list<array{date: string, status: string, label: string}>, marks: list<array{task: string, subject: string, date: string, mark: string}>}|null $context
+ * @property-read array{term: string|null, attendance: array{present: int, total: int}|null, days: list<array{date: string, status: string, label: string}>, marks: list<array{task: string, subject: string, date: string, mark: string}>, homework: list<array{title: string, subject: string, due: string|null}>}|null $context
  */
 #[Title('Messages')]
 class Inbox extends Component
@@ -290,7 +290,7 @@ class Inbox extends Component
     /**
      * The open conversation's child: attendance and marks (ChatContext), when the panel is shown.
      *
-     * @return array{term: string|null, attendance: array{present: int, total: int}|null, days: list<array{date: string, status: string, label: string}>, marks: list<array{task: string, subject: string, date: string, mark: string}>}|null
+     * @return array{term: string|null, attendance: array{present: int, total: int}|null, days: list<array{date: string, status: string, label: string}>, marks: list<array{task: string, subject: string, date: string, mark: string}>, homework: list<array{title: string, subject: string, due: string|null}>}|null
      */
     #[Computed]
     public function context(): ?array

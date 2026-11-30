@@ -284,7 +284,38 @@ a phone (needs VAPID keys on the server and an https site; the embedded browser 
 notifications). Deferred: homework in the teacher's context panel (Sprint 8); WhatsApp as the
 urgent fallback (Phase 3); a staff-side badge for unread messages in the sidebar.
 
-- [ ] Sprint 8 — pickup, homework, boarding. **STOP for review.**
+### Sprint 8 — pickup, homework, boarding
+
+Obed (2026-11-30): build Sprint 8 with the recommended choices: 6-digit pickup PINs (resendable)
+and same-day 6-digit substitute codes; a 13:00 substitute cut-off set per school; a photo
+required for permanent pickup persons; the handover screen for gate staff (whole school) and
+class teachers (their class); release notices by push and in-app, SMS only if the school turns
+it on; homework shown with a "new" badge and a 17:00 push summary; exeats approved by the
+child's house master or a head; the three parent backlog items below built in this sprint.
+
+- [x] 1. Homework: teachers set homework by class and subject (with a file); parents see it per
+      child; the teacher's context panel shows it; a 17:00 push summary.
+- [ ] 2. Pickup persons: parents register them (photo, phone, relationship, vehicle), for some
+      children, permanent or for dates; SMS confirmation code; personal PIN; removal at once;
+      every guardian told of changes.
+- [ ] 3. One-time substitutes before the cut-off: a same-day code by SMS; class teacher and gate
+      staff alerted.
+- [ ] 4. Restrictions ("not allowed to collect"), set only by heads and administrators.
+- [ ] 5. Handover screen: today's people, photos, substitutes, restrictions; check face and PIN;
+      release logged and parents told; first pickup verified; hold when not verified.
+- [ ] 6. Boarding: houses, dormitories, beds, bed allocations, house masters.
+- [ ] 7. Exeats: parent requests, house master or head approves, departure through the handover
+      check, return recorded.
+- [ ] 8. Parent backlog: permission slips (agree, optional payment); requests to update contact,
+      emergency and medical details (school approves); school documents for parents.
+- [ ] 9. Speed and demo data.
+
+Done when:
+- [ ] a child is released only to a verified, authorised person, and every release is logged (tested)
+- [ ] restrictions cannot be changed by parents and always show at handover (tested)
+- [ ] parents see homework and can request an exeat; house masters approve it (tested)
+- [ ] local suite green
+
 - [ ] Sprint 9 — finance reports and dry run. **STOP for review.**
 
 (Each Phase 2 sprint will be broken into steps here before it starts. Phase 3 needs Obed's
