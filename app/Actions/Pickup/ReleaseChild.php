@@ -2,6 +2,7 @@
 
 namespace App\Actions\Pickup;
 
+use App\Enums\ExeatStatus;
 use App\Enums\PermissionKey;
 use App\Enums\PickupCollector;
 use App\Models\Guardian;
@@ -24,7 +25,8 @@ use Illuminate\Validation\ValidationException;
  * person for the day. A pickup person's first collection marks them verified. A substitute's
  * code is then used up. Every release is recorded (child, person, staff member, time) and the
  * child's guardians are told at once. hold() records a child kept because the person could not
- * be verified; a head may then release on their own decision with a reason.
+ * be verified; a head may then release on their own decision with a reason. A boarder leaves
+ * only on an approved exeat for now, to the collector it names; the exeat is then marked out.
  */
 class ReleaseChild
 {
@@ -48,6 +50,21 @@ class ReleaseChild
         $options = HandoverRules::optionsFor($student, now()->toImmutable());
         $id = (int) ($input['id'] ?? 0);
 
+        $exeat = $options['exeat'];
+        if ($options['boarder'] && $kind !== PickupCollector::HeadDecision) {
+            if ($exeat === null) {
+                throw ValidationException::withMessages(['exeat' => "{$student->first_name} is a boarder with no approved exeat for now. Do not release."]);
+            }
+            $matches = match ($kind) {
+                PickupCollector::Guardian => $exeat->collector_guardian_id === $id,
+                PickupCollector::PickupPerson => $exeat->collector_pickup_person_id === $id,
+                default => false,
+            };
+            if (! $matches) {
+                throw ValidationException::withMessages(['exeat' => "The exeat names {$exeat->collector_name} as the person collecting."]);
+            }
+        }
+
         $record = match ($kind) {
             PickupCollector::Guardian => $this->guardian($options['guardians'], $id, $face),
             PickupCollector::PickupPerson => $this->person($options['persons'], $id, (string) ($input['code'] ?? ''), $face, $staff),
@@ -56,13 +73,18 @@ class ReleaseChild
             PickupCollector::NotVerified => throw new AuthorizationException('Use hold() for a child who is kept.'),
         };
 
-        $pickup = DB::transaction(fn (): Pickup => Pickup::create([
-            ...$record,
-            'student_id' => $student->id,
-            'outcome' => Pickup::RELEASED,
-            'collector_kind' => $kind->value,
-            'handled_by' => $staff->id,
-        ]));
+        $pickup = DB::transaction(function () use ($record, $student, $kind, $staff, $exeat): Pickup {
+            $pickup = Pickup::create([
+                ...$record,
+                'student_id' => $student->id,
+                'outcome' => Pickup::RELEASED,
+                'collector_kind' => $kind->value,
+                'handled_by' => $staff->id,
+            ]);
+            $exeat?->forceFill(['status' => ExeatStatus::Out, 'left_at' => now(), 'pickup_id' => $pickup->id])->save();
+
+            return $pickup;
+        });
 
         $this->tellGuardians($student, $pickup);
 

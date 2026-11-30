@@ -35,6 +35,7 @@ final class StaffNavigation
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
 
             new NavItem('Houses', 'home-modern', 'boarding.houses', PermissionKey::BoardingManage, 'Boarding'),
+            new NavItem('Exeats', 'arrow-right-start-on-rectangle', 'boarding.exeats', PermissionKey::ExeatApprove, 'Boarding'),
             new NavItem('Handover', 'hand-raised', 'pickup.handover', PermissionKey::PickupRelease, 'Pickup'),
             new NavItem('Restrictions', 'no-symbol', 'pickup.restrictions', PermissionKey::PickupRestrict, 'Pickup'),
             new NavItem('Register', 'check-circle', 'attendance.register', PermissionKey::AttendanceTake, 'Attendance'),

@@ -3,6 +3,7 @@
 namespace App\Http\Resources\V1;
 
 use App\Enums\GuardianAccess;
+use App\Enums\Residence;
 use App\Support\ParentApp\ParentChild;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -29,6 +30,7 @@ class ChildResource extends JsonResource
             'first_name' => $student->first_name,
             'admission_number' => $student->admission_number,
             'status' => $student->status->value,
+            'boarder' => $student->residence === Residence::Boarding,
             'class' => $stream?->full_name,
             'relationship' => $link->relationship->value,
             'access' => $link->access_level->value,

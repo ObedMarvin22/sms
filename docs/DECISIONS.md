@@ -1711,3 +1711,21 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   (`boarding` log).
 - A boarder's house (through their current bed) decides their house master, who approves
   their exeats (step 7).
+
+## 2026-11-30 — Exeats (Sprint 8 step 7)
+
+- **Asking (parent app → Children → Exeats):** a guardian with full access asks for a boarder:
+  leaving and return date and time (return after leaving; at most two months ahead), a reason,
+  and **who collects**, chosen from the child's guardians allowed to pick up and active
+  pickup persons. Someone new is added under "Who can collect" first, so the gate check always
+  applies. The parent may cancel while it is waiting or approved.
+- **Deciding (Boarding → Exeats, `exeat.approve`):** the **house master of the boarder's
+  house** (through their bed) or a **head** approves or declines. Declining needs a note. The
+  guardians are told (in-app "exeat", push). House masters see only their houses' boarders and
+  get a push for each new request.
+- **At the gate:** a boarder is released **only on an approved exeat for now** (leaving time
+  today, up to 30 minutes early) **and only to the person it names**. Otherwise the handover
+  screen shows a red warning; a head's recorded decision can still override. The release marks
+  the exeat "out" and links the handover record.
+- **Return:** "Back at school" (the house master, a head, or handover staff) marks it
+  returned. One still out after its return time shows as **overdue**, in red.
