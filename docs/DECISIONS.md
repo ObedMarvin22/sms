@@ -1472,3 +1472,22 @@ review at the end of the sprint.
 - **Speed:** compiling a class reads all its report cards in one query (it was one per student);
   tests check compiling and gathering a report card take the same number of queries for small
   and large classes.
+
+## 2026-11-30 — Parent–teacher chat: threads and messages (Sprint 7 step 1)
+
+Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step:
+
+- **One thread per child, guardian and teacher** (`chat_threads`, unique on all three). Either
+  side may start it. Two guardians of one child each have their own thread with the teacher.
+- **Who:** a guardian who sees the child in the parent app (any access but "contact only") and
+  the child's teachers this year: the class teacher of the child's current stream and the
+  teachers of the subjects the child takes (SHS electives only for students of those
+  programmes, the mark sheet's rule). The teacher must be active, have a login and
+  `messages.parents`. Students are never part of a thread (`ChatRules`).
+- **Closed, not deleted:** when either side loses the link (new school year, a teacher removed
+  from the class, access set to "contact only"), the thread stops taking messages but stays
+  readable. Threads and messages refuse to be edited or deleted at the model level.
+- **Read marks** are one number per side on the thread: the id of the last message that side
+  has seen. "Seen" and unread counts come from comparing ids, so reading is one small update and
+  no per-message rows. Sending marks the thread read for the sender.
+- Messages are plain text up to 2,000 characters (attachments come in step 4).

@@ -252,7 +252,32 @@ publishing, the promotion override), because heads must set up two-factor at fir
 The demo now has `head@greenhill.test` for that. Deferred: per-school aggregate rules; a zip of
 a class's report cards; reminders to teachers; showing positions per subject on the parent app.
 
-- [ ] Sprint 7 — PTI chat. **STOP for review.**
+### Sprint 7 — parent–teacher chat (PTI)
+
+Obed (2026-11-30): build Sprint 7 with the recommended choices. Parents can message the class
+teacher and the child's subject teachers; chats refresh every 12 s while open and the list every
+30 s; the urgent SMS fallback is built now (off unless the teacher ticks "urgent", default delay
+30 minutes); teachers get an email for messages unread after 1 hour; quiet hours default to
+18:00–07:00 and weekends, per teacher; parents see "Teachers usually reply within 2 school
+days"; heads review only reported threads or after a logged complaint.
+
+- [x] 1. Threads and messages: one thread per child, guardian and teacher; who may message whom;
+      messages never deleted; read marks.
+- [ ] 2. Teacher inbox (staff app): threads, unread counts, conversation, reply, polling.
+- [ ] 3. Parent chat (parent app): Messages tab over `/api/v1`, polling, "Seen" marks.
+- [ ] 4. Attachments: photos and PDFs up to 5 MB, private per school.
+- [ ] 5. Class broadcasts from the class teacher; parents reply privately.
+- [ ] 6. Notifications: web push, email to teachers after 1 hour, quiet hours, urgent SMS fallback.
+- [ ] 7. Safeguarding and context: report button, head review (logged), response expectation,
+      threads move to the class teacher when a teacher leaves, teacher's context panel.
+- [ ] 8. Speed (query counts for polling) and demo chat data.
+
+Done when:
+- [ ] a parent and a teacher can chat about a child, and only the right people can (tested)
+- [ ] messages can never be deleted, and every head review is logged (tested)
+- [ ] polling is cheap: the same number of queries for small and large inboxes (tested)
+- [ ] local suite green
+
 - [ ] Sprint 8 — pickup, homework, boarding. **STOP for review.**
 - [ ] Sprint 9 — finance reports and dry run. **STOP for review.**
 
