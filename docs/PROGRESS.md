@@ -268,7 +268,7 @@ days"; heads review only reported threads or after a logged complaint.
 - [x] 4. Attachments: photos and PDFs up to 5 MB, private per school.
 - [x] 5. Class broadcasts from the class teacher; parents reply privately.
 - [x] 6. Notifications: web push, email to teachers after 1 hour, quiet hours, urgent SMS fallback.
-- [ ] 7. Safeguarding and context: report button, head review (logged), response expectation,
+- [x] 7. Safeguarding and context: report button, head review (logged), response expectation,
       threads move to the class teacher when a teacher leaves, teacher's context panel.
 - [ ] 8. Speed (query counts for polling) and demo chat data.
 

@@ -2,6 +2,7 @@
 
 use App\Enums\PermissionKey;
 use App\Http\Controllers\ChatAttachmentController;
+use App\Http\Controllers\ChatReviewAttachmentController;
 use App\Http\Controllers\ClassListPdfController;
 use App\Http\Controllers\ParentAppController;
 use App\Http\Controllers\PaymentProofController;
@@ -26,6 +27,8 @@ use App\Livewire\Assessment\Schemes as AssessmentSchemes;
 use App\Livewire\Attendance\Register as AttendanceRegister;
 use App\Livewire\Attendance\Today as AttendanceToday;
 use App\Livewire\Chat\Inbox as ChatInbox;
+use App\Livewire\Chat\Review as ChatReview;
+use App\Livewire\Chat\Settings as ChatSettingsScreen;
 use App\Livewire\Classes\Index as ClassesIndex;
 use App\Livewire\Classes\Subjects as ClassSubjects;
 use App\Livewire\Console\Invoices as ConsoleInvoices;
@@ -191,6 +194,11 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::get('messages/attachments/{message}', ChatAttachmentController::class)->whereNumber('message')
                 ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
                 ->name('messages.attachment');
+            // Safeguarding review of conversations (heads and administrators): ReviewChatThread.
+            Route::middleware(['can:'.PermissionKey::AuditView->value, 'school.ready'])->group(function () {
+                Route::livewire('messages/review', ChatReview::class)->name('messages.review');
+                Route::get('messages/review/attachments/{message}', ChatReviewAttachmentController::class)->whereNumber('message')->name('messages.review.attachment');
+            });
             Route::post('push-subscriptions', [StaffPushSubscriptionController::class, 'store'])
                 ->middleware('can:'.PermissionKey::MessagesParents->value)->name('push.store');
             Route::delete('push-subscriptions', [StaffPushSubscriptionController::class, 'destroy'])
@@ -211,6 +219,7 @@ Route::domain('{school}.'.config('app.base_domain'))
 
             Route::middleware('can:'.PermissionKey::SettingsManage->value)->group(function () {
                 Route::livewire('setup', SetupWizard::class)->name('setup');
+                Route::livewire('settings/messages', ChatSettingsScreen::class)->name('settings.messages');
                 Route::livewire('settings/school', SchoolProfile::class)->name('school.profile');
                 Route::livewire('settings/academic-years', AcademicYears::class)->name('academic-years.index');
                 Route::livewire('settings/academic-years/create', CreateAcademicYear::class)->name('academic-years.create');

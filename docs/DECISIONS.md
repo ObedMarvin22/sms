@@ -1575,3 +1575,26 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   it is recorded as "not sent" and not retried. Messages over two days old are left alone.
 - Local Windows only: `php artisan webpush:vapid` needs
   `OPENSSL_CONF=C:/xampp/php/extras/ssl/openssl.cnf`, or PHP cannot make EC keys.
+
+## 2026-11-30 — Safeguarding and the context panel (Sprint 7 step 7)
+
+- **Report:** both sides can report a conversation (parent app: "Report" under the header;
+  inbox: ⋮ → "Report this conversation") with a reason. The other side is not told. Reports
+  are kept (`chat_reports`) and logged.
+- **Review (Parents → Message review):** for users with `audit.view` (proprietor, head,
+  administrator). A conversation opens only when it has an open report, or after a complaint
+  the reviewer types in (at least 10 characters). **Every opening is logged** (`chat` log,
+  event `reviewed`, with the reason and report ids). The opened thread is held server-side
+  (locked property and session), so the screen cannot be made to show a thread without the
+  log. Attachments are shown only for threads opened that way. A report is closed with a note.
+- **Settings → Message settings** (`settings.manage`): the reply time shown to parents, the
+  teachers' default quiet hours, and the urgent SMS delay. Logged.
+- **When a teacher leaves** (`MarkStaffLeft`), each of their conversations moves to the child's
+  current class teacher, who sees the whole history. It stays put (closed, still reviewable)
+  if there is no class teacher, the leaver was the class teacher, or the class teacher already
+  has a conversation with that family about that child. Each move is logged.
+- **Context panel ("About {child}" in the inbox):** attendance this term (days present and
+  the last five registers) and the six most recent marks, only those the teacher may see: all
+  subjects for the class teacher, their own subjects otherwise. Loaded only while the panel is
+  open. Homework is added in Sprint 8.
+- Phone numbers and emails are never sent to the other side; there is no teacher–student chat.
