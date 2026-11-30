@@ -265,7 +265,7 @@ days"; heads review only reported threads or after a logged complaint.
       messages never deleted; read marks.
 - [x] 2. Teacher inbox (staff app): threads, unread counts, conversation, reply, polling.
 - [x] 3. Parent chat (parent app): Messages tab over `/api/v1`, polling, "Seen" marks.
-- [ ] 4. Attachments: photos and PDFs up to 5 MB, private per school.
+- [x] 4. Attachments: photos and PDFs up to 5 MB, private per school.
 - [ ] 5. Class broadcasts from the class teacher; parents reply privately.
 - [ ] 6. Notifications: web push, email to teachers after 1 hour, quiet hours, urgent SMS fallback.
 - [ ] 7. Safeguarding and context: report button, head review (logged), response expectation,

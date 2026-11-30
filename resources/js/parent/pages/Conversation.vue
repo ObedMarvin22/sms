@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { api } from '../api.js';
 import { session } from '../session.js';
+import ChatAttachment from '../components/ChatAttachment.vue';
 import ErrorNote from '../components/ErrorNote.vue';
 import ErrorState from '../components/ErrorState.vue';
 import Icon from '../components/Icon.vue';
@@ -14,6 +15,9 @@ const seenUpTo = ref(0);
 const expectation = ref('');
 const error = ref(null);
 const body = ref('');
+const file = ref(null);
+const picker = ref(null);
+const MAX_BYTES = 5 * 1024 * 1024;
 const sending = ref(false);
 const sendError = ref(null);
 
@@ -66,19 +70,46 @@ async function poll() {
     }
 }
 
+function choose(event) {
+    const chosen = event.target.files?.[0] ?? null;
+    event.target.value = '';
+    sendError.value = null;
+    if (!chosen) {
+        return;
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(chosen.type)) {
+        sendError.value = 'Send a photo (JPEG, PNG or WebP) or a PDF. Videos and other files cannot be sent.';
+        return;
+    }
+    if (chosen.size > MAX_BYTES) {
+        sendError.value = 'The file is larger than 5 MB. Send a smaller photo or PDF.';
+        return;
+    }
+    file.value = chosen;
+}
+
+const canSend = computed(() => !sending.value && (body.value.trim() !== '' || file.value !== null));
+
 async function send() {
-    if (body.value.trim() === '' || sending.value) {
+    if (!canSend.value) {
         return;
     }
     sending.value = true;
     sendError.value = null;
     try {
-        const message = (await api(`messages/${props.id}`, { method: 'POST', body: { body: body.value } })).data;
+        let payload = { body: body.value };
+        if (file.value) {
+            payload = new FormData();
+            payload.append('body', body.value);
+            payload.append('file', file.value);
+        }
+        const message = (await api(`messages/${props.id}`, { method: 'POST', body: payload })).data;
         messages.value = [...messages.value.filter((m) => m.id !== message.id), message];
         body.value = '';
+        file.value = null;
         scrollDown();
     } catch (e) {
-        sendError.value = e.field('body') ?? e.message;
+        sendError.value = e.field('file') ?? e.field('body') ?? e.message;
     } finally {
         sending.value = false;
     }
@@ -143,7 +174,9 @@ onBeforeUnmount(() => {
                         <span class="h-px flex-1 bg-line"></span>{{ dayLabel(message.sent_at) }}<span class="h-px flex-1 bg-line"></span>
                     </li>
                     <li class="mb-2 flex flex-col" :class="message.from_me ? 'items-end' : 'items-start'">
+                        <ChatAttachment v-if="message.attachment" :thread-id="thread.id" :message="message" />
                         <p
+                            v-if="message.body"
                             class="max-w-[85%] rounded-2xl px-3.5 py-2 break-words whitespace-pre-line sm:max-w-[70%]"
                             :class="message.from_me ? 'rounded-br-md bg-school text-school-text' : 'rounded-bl-md bg-surface ring-1 ring-line'"
                         >{{ message.body }}</p>
@@ -161,7 +194,16 @@ onBeforeUnmount(() => {
                 @submit.prevent="send"
             >
                 <ErrorNote class="mb-2" :message="sendError" />
+                <p v-if="file" class="mb-2 flex items-center gap-2 rounded-xl bg-surface px-3 py-2 text-sm ring-1 ring-line" data-test="chosen-file">
+                    <Icon name="clip" size="size-4" class="shrink-0 text-muted" />
+                    <span class="min-w-0 flex-1 truncate">{{ file.name }}</span>
+                    <button type="button" class="press text-sm font-bold text-muted" @click="file = null">Remove</button>
+                </p>
                 <div class="flex items-end gap-2">
+                    <input ref="picker" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="sr-only" tabindex="-1" @change="choose" />
+                    <button type="button" class="press grid size-11 shrink-0 place-items-center rounded-full text-muted ring-1 ring-line hover:text-ink" aria-label="Attach a photo or PDF" @click="picker.click()">
+                        <Icon name="clip" size="size-5" />
+                    </button>
                     <label class="sr-only" for="chat-body">Message</label>
                     <textarea
                         id="chat-body"
@@ -172,7 +214,7 @@ onBeforeUnmount(() => {
                         class="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-2xl bg-surface px-4 py-2.5 ring-1 ring-line outline-none focus:ring-2 focus:ring-school"
                         @keydown="onKey"
                     ></textarea>
-                    <button type="submit" class="press grid size-11 shrink-0 place-items-center rounded-full bg-school text-school-text disabled:opacity-50" :disabled="sending || body.trim() === ''" aria-label="Send" data-test="send">
+                    <button type="submit" class="press grid size-11 shrink-0 place-items-center rounded-full bg-school text-school-text disabled:opacity-50" :disabled="!canSend" aria-label="Send" data-test="send">
                         <Icon name="send" size="size-5" />
                     </button>
                 </div>

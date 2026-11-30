@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\PermissionKey;
+use App\Http\Controllers\ChatAttachmentController;
 use App\Http\Controllers\ClassListPdfController;
 use App\Http\Controllers\ParentAppController;
 use App\Http\Controllers\PaymentProofController;
@@ -186,6 +187,9 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::livewire('messages', ChatInbox::class)
                 ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
                 ->name('messages.index');
+            Route::get('messages/attachments/{message}', ChatAttachmentController::class)->whereNumber('message')
+                ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
+                ->name('messages.attachment');
 
             // Payments and receipts: finance.view or payments.record (Gate in AppServiceProvider).
             Route::middleware(['can:view-payments', 'school.ready'])->group(function () {
