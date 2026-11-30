@@ -53,6 +53,10 @@ class RegisterPickupPerson
         if ($phone === $guardian->phone) {
             throw ValidationException::withMessages(['phone' => 'That is your own number. You can already collect your children.']);
         }
+        if (SetPickupRestriction::isRestricted($phone, $childIds)) {
+            // Restrictions are never shown to parents, so the message does not say why.
+            throw ValidationException::withMessages(['phone' => 'This person cannot be added. Please contact the school office.']);
+        }
         $relationship = trim((string) ($data['relationship'] ?? ''));
         if (mb_strlen($relationship) < 2 || mb_strlen($relationship) > 60) {
             throw ValidationException::withMessages(['relationship' => 'Say how they are related to the children, e.g. aunt, family driver.']);

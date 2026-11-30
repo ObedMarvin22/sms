@@ -1662,3 +1662,15 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   a push at once. The handover screen (step 5) also highlights today's substitutes, so nobody
   depends on the push.
 - The parent app: "Who can collect" → "Someone else, just for one day".
+
+## 2026-11-30 — Pickup restrictions (Sprint 8 step 4)
+
+- **Pickup → Restrictions** (`pickup.restrict`: proprietor, head, administrator): the child,
+  the person's name, an optional phone, description and photo, and a reason (required, e.g.
+  the court order). Lifted, never deleted; both are logged (`pickup` log).
+- **Never shown to parents**: the restricted person may be a parent. No parent API returns
+  restrictions.
+- **A restricted phone number cannot be authorised** by a parent for that child, as a pickup
+  person or a substitute. The message only says to contact the school office, so it does not
+  reveal the restriction.
+- At handover (step 5) restrictions show at the top, in red, for every child who has one.
