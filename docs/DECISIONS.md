@@ -1443,3 +1443,17 @@ review at the end of the sprint.
   remarks) and `GET children/{id}/report-cards/{card}.pdf` (the stored PDF, or made on the spot
   if the file is missing). Another child's card through this child's address is "not found".
 - **Parent app:** the child page's tabs are Attendance, Results and (full access) Fees.
+
+## 2026-11-24 — Promotion rules (Sprint 6 step 7)
+
+- **A rule per level** on Settings → Grading: "recommend promotion when the year's average is at
+  least N" (1–100), stored on the level's grade scale; empty means no rule. Not set by default:
+  a school decides its own pass mark.
+- **Year average** = the mean of the student's term averages that year (report cards), rounded
+  to a whole number before comparing, like grades. No averages (early years) or no rule: the
+  recommendation is to move up.
+- **The Promotion screen** shows each student's year average and recommendation and starts from
+  it (repeat into the same stream when recommended). Following recommendations needs only the
+  usual promotion permission; **going against one is the head's call** (`grades.approve`) and
+  needs a reason; each override is logged with the recommendation, the decision and the reason
+  (`ApplyPromotions`, which then calls the existing `PromoteStudents`).

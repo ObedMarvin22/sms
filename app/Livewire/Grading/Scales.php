@@ -4,6 +4,7 @@ namespace App\Livewire\Grading;
 
 use App\Actions\Grading\SaveGradeScale;
 use App\Actions\Grading\SetUpDefaultGradeScales;
+use App\Actions\Results\SetPromotionRule;
 use App\Actions\Results\SetShowPositions;
 use App\Enums\PermissionKey;
 use App\Enums\SchoolLevel;
@@ -40,10 +41,33 @@ class Scales extends Component
 
     public bool $showPositions = false;
 
+    /** @var array<string, string> level => minimum average for promotion ('' for no rule) */
+    public array $promotion = [];
+
     public function mount(): void
     {
         $this->authorize(PermissionKey::SettingsManage->value);
         $this->showPositions = (bool) SchoolSettings::for(app(CurrentSchool::class)->require())->get('show_positions', false);
+        foreach ($this->scales as $level => $scale) {
+            $this->promotion[$level] = (string) ($scale->promotion_min_average ?? '');
+        }
+    }
+
+    public function updatedPromotion(mixed $value, string $level): void
+    {
+        $this->authorize(PermissionKey::SettingsManage->value);
+        $this->resetErrorBag("promotion.{$level}");
+
+        try {
+            app(SetPromotionRule::class)->handle(SchoolLevel::from($level), (string) $value);
+        } catch (ValidationException $e) {
+            $this->addError("promotion.{$level}", (string) collect($e->errors())->flatten()->first());
+
+            return;
+        }
+
+        unset($this->scales);
+        Flux::toast(variant: 'success', text: $value === '' ? __('No promotion rule.') : __('Promotion needs an average of :n.', ['n' => $value]));
     }
 
     public function updatedShowPositions(SetShowPositions $set): void

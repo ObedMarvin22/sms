@@ -38,6 +38,13 @@
                 </header>
 
                 @if ($scale)
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-zinc-200 px-4 py-3 sm:px-5 dark:border-zinc-700">
+                        <label for="promo-{{ $level->value }}" class="text-sm text-zinc-700 dark:text-zinc-300">{{ __('Recommend promotion when the year\'s average is at least') }}</label>
+                        <input id="promo-{{ $level->value }}" type="number" min="1" max="100" inputmode="numeric" wire:model.live.blur="promotion.{{ $level->value }}"
+                            placeholder="{{ __('no rule') }}" data-test="promotion-{{ $level->value }}"
+                            class="w-24 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-500/20 dark:border-zinc-700 dark:bg-zinc-900" />
+                        <flux:error name="promotion.{{ $level->value }}" />
+                    </div>
                     <div class="overflow-x-auto border-t border-zinc-200 dark:border-zinc-700">
                         <table class="w-full text-sm">
                             <thead>

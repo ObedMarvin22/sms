@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Students;
 
+use App\Actions\Results\RecommendPromotions;
+use App\Actions\Students\ApplyPromotions;
 use App\Actions\Students\PromoteStudents;
 use App\Enums\PermissionKey;
 use App\Models\AcademicYear;
@@ -17,7 +19,9 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * End-of-year promotion for one stream: promote, repeat or graduate each student.
+ * End-of-year promotion for one stream: promote, repeat or graduate each student. Each student's
+ * year average and recommendation (from the level's promotion rule) is shown and used as the
+ * default; going against it is the head's call, with a reason (ApplyPromotions).
  */
 #[Title('Promotion')]
 class Promotion extends Component
@@ -28,6 +32,8 @@ class Promotion extends Component
 
     /** @var array<int, array{action: string, stream_id: string}> student id => decision */
     public array $decisions = [];
+
+    public string $reason = '';
 
     public function mount(): void
     {
@@ -83,10 +89,36 @@ class Promotion extends Component
                 ->get()->sortBy(fn (Enrolment $e) => $e->student->last_name.' '.$e->student->first_name)->values();
     }
 
+    /**
+     * @return array<int, array{average: float|null, recommended: string, minimum: int|null}>
+     */
+    #[Computed]
+    public function recommendations(): array
+    {
+        $year = $this->currentYear();
+        $stream = $this->fromStreamId === '' ? null : Stream::find((int) $this->fromStreamId);
+
+        return $year === null || $stream === null ? []
+            : app(RecommendPromotions::class)->handle($stream, $year->id, array_values(array_map(intval(...), $this->enrolments()->pluck('student_id')->all())));
+    }
+
+    public function overriding(): bool
+    {
+        foreach ($this->decisions as $studentId => $decision) {
+            $recommended = $this->recommendations[$studentId]['recommended'] ?? null;
+            if (in_array($decision['action'], [PromoteStudents::PROMOTE, PromoteStudents::REPEAT], true) && $recommended !== null && $decision['action'] !== $recommended) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function updatedFromStreamId(): void
     {
         $this->authorize(PermissionKey::StudentsManage->value);
-        unset($this->enrolments);
+        unset($this->enrolments, $this->recommendations);
+        $this->reason = '';
 
         // Default: promote to the first stream of the next class; graduate from the last class.
         $from = Stream::with('schoolClass')->find((int) $this->fromStreamId);
@@ -96,22 +128,28 @@ class Promotion extends Component
 
         $this->decisions = [];
         foreach ($this->enrolments() as $enrolment) {
-            $this->decisions[$enrolment->student_id] = $defaultStream === ''
-                ? ['action' => PromoteStudents::GRADUATE, 'stream_id' => '']
-                : ['action' => PromoteStudents::PROMOTE, 'stream_id' => $defaultStream];
+            $repeat = ($this->recommendations[$enrolment->student_id]['recommended'] ?? null) === PromoteStudents::REPEAT;
+            $this->decisions[$enrolment->student_id] = match (true) {
+                $repeat => ['action' => PromoteStudents::REPEAT, 'stream_id' => $this->fromStreamId],
+                $defaultStream === '' => ['action' => PromoteStudents::GRADUATE, 'stream_id' => ''],
+                default => ['action' => PromoteStudents::PROMOTE, 'stream_id' => $defaultStream],
+            };
         }
     }
 
-    public function promote(PromoteStudents $promoteStudents): void
+    public function promote(ApplyPromotions $applyPromotions): void
     {
         $this->authorize(PermissionKey::StudentsManage->value);
         $this->resetErrorBag();
 
         try {
-            $count = $promoteStudents->handle(
+            $count = $applyPromotions->handle(
+                auth()->user(),
                 Stream::findOrFail((int) $this->fromStreamId),
+                $this->currentYear() ?? abort(404),
                 AcademicYear::findOrFail((int) $this->nextYearId),
                 $this->decisions,
+                $this->reason,
             );
         } catch (ValidationException $e) {
             $this->setErrorBag($e->validator->errors());
@@ -120,7 +158,8 @@ class Promotion extends Component
         }
 
         $this->decisions = [];
-        unset($this->enrolments);
+        $this->reason = '';
+        unset($this->enrolments, $this->recommendations);
         Flux::toast(variant: 'success', text: __(':count students processed.', ['count' => $count]));
     }
 
