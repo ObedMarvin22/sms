@@ -48,10 +48,12 @@ class CompileClassResults
         }
         $positions = Ranking::positions($averages);
 
-        return DB::transaction(function () use ($term, $stream, $studentIds, $averages, $aggregates, $counts, $positions): int {
+        $existing = ReportCard::where('term_id', $term->id)->whereIn('student_id', $studentIds)->get()->keyBy('student_id');
+
+        return DB::transaction(function () use ($term, $stream, $studentIds, $averages, $aggregates, $counts, $positions, $existing): int {
             $written = 0;
             foreach ($studentIds as $id) {
-                $card = ReportCard::firstOrNew(['term_id' => $term->id, 'student_id' => $id]);
+                $card = $existing->get($id) ?? new ReportCard(['term_id' => $term->id, 'student_id' => $id]);
                 if (in_array($card->status, [ReportCardStatus::Approved, ReportCardStatus::Published], true)) {
                     continue;
                 }

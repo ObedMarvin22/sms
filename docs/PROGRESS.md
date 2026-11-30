@@ -236,15 +236,22 @@ default (a school setting turns them on). Report cards are published per class b
       card in the parent app, with a notification.
 - [x] 7. Promotion rules per level (minimum average; head can override) feeding end-of-year
       promotion.
-- [ ] 8. Speed (query counts, a full school's batch) and demo results and report cards.
+- [x] 8. Speed (query counts, a full school's batch) and demo results and report cards.
 
 Done when:
-- [ ] grades and aggregates match hand-worked examples for every level (tested)
-- [ ] a class's report cards generate in the background and match the template
-- [ ] parents see a report card only after the head publishes it (tested)
-- [ ] CI green
+- [x] grades and aggregates match hand-worked examples for every level (tested: band edges, rounding, JHS and SHS aggregates, class results)
+- [x] a class's report cards generate in the background and match the template (15 per job; JHS card checked by eye as a PDF)
+- [x] parents see a report card only after the head publishes it (tested; Results tab checked in the parent app)
+- [x] local suite green; GitHub CI not checked from here (no `gh`)
 
-**STOP for review.**
+**Sprint 6 done (2026-11-30). STOP for review**, as Obed asked: Sprint 5 and Sprint 6 are
+reviewed together, then the whole application is tested.
+
+Not checked in the browser yet: the head's pages (Progress, Report cards, approving and
+publishing, the promotion override), because heads must set up two-factor at first sign-in.
+The demo now has `head@greenhill.test` for that. Deferred: per-school aggregate rules; a zip of
+a class's report cards; reminders to teachers; showing positions per subject on the parent app.
+
 - [ ] Sprint 7 — PTI chat. **STOP for review.**
 - [ ] Sprint 8 — pickup, homework, boarding. **STOP for review.**
 - [ ] Sprint 9 — finance reports and dry run. **STOP for review.**

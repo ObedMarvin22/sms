@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         // skip it to stay quick; it has its own test (DemoAssessmentSeederTest).
         if (! app()->runningUnitTests()) {
             $this->call(DemoAssessmentSeeder::class);
+            $this->call(DemoResultsSeeder::class); // results, remarks and published report cards
         }
     }
 }

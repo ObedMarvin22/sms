@@ -44,7 +44,7 @@ class DemoSchoolsSeeder extends Seeder
     public const CONSOLE_ADMIN_EMAIL = 'admin@orangetree.test';
 
     /**
-     * @var array<string, array{name: string, colour: string, levels: list<SchoolLevel>, admin: string, teacher: string, kg_teacher?: string}>
+     * @var array<string, array{name: string, colour: string, levels: list<SchoolLevel>, admin: string, teacher: string, head: string, kg_teacher?: string}>
      */
     private const SCHOOLS = [
         'greenhill' => [
@@ -54,6 +54,7 @@ class DemoSchoolsSeeder extends Seeder
             'admin' => 'Ama Mensah',
             'teacher' => 'Kwame Owusu',
             'kg_teacher' => 'Akosua Frimpong',
+            'head' => 'Joseph Asamoah',
         ],
         'hillview' => [
             'name' => 'Hillview School',
@@ -61,6 +62,7 @@ class DemoSchoolsSeeder extends Seeder
             'levels' => [SchoolLevel::Primary, SchoolLevel::Jhs, SchoolLevel::Shs],
             'admin' => 'Efua Asante',
             'teacher' => 'Yaw Boateng',
+            'head' => 'Grace Ofori',
         ],
     ];
 
@@ -95,6 +97,10 @@ class DemoSchoolsSeeder extends Seeder
                 $this->teaches($teacher, ['Primary 4'], ['Mathematics', 'Science']);
 
                 $this->call(DemoStudentsSeeder::class);
+
+                // A headteacher, who approves and publishes report cards. Heads must set up
+                // two-factor at first sign-in, as the app requires for their role.
+                $this->staff($school, "head@{$subdomain}.test", $spec['head'], RoleKey::Headteacher);
 
                 // A KG class teacher, who writes the early-years comments for KG 1A.
                 if (isset($spec['kg_teacher'])) {

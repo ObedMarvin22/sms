@@ -132,6 +132,9 @@ class DemoAssessmentSeeder extends Seeder
                 if ($stream->is($demoTeacherStream) && $subject->name === 'Mathematics') {
                     $state = 'in_progress';
                 }
+                if ($stream->name === 'A' && in_array($stream->schoolClass->name, DemoResultsSeeder::PUBLISHED_CLASSES, true)) {
+                    $state = 'submitted';
+                }
                 if ($state === 'not_started' || $this->started($term, $stream, $subject)) {
                     continue;
                 }
