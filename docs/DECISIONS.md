@@ -1762,3 +1762,21 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   the demo teacher; and the school rules document. Running it again changes nothing.
 - **No demo boarders:** making demo students boarders would change the fee demo (boarding fee
   structures), so boarding and exeats are tried by setting up a house by hand.
+
+## 2026-11-30 — Sprint 9 choices and the collections report (Sprint 9 step 1)
+
+Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For collections:
+
+- **Reports → Collections** (`finance.view`: bursar, proprietor, head). Payments dated in the
+  period and not reversed, with totals by method, by day (bars), by class (the student's class
+  now) and by recorder: the **cash-up**, one row per staff member and method, Paystack shown as
+  "Paystack (online)". Every payment is listed. Quick periods: today, this week, this month,
+  this term (the default).
+- Reversed payments in the period are counted apart, not in the totals. **Paystack charges**
+  that parents paid are shown separately: they are Paystack's, not school income.
+- All totals are summed in the database from the same rows, so they agree with each other and
+  with the ledger.
+- **Exports:** one shared `ReportTable` (sections of headings, rows and totals) becomes an
+  Excel workbook (a sheet per section, through the installed `maatwebsite/excel`) or an A4 PDF
+  with the school header (dompdf, landscape for wide tables). `reports/{report}/export` serves
+  every report with the screen's filters.

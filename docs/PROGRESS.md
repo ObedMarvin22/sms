@@ -323,7 +323,37 @@ boarders, so as not to disturb the fee demo). All are covered by tests. Deferred
 boarding data; photos of guardians for the handover screen; SMS for "child collected"
 (built, off until a school turns it on).
 
-- [ ] Sprint 9 — finance reports and dry run. **STOP for review.**
+### Sprint 9 — finance reports and dry run
+
+Obed (2026-11-30): build Sprint 9 with the recommended choices: reports for everyone with
+`finance.view` (bursar, proprietor, head); Excel and PDF exports; "overdue" means overdue
+instalments where a plan exists, otherwise earlier terms' arrears; flagged Paystack
+transactions are marked resolved with a logged note; the dry run covers both demo schools and
+every level, with written findings; the open parent backlog goes to a short "Parent app 2"
+sprint after Sprint 9.
+
+- [x] 1. Collections report: payments by date range, method, day and class; the daily cash-up
+      per recorder; Paystack charges; reversals.
+- [ ] 2. Debtors report: who owes, earlier-term arrears and this term, overdue instalments;
+      filters; guardian phones; a link to the fee-reminder SMS.
+- [ ] 3. Term billing summary: billed against collected per class and fee item, collection
+      rates, discounts and scholarships.
+- [ ] 4. Paystack reconciliation: flagged transactions, marked resolved with a logged note.
+- [ ] 5. Finance dashboard: collected this term and today, outstanding, collection rate, weekly
+      chart, top debtors by class.
+- [ ] 6. Exports: Excel and PDF for every report.
+- [ ] 7. Report-card dry run on both demo schools, all four templates, findings in
+      `docs/DRY-RUN.md`.
+- [ ] 8. Fixes from the dry run, and report speed at full-school size.
+
+Done when:
+- [ ] collections, debtors and billing totals match the ledger exactly (tested)
+- [ ] every flagged Paystack transaction can be resolved, and the resolution is logged (tested)
+- [ ] the dry run is written up and its fixes are in (both schools, all levels)
+- [ ] local suite green
+
+- [ ] Parent app 2 (after Sprint 9): report an absence, one payment for several children, fee
+      due dates with reminders, school calendar. **STOP for review.**
 
 (Each Phase 2 sprint will be broken into steps here before it starts. Phase 3 needs Obed's
 go-ahead.)
