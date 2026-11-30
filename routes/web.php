@@ -13,12 +13,14 @@ use App\Http\Controllers\PickupPhotoController;
 use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReportCardPdfController;
 use App\Http\Controllers\SaasInvoicePdfController;
+use App\Http\Controllers\SchoolDocumentFileController;
 use App\Http\Controllers\SchoolLogoController;
 use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
+use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
 use App\Livewire\Assessment\ClassTasks as AssessmentClassTasks;
 use App\Livewire\Assessment\CommentSheet as AssessmentCommentSheet;
@@ -195,6 +197,10 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::livewire('announcements', AnnouncementsIndex::class)
                 ->middleware(['can:'.PermissionKey::AnnouncementsSend->value, 'school.ready'])
                 ->name('announcements.index');
+            Route::middleware(['can:'.PermissionKey::AnnouncementsSend->value, 'school.ready'])->group(function () {
+                Route::livewire('documents', AnnouncementDocuments::class)->name('documents.index');
+                Route::get('documents/{document}/file', SchoolDocumentFileController::class)->whereNumber('document')->name('documents.file');
+            });
 
             // Messages with parents (Sprint 7). Who may chat with whom: ChatRules.
             Route::livewire('messages', ChatInbox::class)

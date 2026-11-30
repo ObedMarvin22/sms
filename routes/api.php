@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\OneTimePickupsController;
 use App\Http\Controllers\Api\V1\ParentAuthController;
 use App\Http\Controllers\Api\V1\PickupPersonsController;
 use App\Http\Controllers\Api\V1\PushSubscriptionsController;
+use App\Http\Controllers\Api\V1\SchoolDocumentsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +93,9 @@ Route::domain('{school}.'.config('app.base_domain'))
                 // Web push on this phone (Sprint 7): the browser's push subscription.
                 Route::post('push-subscriptions', [PushSubscriptionsController::class, 'store'])->name('push.store');
                 Route::delete('push-subscriptions', [PushSubscriptionsController::class, 'destroy'])->name('push.destroy');
+
+                Route::get('documents', [SchoolDocumentsController::class, 'index'])->name('documents.index');
+                Route::get('documents/{document}/file', [SchoolDocumentsController::class, 'file'])->whereNumber('document')->name('documents.file');
 
                 Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications.index');
                 Route::post('notifications/read-all', [NotificationsController::class, 'readAll'])->name('notifications.read-all');

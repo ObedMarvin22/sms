@@ -6,6 +6,7 @@ import Announcement from './pages/Announcement.vue';
 import Child from './pages/Child.vue';
 import Children from './pages/Children.vue';
 import Conversation from './pages/Conversation.vue';
+import Documents from './pages/Documents.vue';
 import Exeats from './pages/Exeats.vue';
 import Messages from './pages/Messages.vue';
 import News from './pages/News.vue';
@@ -27,6 +28,7 @@ export const router = createRouter({
         { path: '/news', name: 'news', component: News },
         { path: '/pickup', name: 'pickup', component: Pickup },
         { path: '/exeats', name: 'exeats', component: Exeats },
+        { path: '/documents', name: 'documents', component: Documents },
         { path: '/news/:id(\\d+)', name: 'announcement', component: Announcement, props: (route) => ({ id: Number(route.params.id) }) },
         { path: '/notifications', name: 'notifications', component: Notifications },
         { path: '/account', name: 'account', component: Account },

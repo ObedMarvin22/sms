@@ -33,6 +33,7 @@ final class StaffNavigation
             new NavItem('Messages', 'chat-bubble-left-right', 'messages.index', PermissionKey::MessagesParents, 'Parents'),
             new NavItem('Message review', 'shield-check', 'messages.review', PermissionKey::AuditView, 'Parents'),
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
+            new NavItem('Documents', 'document-duplicate', 'documents.index', PermissionKey::AnnouncementsSend, 'Parents'),
 
             new NavItem('Houses', 'home-modern', 'boarding.houses', PermissionKey::BoardingManage, 'Boarding'),
             new NavItem('Exeats', 'arrow-right-start-on-rectangle', 'boarding.exeats', PermissionKey::ExeatApprove, 'Boarding'),
