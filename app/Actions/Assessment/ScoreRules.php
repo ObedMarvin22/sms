@@ -73,7 +73,7 @@ final class ScoreRules
      *
      * @return list<int>|null
      */
-    private static function electiveProgrammes(Stream $stream, Subject $subject): ?array
+    public static function electiveProgrammes(Stream $stream, Subject $subject): ?array
     {
         if ($stream->schoolClass->level !== SchoolLevel::Shs) {
             return null;
