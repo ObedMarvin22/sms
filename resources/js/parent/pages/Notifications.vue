@@ -24,6 +24,7 @@ const kinds = {
     collected: { icon: 'check', tone: 'bg-present-soft text-present' },
     exeat: { icon: 'calendar', tone: 'bg-excused-soft text-excused' },
     slip: { icon: 'check', tone: 'bg-late-soft text-late' },
+    fee_reminder: { icon: 'cash', tone: 'bg-late-soft text-late' },
 };
 
 async function load(more = false) {
@@ -51,6 +52,12 @@ async function open(notice) {
     }
     if (notice.kind === 'report_card' && notice.student_id) {
         router.push({ name: 'child', params: { id: notice.student_id }, query: { tab: 'results' } });
+        return;
+    }
+    if (notice.kind === 'fee_reminder' && notice.student_id) {
+        markRead(notice);
+        router.push({ name: 'child', params: { id: notice.student_id }, query: { tab: 'fees' } });
+
         return;
     }
     if (notice.kind === 'slip') {

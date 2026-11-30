@@ -20,7 +20,7 @@ const month = ref(null); // this month's register summary, for the card
 const error = ref(null);
 const route = useRoute();
 // A report-card notice opens Results (?tab=results); the homework summary opens Homework.
-const tab = ref(['results', 'homework'].includes(route.query.tab) ? route.query.tab : 'attendance');
+const tab = ref(['results', 'homework', 'fees'].includes(route.query.tab) ? route.query.tab : 'attendance');
 // Homework the parent has not seen yet, for the tab's badge (cleared when the tab is opened).
 const homeworkNew = ref(0);
 const tabs = computed(() => ['attendance', 'homework', 'results', ...(child.value?.sees_fees ? ['fees'] : [])]);

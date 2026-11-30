@@ -16,6 +16,7 @@ enum SmsEvent: string
     case UrgentChat = 'urgent_chat';
     case PickupCode = 'pickup_code';
     case Collected = 'collected';
+    case FeeReminder = 'fee_reminder';
 
     public function label(): string
     {
@@ -26,6 +27,7 @@ enum SmsEvent: string
             self::UrgentChat => 'An urgent message from a teacher is unread',
             self::PickupCode => 'Pickup confirmation codes and PINs',
             self::Collected => 'A child is collected at the gate',
+            self::FeeReminder => 'Fee reminder sent by the bursar',
         };
     }
 

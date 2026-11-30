@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__.'/../Fees/helpers.php';
+require_once __DIR__.'/helpers.php';
 
 use App\Actions\Payments\RecordPayment;
 use App\Actions\Payments\ReversePayment;

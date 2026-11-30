@@ -6,6 +6,7 @@ use App\Models\Notification;
 use App\Notifications\AnnouncementPosted;
 use App\Notifications\ChildCollected;
 use App\Notifications\ExeatDecided;
+use App\Notifications\FeeReminder;
 use App\Notifications\PaymentReceived;
 use App\Notifications\PermissionSlipSent;
 use App\Notifications\PickupPersonChanged;
@@ -40,6 +41,7 @@ class NotificationResource extends JsonResource
                 ChildCollected::class => 'collected',
                 ExeatDecided::class => 'exeat',
                 PermissionSlipSent::class => 'slip',
+                FeeReminder::class => 'fee_reminder',
                 default => 'notice',
             },
             'message' => $data['message'] ?? '',
