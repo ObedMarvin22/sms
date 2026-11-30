@@ -298,7 +298,7 @@ child's house master or a head; the three parent backlog items below built in th
 - [x] 2. Pickup persons: parents register them (photo, phone, relationship, vehicle), for some
       children, permanent or for dates; SMS confirmation code; personal PIN; removal at once;
       every guardian told of changes.
-- [ ] 3. One-time substitutes before the cut-off: a same-day code by SMS; class teacher and gate
+- [x] 3. One-time substitutes before the cut-off: a same-day code by SMS; class teacher and gate
       staff alerted.
 - [ ] 4. Restrictions ("not allowed to collect"), set only by heads and administrators.
 - [ ] 5. Handover screen: today's people, photos, substitutes, restrictions; check face and PIN;

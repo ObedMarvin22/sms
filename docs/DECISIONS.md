@@ -1648,3 +1648,17 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
 - **Removing** takes effect at once: status "removed", the PIN hash cleared, the record kept
   (never deleted) and logged (`pickup` log).
 - The parent app: Children → "Who can collect".
+
+## 2026-11-30 — One-time substitutes (Sprint 8 step 3)
+
+- **A guardian with full access** names a substitute (name, phone, who they are, optional
+  photo) for some of their children on one day: **today before the cut-off**
+  (`pickup_substitute_cutoff`, default 13:00, set per school), or any later day up to two weeks
+  ahead. After the cut-off, the app tells the parent to call the school office.
+- **The substitute gets a one-time 6-digit code by SMS**, valid on that day only and used once
+  (only its hash is kept; `used_at` is set at handover in step 5). The parent may cancel it
+  before then; records are never deleted.
+- **Alerts:** the children's class teachers and every gate staff user who turned notices on get
+  a push at once. The handover screen (step 5) also highlights today's substitutes, so nobody
+  depends on the push.
+- The parent app: "Who can collect" → "Someone else, just for one day".

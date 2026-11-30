@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\ChildrenController;
 use App\Http\Controllers\Api\V1\ChildReportCardsController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
+use App\Http\Controllers\Api\V1\OneTimePickupsController;
 use App\Http\Controllers\Api\V1\ParentAuthController;
 use App\Http\Controllers\Api\V1\PickupPersonsController;
 use App\Http\Controllers\Api\V1\PushSubscriptionsController;
@@ -77,6 +78,10 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::post('pickup-persons/{person}/resend-pin', [PickupPersonsController::class, 'resendPin'])->whereNumber('person')->middleware('throttle:parent-pickup')->name('pickup.resend-pin');
                 Route::delete('pickup-persons/{person}', [PickupPersonsController::class, 'destroy'])->whereNumber('person')->name('pickup.destroy');
                 Route::get('pickup-persons/{person}/photo', [PickupPersonsController::class, 'photo'])->whereNumber('person')->name('pickup.photo');
+
+                Route::get('substitutes', [OneTimePickupsController::class, 'index'])->name('substitutes.index');
+                Route::post('substitutes', [OneTimePickupsController::class, 'store'])->middleware('throttle:parent-pickup')->name('substitutes.store');
+                Route::delete('substitutes/{substitute}', [OneTimePickupsController::class, 'destroy'])->whereNumber('substitute')->name('substitutes.destroy');
 
                 // Web push on this phone (Sprint 7): the browser's push subscription.
                 Route::post('push-subscriptions', [PushSubscriptionsController::class, 'store'])->name('push.store');

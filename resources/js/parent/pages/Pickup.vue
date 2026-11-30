@@ -29,6 +29,70 @@ const code = ref('');
 const codeError = ref(null);
 const notice = ref(null);
 
+// One-time substitutes: someone else, for one day only, named before the school's cut-off.
+const substitutes = ref([]);
+const cutoff = ref('13:00');
+const subbing = ref(false);
+const subSaving = ref(false);
+const subErrors = ref({});
+const subError = ref(null);
+const sub = ref(blankSub());
+
+function todayIso() {
+    const now = new Date();
+
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function blankSub() {
+    return { name: '', phone: '', relationship: '', student_ids: [], pickup_on: todayIso() };
+}
+
+function startSub() {
+    sub.value = blankSub();
+    if (manageableChildren.value.length === 1) {
+        sub.value.student_ids = [manageableChildren.value[0].id];
+    }
+    subErrors.value = {};
+    subError.value = null;
+    subbing.value = true;
+}
+
+async function saveSub() {
+    subSaving.value = true;
+    subErrors.value = {};
+    subError.value = null;
+    try {
+        const body = new FormData();
+        for (const key of ['name', 'phone', 'relationship', 'pickup_on']) body.append(key, sub.value[key]);
+        sub.value.student_ids.forEach((id) => body.append('student_ids[]', id));
+        const saved = (await api('substitutes', { method: 'POST', body })).data;
+        subbing.value = false;
+        notice.value = `${saved.name} has been texted a one-time code. The school has been told.`;
+        await load();
+    } catch (e) {
+        subErrors.value = e.errors ?? {};
+        subError.value = Object.keys(subErrors.value).length ? 'Please check the details below.' : e.message;
+    } finally {
+        subSaving.value = false;
+    }
+}
+
+async function cancelSub(item) {
+    if (!window.confirm(`Cancel ${item.name}? Their code will stop working.`)) {
+        return;
+    }
+    try {
+        await api(`substitutes/${item.id}`, { method: 'DELETE' });
+        notice.value = `${item.name} can no longer collect with that code.`;
+        await load();
+    } catch (e) {
+        notice.value = e.message;
+    }
+}
+
+const subError2 = (name) => subErrors.value[name]?.[0] ?? null;
+
 function blankForm() {
     return { name: '', phone: '', relationship: '', kind: 'relative', vehicle_type: '', vehicle_plate: '', student_ids: [], permanent: true, valid_from: '', valid_until: '' };
 }
@@ -45,8 +109,10 @@ const manageableChildren = computed(() => children.value.filter((c) => manageabl
 async function load() {
     error.value = null;
     try {
-        const [list, kids] = await Promise.all([api('pickup-persons'), api('children')]);
+        const [list, kids, subs] = await Promise.all([api('pickup-persons'), api('children'), api('substitutes')]);
         people.value = list.data;
+        substitutes.value = subs.data;
+        cutoff.value = subs.cutoff ?? cutoff.value;
         manageable.value = list.can_manage ?? [];
         children.value = kids.data;
         for (const person of people.value.filter((p) => p.has_photo && !photos.value[p.id])) {
@@ -305,5 +371,65 @@ watch(() => session.refreshes, load);
                 </div>
             </li>
         </ul>
+
+        <!-- Someone else, for one day only -->
+        <section v-if="people !== null && manageableChildren.length" class="mt-8" data-test="substitutes">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold">Someone else, just for one day</h2>
+                    <p class="text-sm text-muted">They get a one-time code by SMS. For today, name them before {{ cutoff }}.</p>
+                </div>
+                <button v-if="!subbing" class="press shrink-0 rounded-xl px-3.5 py-2 text-sm font-bold ring-1 ring-line" data-test="add-substitute" @click="startSub">Name someone</button>
+            </div>
+
+            <form v-if="subbing" class="mt-4 space-y-4 rounded-2xl bg-surface p-5 ring-1 ring-line" @submit.prevent="saveSub">
+                <ErrorNote :message="subError" />
+                <fieldset>
+                    <legend class="text-sm font-bold">Who will they collect?</legend>
+                    <label v-for="child in manageableChildren" :key="child.id" class="mt-2 flex items-center gap-2">
+                        <input v-model="sub.student_ids" type="checkbox" :value="child.id" class="size-5 accent-[var(--school)]" /> {{ child.name }}
+                    </label>
+                    <p v-if="subError2('student_ids')" class="mt-1 text-sm text-absent">{{ subError2('student_ids') }}</p>
+                </fieldset>
+                <label class="block">
+                    <span class="text-sm font-bold">Day</span>
+                    <input v-model="sub.pickup_on" type="date" :min="todayIso()" class="mt-1 w-full rounded-xl bg-paper px-3 py-2.5 ring-1 ring-line sm:w-56" />
+                    <span v-if="subError2('pickup_on')" class="mt-1 block text-sm text-absent">{{ subError2('pickup_on') }}</span>
+                </label>
+                <label class="block">
+                    <span class="text-sm font-bold">Full name</span>
+                    <input v-model="sub.name" class="mt-1 w-full rounded-xl bg-paper px-3 py-2.5 ring-1 ring-line outline-none focus:ring-2 focus:ring-school" />
+                    <span v-if="subError2('name')" class="mt-1 block text-sm text-absent">{{ subError2('name') }}</span>
+                </label>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <label class="block">
+                        <span class="text-sm font-bold">Phone</span>
+                        <input v-model="sub.phone" type="tel" inputmode="tel" placeholder="024 412 3456" class="mt-1 w-full rounded-xl bg-paper px-3 py-2.5 ring-1 ring-line outline-none focus:ring-2 focus:ring-school" />
+                        <span v-if="subError2('phone')" class="mt-1 block text-sm text-absent">{{ subError2('phone') }}</span>
+                    </label>
+                    <label class="block">
+                        <span class="text-sm font-bold">Who they are</span>
+                        <input v-model="sub.relationship" placeholder="e.g. Neighbour" class="mt-1 w-full rounded-xl bg-paper px-3 py-2.5 ring-1 ring-line outline-none focus:ring-2 focus:ring-school" />
+                        <span v-if="subError2('relationship')" class="mt-1 block text-sm text-absent">{{ subError2('relationship') }}</span>
+                    </label>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" class="press rounded-xl px-4 py-2.5 text-sm font-bold text-muted" @click="subbing = false">Cancel</button>
+                    <button type="submit" class="press rounded-xl bg-school px-4 py-2.5 text-sm font-bold text-school-text disabled:opacity-60" :disabled="subSaving">{{ subSaving ? 'Sending…' : 'Send them a code' }}</button>
+                </div>
+            </form>
+
+            <ul v-if="substitutes.length" class="mt-4 space-y-2">
+                <li v-for="item in substitutes" :key="item.id" class="flex items-start gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line" data-test="substitute">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-late-soft text-late"><Icon name="calendar" size="size-5" /></span>
+                    <div class="min-w-0 flex-1">
+                        <p class="font-bold">{{ item.name }} <span class="font-normal text-muted">({{ item.relationship }})</span></p>
+                        <p class="text-sm">{{ item.pickup_on === todayIso() ? 'Today' : shortDate(item.pickup_on) }}: {{ item.children.map((c) => c.name).join(', ') }}</p>
+                        <p class="text-xs text-muted">{{ item.used ? 'Collected' : `Named by ${item.added_by_me ? 'you' : item.added_by}` }}</p>
+                    </div>
+                    <button v-if="!item.used" class="press text-sm font-bold text-absent" @click="cancelSub(item)">Cancel</button>
+                </li>
+            </ul>
+        </section>
     </section>
 </template>

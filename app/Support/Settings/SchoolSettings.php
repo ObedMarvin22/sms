@@ -36,6 +36,8 @@ final class SchoolSettings
         'chat_quiet_hours' => ['start' => '18:00', 'end' => '07:00', 'weekends' => true],
         // An urgent teacher message not read in this many minutes sends the parent one SMS.
         'chat_urgent_sms_minutes' => 30,
+        // Same-day substitute pickups must be named before this time (RegisterSubstitute).
+        'pickup_substitute_cutoff' => '13:00',
     ];
 
     /**
