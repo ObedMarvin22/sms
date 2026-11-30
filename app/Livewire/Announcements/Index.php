@@ -24,6 +24,8 @@ use Livewire\WithPagination;
 
 /**
  * Announcements to parents: the list with how many families opened each, and sending a new one.
+ *
+ * @property-read Collection<int, Stream> $streams
  */
 #[Title('Announcements')]
 class Index extends Component
