@@ -30,6 +30,7 @@ final class StaffNavigation
             new NavItem('Promotion', 'arrow-trending-up', 'students.promotion', PermissionKey::StudentsManage, 'People'),
             new NavItem('Staff', 'users', 'staff.index', PermissionKey::StaffManage, 'People'),
 
+            new NavItem('Messages', 'chat-bubble-left-right', 'messages.index', PermissionKey::MessagesParents, 'Parents'),
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
 
             new NavItem('Register', 'check-circle', 'attendance.register', PermissionKey::AttendanceTake, 'Attendance'),
