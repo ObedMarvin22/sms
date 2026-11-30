@@ -27,6 +27,8 @@ use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 /**
  * The teacher's messages with parents: their conversations (newest first, unread counts), the
@@ -45,6 +47,8 @@ use Livewire\Component;
 #[Title('Messages')]
 class Inbox extends Component
 {
+    use WithFileUploads;
+
     public const PAGE = 50;
 
     #[Url(as: 'thread')]
@@ -54,6 +58,9 @@ class Inbox extends Component
     public string $search = '';
 
     public string $body = '';
+
+    /** A photo or PDF to send with the next message (checked by ChatAttachment). */
+    public ?TemporaryUploadedFile $file = null;
 
     public int $limit = self::PAGE;
 
@@ -155,6 +162,7 @@ class Inbox extends Component
         $this->threadId = $id;
         $this->limit = self::PAGE;
         $this->body = '';
+        $this->file = null;
         $this->resetErrorBag();
         unset($this->selected, $this->messages, $this->hasEarlier, $this->isOpen, $this->link);
 
@@ -197,7 +205,7 @@ class Inbox extends Component
         }
 
         try {
-            $sendChatMessage->handle($this->selected, $this->user(), $this->body);
+            $sendChatMessage->handle($this->selected, $this->user(), $this->body, $this->file);
         } catch (ValidationException $e) {
             $this->setErrorBag($e->validator->errors());
 
@@ -205,7 +213,14 @@ class Inbox extends Component
         }
 
         $this->body = '';
+        $this->file = null;
         unset($this->threads, $this->selected, $this->messages, $this->hasEarlier);
+    }
+
+    public function removeFile(): void
+    {
+        $this->file = null;
+        $this->resetErrorBag('file');
     }
 
     /**

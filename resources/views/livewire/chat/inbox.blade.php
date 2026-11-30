@@ -51,7 +51,7 @@
                                 </div>
                                 <div class="mt-0.5 flex items-center gap-2">
                                     <span @class(['line-clamp-1 flex-1 text-sm', 'text-zinc-800 dark:text-zinc-200' => $thread->unread_count > 0, 'text-zinc-500' => $thread->unread_count === 0])>
-                                        @if ($thread->last_sender === \App\Enums\ChatSide::Staff->value){{ __('You:') }} @endif{{ $thread->last_body }}
+                                        @if ($thread->last_sender === \App\Enums\ChatSide::Staff->value){{ __('You:') }} @endif{{ $thread->last_body !== '' ? $thread->last_body : __('Sent an attachment') }}
                                     </span>
                                     @if ($thread->unread_count > 0)
                                         <span class="inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-semibold leading-5 text-accent-foreground" data-test="unread">{{ $thread->unread_count }}</span>
@@ -107,11 +107,26 @@
                             @endif
                             @php($own = $message->sender === \App\Enums\ChatSide::Staff)
                             <div wire:key="message-{{ $message->id }}" @class(['mb-2 flex flex-col', 'items-end' => $own, 'items-start' => ! $own]) data-test="message">
-                                <div @class([
-                                    'max-w-[85%] whitespace-pre-line break-words rounded-2xl px-3.5 py-2 text-sm sm:max-w-[70%]',
-                                    'rounded-br-md bg-accent text-accent-foreground' => $own,
-                                    'rounded-bl-md bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100' => ! $own,
-                                ])>{{ $message->body }}</div>
+                                @if ($message->attachmentKind() === 'image')
+                                    <a href="{{ route('messages.attachment', ['message' => $message->id]) }}" target="_blank" rel="noopener" class="mb-1 block overflow-hidden rounded-2xl ring-1 ring-zinc-200 dark:ring-zinc-700" data-test="attachment">
+                                        <img src="{{ route('messages.attachment', ['message' => $message->id]) }}" alt="{{ __('Photo: :name', ['name' => $message->attachment_name]) }}" class="max-h-64 max-w-64 object-cover" loading="lazy">
+                                    </a>
+                                @elseif ($message->attachmentKind() === 'pdf')
+                                    <a href="{{ route('messages.attachment', ['message' => $message->id]) }}" class="mb-1 flex max-w-72 items-center gap-3 rounded-2xl bg-white px-3 py-2.5 text-sm ring-1 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:ring-zinc-700 dark:hover:bg-zinc-800" data-test="attachment">
+                                        <flux:icon.document-text class="size-6 shrink-0 text-red-600" />
+                                        <span class="min-w-0">
+                                            <span class="block truncate font-medium text-zinc-900 dark:text-white">{{ $message->attachment_name }}</span>
+                                            <span class="text-xs text-zinc-500">{{ __('PDF, :size', ['size' => \Illuminate\Support\Number::fileSize((int) $message->attachment_size, 1)]) }}</span>
+                                        </span>
+                                    </a>
+                                @endif
+                                @if ($message->body !== '')
+                                    <div @class([
+                                        'max-w-[85%] whitespace-pre-line break-words rounded-2xl px-3.5 py-2 text-sm sm:max-w-[70%]',
+                                        'rounded-br-md bg-accent text-accent-foreground' => $own,
+                                        'rounded-bl-md bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100' => ! $own,
+                                    ])>{{ $message->body }}</div>
+                                @endif
                                 <div class="mt-0.5 px-1 text-[11px] text-zinc-500">
                                     {{ $message->created_at->setTimezone(config('app.timezone'))->format('H:i') }}
                                     @if ($own && $lastOwn?->is($message) && $message->isSeenIn($selected))
@@ -128,7 +143,21 @@
 
                     @if ($this->isOpen)
                         <form wire:submit="send" class="border-t border-zinc-200 p-3 dark:border-zinc-700">
+                            @if ($file)
+                                <div class="mb-2 flex items-center gap-2 rounded-lg bg-zinc-100 px-3 py-2 text-sm dark:bg-zinc-800" data-test="chosen-file">
+                                    <flux:icon.paper-clip class="size-4 shrink-0 text-zinc-500" />
+                                    <span class="min-w-0 flex-1 truncate">{{ $file->getClientOriginalName() }}</span>
+                                    <flux:button wire:click="removeFile" size="xs" variant="ghost" icon="x-mark" :aria-label="__('Remove the file')" />
+                                </div>
+                            @endif
+                            <flux:error name="file" class="mb-2" />
                             <div class="flex items-end gap-2">
+                                <label class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 focus-within:ring-2 focus-within:ring-accent dark:hover:bg-zinc-800 dark:hover:text-white" title="{{ __('Attach a photo or PDF (up to 5 MB)') }}">
+                                    <input type="file" wire:model="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="sr-only" data-test="attach">
+                                    <flux:icon.paper-clip class="size-5" wire:loading.remove wire:target="file" />
+                                    <flux:icon.loading class="size-5" wire:loading wire:target="file" />
+                                    <span class="sr-only">{{ __('Attach a photo or PDF') }}</span>
+                                </label>
                                 <flux:textarea wire:model="body" rows="auto" resize="none" class="max-h-40" maxlength="{{ \App\Models\ChatMessage::MAX_LENGTH }}"
                                                :placeholder="__('Write a message')" :aria-label="__('Message')" data-test="reply"
                                                x-on:keydown.enter="if (! $event.shiftKey) { $event.preventDefault(); $wire.send() }" />

@@ -1523,3 +1523,17 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
 - **Response expectation:** `chat_response_expectation` in school settings, default "Teachers
   usually reply within 2 school days.", shown above the list and each conversation (editable
   in step 7).
+
+## 2026-11-30 — Chat attachments (Sprint 7 step 4)
+
+- **One photo or PDF per message**, with or without text: JPEG, PNG, WebP or PDF, up to 5 MB.
+  No video, no other files. The type is read from the file's own bytes (`finfo`), so a renamed
+  file is refused; the shown name is cleaned of paths and odd characters.
+- **Private storage:** the `local` disk under `chat/{school}/{thread}/` with a random file
+  name. Never a public URL: the teacher opens files through `messages/attachments/{id}` (only
+  for their own threads), the parent through `/api/v1/messages/{thread}/attachments/{id}` with
+  their token. Others get "not found". Photos open inline, PDFs download.
+- **Parent app:** photos are fetched with the token and shown from memory; PDFs download on
+  tap. The app checks type and size before uploading, and the server checks again.
+- Attachments are kept with their messages and are never deleted (the retention rule). On
+  shared hosting they count towards the school's disk space; R2 can replace the disk later.

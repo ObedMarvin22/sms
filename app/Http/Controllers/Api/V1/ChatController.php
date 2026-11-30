@@ -14,11 +14,14 @@ use App\Http\Resources\V1\ChatThreadResource;
 use App\Models\ChatMessage;
 use App\Models\ChatThread;
 use App\Models\Staff;
+use App\Support\Chat\ChatAttachment;
 use App\Support\Chat\ChatSettings;
 use App\Support\Tenancy\CurrentSchool;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\UploadedFile;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * The parent's side of parent–teacher chat (SPEC section 10). Every thread is looked up through
@@ -110,9 +113,20 @@ class ChatController extends ParentController
     public function send(Request $request, int $thread, SendChatMessage $send): JsonResponse
     {
         $chat = $this->thread($request, $thread);
-        $message = $send->handle($chat, $request->user() ?? abort(403), (string) $request->input('body', ''));
+        $file = $request->file('file');
+        $message = $send->handle($chat, $request->user() ?? abort(403), (string) $request->input('body', ''), $file instanceof UploadedFile ? $file : null);
 
         return (new ChatMessageResource($message))->response()->setStatusCode(201);
+    }
+
+    /**
+     * A photo or PDF from one of the guardian's own conversations.
+     */
+    public function attachment(Request $request, int $thread, int $message): Response
+    {
+        $chat = $this->thread($request, $thread);
+
+        return ChatAttachment::response(ChatMessage::where('chat_thread_id', $chat->id)->findOrFail($message));
     }
 
     private function thread(Request $request, int $id): ChatThread

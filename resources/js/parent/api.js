@@ -55,11 +55,30 @@ export async function download(path, fallbackName) {
 }
 
 /**
- * Calls /api/v1 with the parent's token. Resolves to the JSON body (null for 204).
+ * Fetches a file from /api/v1 with the parent's token, for showing it (e.g. a chat photo).
+ */
+export async function fetchBlob(path) {
+    let response;
+    try {
+        response = await fetch(`/api/v1/${path.replace(/^\//, '')}`, { headers: { Authorization: `Bearer ${session.token}` } });
+    } catch {
+        throw new ApiError(0, 'No connection.');
+    }
+    if (!response.ok) {
+        throw new ApiError(response.status, 'The file could not load.');
+    }
+
+    return response.blob();
+}
+
+/**
+ * Calls /api/v1 with the parent's token. Resolves to the JSON body (null for 204). A FormData
+ * body is sent as a file upload.
  */
 export async function api(path, { method = 'GET', body } = {}) {
     const headers = { Accept: 'application/json' };
-    if (body !== undefined) {
+    const upload = body instanceof FormData;
+    if (body !== undefined && !upload) {
         headers['Content-Type'] = 'application/json';
     }
     if (session.token) {
@@ -71,7 +90,7 @@ export async function api(path, { method = 'GET', body } = {}) {
         response = await fetch(`/api/v1/${path.replace(/^\//, '')}`, {
             method,
             headers,
-            body: body === undefined ? undefined : JSON.stringify(body),
+            body: body === undefined || upload ? body : JSON.stringify(body),
         });
     } catch {
         throw new ApiError(0, 'No connection. Check your data or Wi-Fi and try again.');

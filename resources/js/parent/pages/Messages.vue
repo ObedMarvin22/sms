@@ -174,7 +174,7 @@ watch(() => session.refreshes, load);
                         <span class="block text-xs text-muted">About {{ thread.child.name }}</span>
                         <span class="mt-0.5 flex items-center gap-2">
                             <span class="line-clamp-1 flex-1 text-sm" :class="thread.unread ? 'text-ink' : 'text-muted'">
-                                <template v-if="thread.last_message?.from_me">You: </template>{{ thread.last_message?.body }}
+                                <template v-if="thread.last_message?.from_me">You: </template>{{ thread.last_message?.body || 'Sent an attachment' }}
                             </span>
                             <span v-if="thread.unread" class="min-w-5 rounded-full bg-absent px-1.5 text-center text-[11px] leading-5 font-bold text-white">{{ thread.unread }}<span class="sr-only"> unread</span></span>
                         </span>

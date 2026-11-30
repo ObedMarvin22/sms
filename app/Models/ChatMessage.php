@@ -16,7 +16,11 @@ use LogicException;
  * @property int $chat_thread_id
  * @property ChatSide $sender
  * @property int $sent_by
- * @property string $body
+ * @property string $body Empty when the message is only an attachment.
+ * @property string|null $attachment_path On the private disk (ChatAttachment).
+ * @property string|null $attachment_name
+ * @property string|null $attachment_mime
+ * @property int|null $attachment_size Bytes.
  * @property CarbonImmutable $created_at
  * @property-read ChatThread $thread
  */
@@ -29,7 +33,7 @@ class ChatMessage extends Model
     public const MAX_LENGTH = 2000;
 
     /** @var list<string> */
-    protected $fillable = ['chat_thread_id', 'sender', 'sent_by', 'body'];
+    protected $fillable = ['chat_thread_id', 'sender', 'sent_by', 'body', 'attachment_path', 'attachment_name', 'attachment_mime', 'attachment_size'];
 
     protected static function booted(): void
     {
@@ -43,6 +47,18 @@ class ChatMessage extends Model
     public function thread(): BelongsTo
     {
         return $this->belongsTo(ChatThread::class, 'chat_thread_id');
+    }
+
+    /**
+     * "image" or "pdf" for an attachment, or null.
+     */
+    public function attachmentKind(): ?string
+    {
+        return match (true) {
+            $this->attachment_path === null => null,
+            str_starts_with((string) $this->attachment_mime, 'image/') => 'image',
+            default => 'pdf',
+        };
     }
 
     /**
@@ -61,6 +77,7 @@ class ChatMessage extends Model
         return [
             'sender' => ChatSide::class,
             'created_at' => 'immutable_datetime',
+            'attachment_size' => 'integer',
         ];
     }
 }
