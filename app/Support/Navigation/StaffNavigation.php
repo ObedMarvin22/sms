@@ -34,6 +34,7 @@ final class StaffNavigation
             new NavItem('Message review', 'shield-check', 'messages.review', PermissionKey::AuditView, 'Parents'),
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
 
+            new NavItem('Restrictions', 'no-symbol', 'pickup.restrictions', PermissionKey::PickupRestrict, 'Pickup'),
             new NavItem('Register', 'check-circle', 'attendance.register', PermissionKey::AttendanceTake, 'Attendance'),
             new NavItem("Today's attendance", 'chart-bar', 'attendance.today', PermissionKey::AttendanceEditLocked, 'Attendance'),
             new NavItem('Marks', 'pencil-square', 'assessment.index', 'enter-grades', 'Assessment', ['assessment.tasks', 'assessment.marks', 'assessment.comments']),

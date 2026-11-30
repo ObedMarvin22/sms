@@ -51,6 +51,7 @@ use App\Livewire\Grading\Scales as GradingScales;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
+use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Results\ClassResults as ResultsClassResults;
 use App\Livewire\Results\Remarks as ResultsRemarks;
 use App\Livewire\Results\ReportCards as ResultsReportCards;
@@ -198,6 +199,10 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::get('messages/attachments/{message}', ChatAttachmentController::class)->whereNumber('message')
                 ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
                 ->name('messages.attachment');
+            // Pickup (Sprint 8): restrictions are for heads and administrators only.
+            Route::livewire('pickup/restrictions', PickupRestrictions::class)
+                ->middleware(['can:'.PermissionKey::PickupRestrict->value, 'school.ready'])->name('pickup.restrictions');
+
             // Safeguarding review of conversations (heads and administrators): ReviewChatThread.
             Route::middleware(['can:'.PermissionKey::AuditView->value, 'school.ready'])->group(function () {
                 Route::livewire('messages/review', ChatReview::class)->name('messages.review');

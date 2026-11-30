@@ -59,6 +59,10 @@ class RegisterSubstitute
         }
         $phone = Phone::normalise($data['phone'] ?? null)
             ?? throw ValidationException::withMessages(['phone' => 'Give a Ghana phone number. Their one-time code is sent to it.']);
+        if (SetPickupRestriction::isRestricted($phone, $childIds)) {
+            // Restrictions are never shown to parents, so the message does not say why.
+            throw ValidationException::withMessages(['phone' => 'This person cannot be added. Please contact the school office.']);
+        }
         $relationship = trim((string) ($data['relationship'] ?? ''));
         if (mb_strlen($relationship) < 2 || mb_strlen($relationship) > 60) {
             throw ValidationException::withMessages(['relationship' => 'Say who they are, e.g. neighbour, uncle.']);
