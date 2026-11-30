@@ -1598,3 +1598,16 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   subjects for the class teacher, their own subjects otherwise. Loaded only while the panel is
   open. Homework is added in Sprint 8.
 - Phone numbers and emails are never sent to the other side; there is no teacher–student chat.
+
+## 2026-11-30 — Chat speed and demo data (Sprint 7 step 8)
+
+- **Speed:** listing a teacher's conversations, refreshing the inbox, and the parent app's two
+  polls (`messages`, `messages/{id}?after=`) take the same number of queries for 3 or 30
+  conversations (`ChatSpeedTest`). The unread counts and last messages are subqueries, not a
+  query per thread.
+- **`DemoChatSeeder`** (Greenhill, run by DatabaseSeeder after DemoParentSeeder), through the
+  real Actions: the demo parent (Comfort Opoku) and the demo teacher (Kwame Owusu, Primary 4A)
+  talk about Kofi over the last few days. The parent's last message is unread, so the inbox
+  shows a count. The teacher has notes to a few other 4A families. A class notice from the
+  teacher lets the parent try "Reply privately". It does nothing if the teacher already has
+  conversations, and running it again changes nothing.

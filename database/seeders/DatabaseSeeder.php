@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(DemoSchoolsSeeder::class);
         $this->call(DemoParentSeeder::class); // a ready parent-app login with fees, attendance and news
+        $this->call(DemoChatSeeder::class); // parent–teacher conversations and a class notice
 
         // A term of tasks, marks, comments and sheets (about 15 s a school). The other seeder tests
         // skip it to stay quick; it has its own test (DemoAssessmentSeederTest).

@@ -270,7 +270,7 @@ days"; heads review only reported threads or after a logged complaint.
 - [x] 6. Notifications: web push, email to teachers after 1 hour, quiet hours, urgent SMS fallback.
 - [x] 7. Safeguarding and context: report button, head review (logged), response expectation,
       threads move to the class teacher when a teacher leaves, teacher's context panel.
-- [ ] 8. Speed (query counts for polling) and demo chat data.
+- [x] 8. Speed (query counts for polling) and demo chat data.
 
 Done when:
 - [ ] a parent and a teacher can chat about a child, and only the right people can (tested)
