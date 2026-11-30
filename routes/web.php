@@ -11,6 +11,7 @@ use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReportCardPdfController;
 use App\Http\Controllers\SaasInvoicePdfController;
 use App\Http\Controllers\SchoolLogoController;
+use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
@@ -190,6 +191,10 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::get('messages/attachments/{message}', ChatAttachmentController::class)->whereNumber('message')
                 ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
                 ->name('messages.attachment');
+            Route::post('push-subscriptions', [StaffPushSubscriptionController::class, 'store'])
+                ->middleware('can:'.PermissionKey::MessagesParents->value)->name('push.store');
+            Route::delete('push-subscriptions', [StaffPushSubscriptionController::class, 'destroy'])
+                ->middleware('can:'.PermissionKey::MessagesParents->value)->name('push.destroy');
 
             // Payments and receipts: finance.view or payments.record (Gate in AppServiceProvider).
             Route::middleware(['can:view-payments', 'school.ready'])->group(function () {

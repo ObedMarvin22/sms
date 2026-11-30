@@ -1550,3 +1550,28 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   with the class already chosen when the teacher has only one.
 - Who may reply is worked out per child with the chat rules (`AnnouncementReplyOptions`), and
   only for a single announcement, not the list.
+
+## 2026-11-30 — Chat notifications (Sprint 7 step 6)
+
+- **Web push** (`laravel-notification-channels/webpush`, already installed; VAPID keys only in
+  `.env`). Each parent phone and teacher browser turns it on itself (Messages → "Turn on");
+  the browser asks first. Parents: the parent app's service worker. Teachers: a small
+  `public/staff-sw.js` that only shows pushes and caches nothing. A queued job
+  (`NotifyChatMessage`) sends the push after the message is saved.
+- **A push says who wrote and which child, never what they wrote**, because lock screens are
+  seen by others. Same for the email and the SMS below.
+- **No in-app Notices for chat:** the Messages tab's own badge is the in-app signal, so the
+  Notices list is not flooded with every message.
+- **Teachers' quiet hours:** the school's default is 18:00–07:00 and all weekend
+  (`chat_quiet_hours`); each teacher may set their own or go back to the school's (Messages →
+  Quiet hours). No push and no email in quiet hours; messages still arrive. Parents have no
+  quiet hours.
+- **Email to teachers:** `chat:follow-up` (every 5 minutes) emails a teacher about parents'
+  messages that have been unread for an hour, one email listing the families, at most once per
+  message, never in quiet hours (it goes when they end). Parents get no email.
+- **Urgent:** only teachers can tick "Urgent". If the parent has not read it within the school's
+  delay (`chat_urgent_sms_minutes`, default 30, 5–1,440), one SMS asks them to open the app. It
+  uses SMS credit (event `urgent_chat`, always on because the teacher chose it). Without credit
+  it is recorded as "not sent" and not retried. Messages over two days old are left alone.
+- Local Windows only: `php artisan webpush:vapid` needs
+  `OPENSSL_CONF=C:/xampp/php/extras/ssl/openssl.cnf`, or PHP cannot make EC keys.

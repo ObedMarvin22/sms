@@ -8,6 +8,7 @@ import EmptyState from '../components/EmptyState.vue';
 import ErrorNote from '../components/ErrorNote.vue';
 import ErrorState from '../components/ErrorState.vue';
 import Icon from '../components/Icon.vue';
+import PushToggle from '../components/PushToggle.vue';
 
 const router = useRouter();
 const threads = ref(null);
@@ -113,6 +114,7 @@ watch(() => session.refreshes, load);
         <p v-if="expectation" class="mt-4 flex items-center gap-2 rounded-xl bg-surface px-3.5 py-2.5 text-sm text-muted ring-1 ring-line">
             <Icon name="clock" size="size-4" class="shrink-0" /> {{ expectation }}
         </p>
+        <PushToggle class="mt-3" />
 
         <!-- Choosing who to write to -->
         <div v-if="picking" class="mt-6 overflow-hidden rounded-2xl bg-surface ring-1 ring-line" data-test="picker">

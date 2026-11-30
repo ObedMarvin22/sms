@@ -31,6 +31,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $job_title
  * @property CarbonImmutable|null $employed_on
  * @property StaffStatus $status
+ * @property array{start: string, end: string, weekends: bool}|null $chat_quiet_hours Null: the school's.
  * @property-read string $full_name
  * @property-read User|null $user
  */
@@ -93,6 +94,7 @@ class Staff extends Model
     protected function casts(): array
     {
         return [
+            'chat_quiet_hours' => 'array',
             'gender' => Gender::class,
             'status' => StaffStatus::class,
             'employed_on' => 'immutable_date',

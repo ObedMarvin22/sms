@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
@@ -35,7 +36,8 @@ class Guardian extends Model
     /** @use HasFactory<GuardianFactory> */
     use HasFactory;
 
-    use LogsActivity;
+    use HasPushSubscriptions;
+    use LogsActivity; // web push on the devices they turned it on for (Sprint 7)
     use Notifiable;
     use SoftDeletes;
 

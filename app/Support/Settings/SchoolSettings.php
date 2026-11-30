@@ -32,6 +32,10 @@ final class SchoolSettings
         'show_positions' => false,
         // Shown to parents above their conversations with teachers (Sprint 7); empty shows nothing.
         'chat_response_expectation' => 'Teachers usually reply within 2 school days.',
+        // Teachers get no chat push or email in these hours (each may set their own): QuietHours.
+        'chat_quiet_hours' => ['start' => '18:00', 'end' => '07:00', 'weekends' => true],
+        // An urgent teacher message not read in this many minutes sends the parent one SMS.
+        'chat_urgent_sms_minutes' => 30,
     ];
 
     /**

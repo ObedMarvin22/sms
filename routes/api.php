@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\ChildReportCardsController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
 use App\Http\Controllers\Api\V1\ParentAuthController;
+use App\Http\Controllers\Api\V1\PushSubscriptionsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -61,6 +62,10 @@ Route::domain('{school}.'.config('app.base_domain'))
 
                 Route::get('announcements', [AnnouncementsController::class, 'index'])->name('announcements.index');
                 Route::get('announcements/{announcement}', [AnnouncementsController::class, 'show'])->whereNumber('announcement')->name('announcements.show');
+
+                // Web push on this phone (Sprint 7): the browser's push subscription.
+                Route::post('push-subscriptions', [PushSubscriptionsController::class, 'store'])->name('push.store');
+                Route::delete('push-subscriptions', [PushSubscriptionsController::class, 'destroy'])->name('push.destroy');
 
                 Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications.index');
                 Route::post('notifications/read-all', [NotificationsController::class, 'readAll'])->name('notifications.read-all');
