@@ -3,10 +3,13 @@
 namespace App\Actions\Pickup;
 
 use App\Actions\Attendance\AttendanceRules;
+use App\Actions\Boarding\ExeatRules;
 use App\Enums\PermissionKey;
 use App\Enums\PickupPersonStatus;
+use App\Enums\Residence;
 use App\Enums\RoleKey;
 use App\Models\Enrolment;
+use App\Models\Exeat;
 use App\Models\GuardianStudent;
 use App\Models\OneTimePickup;
 use App\Models\PickupPersonStudent;
@@ -61,7 +64,9 @@ final class HandoverRules
      *     restrictions: Collection<int, PickupRestriction>,
      *     guardians: Collection<int, GuardianStudent>,
      *     persons: Collection<int, PickupPersonStudent>,
-     *     substitutes: Collection<int, OneTimePickup>
+     *     substitutes: Collection<int, OneTimePickup>,
+     *     boarder: bool,
+     *     exeat: Exeat|null
      * }
      */
     public static function optionsFor(Student $student, CarbonImmutable $day): array
@@ -81,6 +86,13 @@ final class HandoverRules
             ->whereHas('students', fn ($q) => $q->where('students.id', $student->id))->get()
             ->reject(fn (OneTimePickup $s) => in_array($s->phone, $blocked, true))->values();
 
-        return ['restrictions' => $restrictions, 'guardians' => $guardians, 'persons' => $persons, 'substitutes' => $substitutes];
+        $boarder = $student->residence === Residence::Boarding;
+
+        return [
+            'restrictions' => $restrictions, 'guardians' => $guardians, 'persons' => $persons, 'substitutes' => $substitutes,
+            // A boarder leaves only on an approved exeat (SPEC section 12).
+            'boarder' => $boarder,
+            'exeat' => $boarder ? ExeatRules::leavingNow($student, now()->toImmutable()) : null,
+        ];
     }
 }

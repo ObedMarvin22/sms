@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\ChildHomeworkController;
 use App\Http\Controllers\Api\V1\ChildPaymentController;
 use App\Http\Controllers\Api\V1\ChildrenController;
 use App\Http\Controllers\Api\V1\ChildReportCardsController;
+use App\Http\Controllers\Api\V1\ExeatsController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
 use App\Http\Controllers\Api\V1\OneTimePickupsController;
@@ -82,6 +83,11 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('substitutes', [OneTimePickupsController::class, 'index'])->name('substitutes.index');
                 Route::post('substitutes', [OneTimePickupsController::class, 'store'])->middleware('throttle:parent-pickup')->name('substitutes.store');
                 Route::delete('substitutes/{substitute}', [OneTimePickupsController::class, 'destroy'])->whereNumber('substitute')->name('substitutes.destroy');
+
+                // Exeats for boarders (Sprint 8).
+                Route::get('exeats', [ExeatsController::class, 'index'])->name('exeats.index');
+                Route::post('exeats', [ExeatsController::class, 'store'])->middleware('throttle:parent-pickup')->name('exeats.store');
+                Route::delete('exeats/{exeat}', [ExeatsController::class, 'destroy'])->whereNumber('exeat')->name('exeats.destroy');
 
                 // Web push on this phone (Sprint 7): the browser's push subscription.
                 Route::post('push-subscriptions', [PushSubscriptionsController::class, 'store'])->name('push.store');

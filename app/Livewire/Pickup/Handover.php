@@ -170,7 +170,7 @@ class Handover extends Component
             ]);
         } catch (ValidationException $e) {
             foreach ($e->errors() as $field => $messages) {
-                $this->addError($field === 'reason' || $field === 'again' ? $field : "{$key}.{$field}", $messages[0]);
+                $this->addError(in_array($field, ['reason', 'again', 'exeat'], true) ? $field : "{$key}.{$field}", $messages[0]);
             }
 
             return;

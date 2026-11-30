@@ -53,6 +53,20 @@
                         </div>
                     @endforeach
 
+                    @if ($options['boarder'])
+                        @if ($options['exeat'])
+                            <div class="border-b border-zinc-200 bg-sky-50 px-4 py-3 text-sm dark:border-zinc-700 dark:bg-sky-950/30" data-test="exeat">
+                                <span class="font-medium">{{ __('Boarder on an approved exeat') }}</span>:
+                                {{ __('leaves with :name, back by :back.', ['name' => $options['exeat']->collector_name, 'back' => $options['exeat']->returns_at->format('D j M H:i')]) }}
+                            </div>
+                        @else
+                            <div class="border-b-2 border-red-600 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 dark:bg-red-950/40 dark:text-red-200" role="alert" data-test="no-exeat">
+                                {{ __('Boarder with no approved exeat for now. Do not release; only a head can decide otherwise.') }}
+                            </div>
+                        @endif
+                    @endif
+                    <div class="px-4 pt-2"><flux:error name="exeat" /></div>
+
                     <div class="flex flex-col divide-y divide-zinc-100 dark:divide-zinc-800">
                         {{-- Today's substitutes --}}
                         @foreach ($options['substitutes'] as $sub)

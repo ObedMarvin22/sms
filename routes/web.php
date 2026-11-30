@@ -28,6 +28,7 @@ use App\Livewire\Assessment\Progress as AssessmentProgress;
 use App\Livewire\Assessment\Schemes as AssessmentSchemes;
 use App\Livewire\Attendance\Register as AttendanceRegister;
 use App\Livewire\Attendance\Today as AttendanceToday;
+use App\Livewire\Boarding\Exeats as BoardingExeats;
 use App\Livewire\Boarding\Houses as BoardingHouses;
 use App\Livewire\Chat\Inbox as ChatInbox;
 use App\Livewire\Chat\Review as ChatReview;
@@ -205,6 +206,8 @@ Route::domain('{school}.'.config('app.base_domain'))
             // Boarding (Sprint 8): houses, dormitories, beds (boarding.manage).
             Route::livewire('boarding', BoardingHouses::class)
                 ->middleware(['can:'.PermissionKey::BoardingManage->value, 'school.ready'])->name('boarding.houses');
+            Route::livewire('boarding/exeats', BoardingExeats::class)
+                ->middleware(['can:'.PermissionKey::ExeatApprove->value, 'school.ready'])->name('boarding.exeats');
 
             // Pickup (Sprint 8): the handover screen (pickup.release; who sees which classes:
             // HandoverRules) and restrictions (heads and administrators only).

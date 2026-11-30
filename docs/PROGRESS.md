@@ -304,7 +304,7 @@ child's house master or a head; the three parent backlog items below built in th
 - [x] 5. Handover screen: today's people, photos, substitutes, restrictions; check face and PIN;
       release logged and parents told; first pickup verified; hold when not verified.
 - [x] 6. Boarding: houses, dormitories, beds, bed allocations, house masters.
-- [ ] 7. Exeats: parent requests, house master or head approves, departure through the handover
+- [x] 7. Exeats: parent requests, house master or head approves, departure through the handover
       check, return recorded.
 - [ ] 8. Parent backlog: permission slips (agree, optional payment); requests to update contact,
       emergency and medical details (school approves); school documents for parents.
