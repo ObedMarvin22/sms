@@ -2,6 +2,7 @@
 
 use App\Enums\PermissionKey;
 use App\Http\Controllers\Api\V1\AnnouncementsController;
+use App\Http\Controllers\Api\V1\ChatController;
 use App\Http\Controllers\Api\V1\ChildAttendanceController;
 use App\Http\Controllers\Api\V1\ChildDocumentsController;
 use App\Http\Controllers\Api\V1\ChildFeesController;
@@ -48,6 +49,14 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('children/{student}/report-cards/{reportCard}.pdf', [ChildReportCardsController::class, 'pdf'])->whereNumber(['student', 'reportCard'])->name('children.report-card.pdf');
                 Route::post('children/{student}/payments', ChildPaymentController::class)->whereNumber('student')
                     ->middleware('throttle:parent-payment')->name('children.payments');
+
+                // Chat with the child's teachers (Sprint 7). Threads are found through the guardian.
+                Route::get('children/{student}/teachers', [ChatController::class, 'teachers'])->whereNumber('student')->name('children.teachers');
+                Route::post('children/{student}/teachers/{staff}/thread', [ChatController::class, 'open'])->whereNumber(['student', 'staff'])->name('children.teachers.thread');
+                Route::get('messages', [ChatController::class, 'index'])->name('messages.index');
+                Route::get('messages/{thread}', [ChatController::class, 'show'])->whereNumber('thread')->name('messages.show');
+                Route::post('messages/{thread}', [ChatController::class, 'send'])->whereNumber('thread')
+                    ->middleware('throttle:parent-chat')->name('messages.send');
 
                 Route::get('announcements', [AnnouncementsController::class, 'index'])->name('announcements.index');
                 Route::get('announcements/{announcement}', [AnnouncementsController::class, 'show'])->whereNumber('announcement')->name('announcements.show');

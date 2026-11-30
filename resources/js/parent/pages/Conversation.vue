@@ -1,0 +1,192 @@
+<script setup>
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { api } from '../api.js';
+import { session } from '../session.js';
+import ErrorNote from '../components/ErrorNote.vue';
+import ErrorState from '../components/ErrorState.vue';
+import Icon from '../components/Icon.vue';
+
+const props = defineProps({ id: { type: Number, required: true } });
+
+const thread = ref(null);
+const messages = ref([]);
+const seenUpTo = ref(0);
+const expectation = ref('');
+const error = ref(null);
+const body = ref('');
+const sending = ref(false);
+const sendError = ref(null);
+
+
+const lastId = computed(() => messages.value.at(-1)?.id ?? 0);
+const lastMine = computed(() => [...messages.value].reverse().find((m) => m.from_me)?.id ?? null);
+
+function scrollDown() {
+    nextTick(() => window.scrollTo({ top: document.body.scrollHeight }));
+}
+
+function nearBottom() {
+    return window.innerHeight + window.scrollY >= document.body.scrollHeight - 120;
+}
+
+async function load() {
+    error.value = null;
+    try {
+        const response = await api(`messages/${props.id}`);
+        thread.value = response.thread;
+        messages.value = response.data;
+        seenUpTo.value = response.seen_up_to ?? 0;
+        expectation.value = response.response_expectation ?? '';
+        session.chatUnread = response.unread ?? session.chatUnread;
+        scrollDown();
+    } catch (e) {
+        error.value = e.message;
+    }
+}
+
+// While on screen, new messages and "Seen" arrive every 12 s.
+async function poll() {
+    if (document.visibilityState !== 'visible' || thread.value === null) {
+        return;
+    }
+    try {
+        const stick = nearBottom();
+        const response = await api(`messages/${props.id}?after=${lastId.value}`);
+        const known = new Set(messages.value.map((m) => m.id));
+        const fresh = response.data.filter((m) => !known.has(m.id));
+        messages.value = [...messages.value, ...fresh];
+        seenUpTo.value = response.seen_up_to ?? seenUpTo.value;
+        session.chatUnread = response.unread ?? session.chatUnread;
+        thread.value = response.thread;
+        if (fresh.length && stick) {
+            scrollDown();
+        }
+    } catch {
+        // offline: try again on the next tick
+    }
+}
+
+async function send() {
+    if (body.value.trim() === '' || sending.value) {
+        return;
+    }
+    sending.value = true;
+    sendError.value = null;
+    try {
+        const message = (await api(`messages/${props.id}`, { method: 'POST', body: { body: body.value } })).data;
+        messages.value = [...messages.value.filter((m) => m.id !== message.id), message];
+        body.value = '';
+        scrollDown();
+    } catch (e) {
+        sendError.value = e.field('body') ?? e.message;
+    } finally {
+        sending.value = false;
+    }
+}
+
+function onKey(event) {
+    // On a computer, Enter sends and Shift + Enter starts a new line; on a phone, the button sends.
+    if (event.key === 'Enter' && !event.shiftKey && window.matchMedia('(pointer: fine)').matches) {
+        event.preventDefault();
+        send();
+    }
+}
+
+const dayOf = (iso) => new Date(iso).toDateString();
+function dayLabel(iso) {
+    const at = new Date(iso);
+    const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 86_400_000);
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    return at.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+let timer = null;
+onMounted(() => {
+    load();
+    timer = setInterval(poll, 12_000);
+    document.addEventListener('visibilitychange', poll);
+});
+onBeforeUnmount(() => {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', poll);
+});
+</script>
+
+<template>
+    <section class="mx-auto flex max-w-3xl flex-col">
+        <RouterLink :to="{ name: 'messages' }" class="press inline-flex items-center gap-1 self-start text-sm font-bold text-muted">
+            <Icon name="back" size="size-4" /> Messages
+        </RouterLink>
+
+        <ErrorState v-if="error" class="mt-6" :message="error" @retry="load" />
+
+        <template v-else-if="thread">
+            <header class="mt-3 flex items-center gap-3">
+                <span class="grid size-11 shrink-0 place-items-center rounded-full bg-school/15 text-lg font-bold">{{ thread.teacher.name[0] }}</span>
+                <div class="min-w-0">
+                    <h1 class="truncate text-xl font-bold tracking-tight" data-test="teacher-name">{{ thread.teacher.name }}</h1>
+                    <p class="text-sm text-muted">About {{ thread.child.name }}</p>
+                </div>
+            </header>
+            <p v-if="expectation" class="mt-3 flex items-center gap-2 text-sm text-muted">
+                <Icon name="clock" size="size-4" class="shrink-0" /> {{ expectation }}
+            </p>
+
+            <ol class="mt-5 flex flex-col pb-4" aria-live="polite" data-test="messages">
+                <li v-if="messages.length === 0" class="rounded-2xl bg-surface p-5 text-center text-sm text-muted ring-1 ring-line">
+                    Say hello and ask your question. Only you and {{ thread.teacher.name }} see this conversation, and the school keeps it.
+                </li>
+                <template v-for="(message, i) in messages" :key="message.id">
+                    <li v-if="i === 0 || dayOf(messages[i - 1].sent_at) !== dayOf(message.sent_at)" class="my-3 flex items-center gap-3 text-xs text-muted">
+                        <span class="h-px flex-1 bg-line"></span>{{ dayLabel(message.sent_at) }}<span class="h-px flex-1 bg-line"></span>
+                    </li>
+                    <li class="mb-2 flex flex-col" :class="message.from_me ? 'items-end' : 'items-start'">
+                        <p
+                            class="max-w-[85%] rounded-2xl px-3.5 py-2 break-words whitespace-pre-line sm:max-w-[70%]"
+                            :class="message.from_me ? 'rounded-br-md bg-school text-school-text' : 'rounded-bl-md bg-surface ring-1 ring-line'"
+                        >{{ message.body }}</p>
+                        <span class="mt-0.5 px-1 text-[11px] text-muted">
+                            {{ time(message.sent_at) }}
+                            <template v-if="message.id === lastMine && seenUpTo >= message.id"> · <span data-test="seen">Seen</span></template>
+                        </span>
+                    </li>
+                </template>
+            </ol>
+
+            <form
+                v-if="thread.open !== false"
+                class="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] -mx-4 border-t border-line bg-paper/95 px-4 pt-3 pb-3 backdrop-blur-md md:bottom-0"
+                @submit.prevent="send"
+            >
+                <ErrorNote class="mb-2" :message="sendError" />
+                <div class="flex items-end gap-2">
+                    <label class="sr-only" for="chat-body">Message</label>
+                    <textarea
+                        id="chat-body"
+                        v-model="body"
+                        rows="1"
+                        maxlength="2000"
+                        placeholder="Write a message"
+                        class="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-2xl bg-surface px-4 py-2.5 ring-1 ring-line outline-none focus:ring-2 focus:ring-school"
+                        @keydown="onKey"
+                    ></textarea>
+                    <button type="submit" class="press grid size-11 shrink-0 place-items-center rounded-full bg-school text-school-text disabled:opacity-50" :disabled="sending || body.trim() === ''" aria-label="Send" data-test="send">
+                        <Icon name="send" size="size-5" />
+                    </button>
+                </div>
+            </form>
+            <p v-else class="flex items-start gap-2 rounded-xl bg-surface p-4 text-sm text-muted ring-1 ring-line" data-test="closed">
+                <Icon name="lock" size="size-4" class="mt-0.5 shrink-0" />
+                This conversation is closed: {{ thread.teacher.name }} no longer teaches {{ thread.child.name }} this year. You can still read it.
+            </p>
+        </template>
+
+        <div v-else class="mt-6 space-y-3" aria-hidden="true">
+            <div class="skeleton h-11 w-1/2"></div>
+            <div class="skeleton h-14 w-3/5"></div>
+            <div class="ml-auto skeleton h-10 w-2/5"></div>
+        </div>
+    </section>
+</template>

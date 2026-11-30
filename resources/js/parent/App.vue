@@ -16,7 +16,9 @@ async function refreshUnread() {
         return;
     }
     try {
-        session.unread = (await api('notifications?per_page=1')).unread ?? 0;
+        const [notices, chats] = await Promise.all([api('notifications?per_page=1'), api('messages')]);
+        session.unread = notices.unread ?? 0;
+        session.chatUnread = chats.unread ?? 0;
     } catch {
         // offline or signed out: keep the last count
     }
@@ -62,12 +64,16 @@ watch(() => session.token, refreshUnread);
 
 const tabs = [
     { name: 'children', label: 'Children', icon: 'children' },
+    { name: 'messages', label: 'Messages', icon: 'chat' },
     { name: 'news', label: 'News', icon: 'news' },
     { name: 'notifications', label: 'Notices', icon: 'bell' },
     { name: 'account', label: 'Account', icon: 'user' },
 ];
 
-const activeTab = computed(() => ({ child: 'children', announcement: 'news' })[route.name] ?? route.name);
+const activeTab = computed(() => ({ child: 'children', announcement: 'news', conversation: 'messages' })[route.name] ?? route.name);
+
+// The red count on a tab: notices on Notices, unread chat messages on Messages.
+const badge = (name) => (name === 'notifications' ? session.unread : name === 'messages' ? session.chatUnread : 0);
 
 const schoolInitials = computed(() =>
     session.school.name
@@ -101,8 +107,8 @@ const schoolInitials = computed(() =>
                             >
                                 <Icon :name="tab.icon" size="size-4.5" />
                                 {{ tab.label }}
-                                <span v-if="tab.name === 'notifications' && session.unread > 0" class="rounded-full bg-absent px-1.5 text-[11px] leading-5 font-bold text-white">
-                                    {{ session.unread > 99 ? '99+' : session.unread }}
+                                <span v-if="badge(tab.name) > 0" class="rounded-full bg-absent px-1.5 text-[11px] leading-5 font-bold text-white">
+                                    {{ badge(tab.name) > 99 ? '99+' : badge(tab.name) }}
                                 </span>
                             </RouterLink>
                         </li>
@@ -139,10 +145,10 @@ const schoolInitials = computed(() =>
                         <span class="relative">
                             <Icon :name="tab.icon" size="size-6" />
                             <span
-                                v-if="tab.name === 'notifications' && session.unread > 0"
+                                v-if="badge(tab.name) > 0"
                                 class="absolute -top-1.5 -right-2.5 min-w-[18px] rounded-full bg-absent px-1 text-center text-[11px] leading-[18px] font-bold text-white ring-2 ring-surface"
                             >
-                                {{ session.unread > 99 ? '99+' : session.unread }}
+                                {{ badge(tab.name) > 99 ? '99+' : badge(tab.name) }}
                                 <span class="sr-only">unread</span>
                             </span>
                         </span>

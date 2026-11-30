@@ -19,6 +19,8 @@ export const session = reactive({
     token: readToken(),
     me: null,
     unread: 0,
+    // Unread chat messages, for the Messages tab.
+    chatUnread: 0,
     // Goes up when the parent pulls down to refresh; screens watch it and load again.
     refreshes: 0,
     online: navigator.onLine,
@@ -45,6 +47,7 @@ export function forget() {
     session.token = null;
     session.me = null;
     session.unread = 0;
+    session.chatUnread = 0;
     try {
         localStorage.removeItem(TOKEN_KEY);
     } catch {

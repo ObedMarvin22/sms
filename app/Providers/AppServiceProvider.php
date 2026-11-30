@@ -152,6 +152,9 @@ class AppServiceProvider extends ServiceProvider
         // Each payment start calls Paystack and stores an attempt.
         RateLimiter::for('parent-payment', fn (Request $request) => Limit::perMinute(10)->by('pay|'.$request->user()?->getAuthIdentifier()));
 
+        // Chat messages: plenty for a conversation, too few to flood a teacher.
+        RateLimiter::for('parent-chat', fn (Request $request) => Limit::perMinute(20)->by('chat|'.$request->user()?->getAuthIdentifier()));
+
         RateLimiter::for('parent-login', fn (Request $request) => [
             Limit::perMinute(5)->by('login|'.$phone($request).'|'.$request->ip()),
             Limit::perMinute(30)->by('login-ip|'.$request->ip()),

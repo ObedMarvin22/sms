@@ -30,6 +30,8 @@ final class SchoolSettings
         'sms_low_credit_threshold' => 100,
         // Show class and subject positions (1st, 2nd…) on results and report cards (Sprint 6).
         'show_positions' => false,
+        // Shown to parents above their conversations with teachers (Sprint 7); empty shows nothing.
+        'chat_response_expectation' => 'Teachers usually reply within 2 school days.',
     ];
 
     /**

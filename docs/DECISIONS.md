@@ -1504,3 +1504,22 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   (`ChatRules::studentIdsTaughtBy`) and their guardians above "contact only"; the list is loaded
   only while the picker is open, so polling stays cheap.
 - Enter sends, Shift + Enter starts a new line. The last 50 messages show, with "Show earlier".
+
+## 2026-11-30 — Parent chat in the parent app (Sprint 7 step 3)
+
+- **A Messages tab** in the parent app (between Children and News) with its own unread badge.
+  "New message" asks which child (skipped with one child), then lists that child's teachers by
+  name and role ("Class teacher, Mathematics"). Teachers' phone numbers and emails are never
+  sent to the app.
+- **API** (`/api/v1`, parent token): `children/{id}/teachers`, `POST
+  children/{id}/teachers/{staff}/thread`, `messages`, `messages/{id}` (latest 50, or
+  `?after=id` for polling; opening marks it read and returns the teacher's read mark for
+  "Seen"), `POST messages/{id}` (20 a minute per parent).
+- **Polling:** a conversation every 12 s and the list every 30 s, only while on screen.
+- **Access:** a guardian sees conversations only about children they still see in the app; if
+  a guardian is set to "contact only", their threads about that child disappear from their
+  app. The teacher keeps them, and the school keeps every message. A thread whose teacher no
+  longer teaches the child stays readable, closed.
+- **Response expectation:** `chat_response_expectation` in school settings, default "Teachers
+  usually reply within 2 school days.", shown above the list and each conversation (editable
+  in step 7).
