@@ -1729,3 +1729,24 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   the exeat "out" and links the handover record.
 - **Return:** "Back at school" (the house master, a head, or handover staff) marks it
   returned. One still out after its return time shows as **overdue**, in red.
+
+## 2026-11-30 — Parent backlog items (Sprint 8 step 8)
+
+- **School documents** (Parents → Documents; parent app News → School documents): heads and
+  administrators publish a PDF or photo for the whole school or chosen classes; parents see
+  the live ones for their children's current classes and download them. Withdrawn, never
+  deleted.
+- **Permission slips** (Parents → Permission slips; parent app News → Permission slips): class
+  teachers send to their own classes, heads to any (the announcements rule), with an
+  answer-by date and an optional cost. Families get a notice. **One final answer per child**,
+  from a guardian with full access, until the answer-by date. **Agreeing to a slip with a
+  cost adds it to the child's fees** as a ledger adjustment ("Permission slip: …", made in the
+  sender's name through `AdjustBalance`), paid like any fee. Nothing is charged for a decline.
+  Staff see agreed, declined and no answer, per slip.
+- **Updating details** (parent app Account → Update my details; People → Change requests):
+  parents ask to change their email, other phone, occupation and address (not the main phone,
+  their sign-in), and, with full access, a child's emergency contacts (up to three) and
+  allergies and medical notes. **Nothing changes until the office (`students.manage`)
+  approves.** Declining needs a note. A newer request replaces a waiting one. Each request
+  keeps what it replaced. New: `students.allergies` and `medical_notes`, and
+  `emergency_contacts`. Both are shown on the staff student page, with allergies in red.

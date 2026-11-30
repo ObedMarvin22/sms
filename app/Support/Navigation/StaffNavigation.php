@@ -27,6 +27,7 @@ final class StaffNavigation
             new NavItem('Students', 'user-group', 'students.index', PermissionKey::StudentsView, 'People'),
             new NavItem('Class lists', 'queue-list', 'class-lists.index', PermissionKey::StudentsView, 'People'),
             new NavItem('Guardians', 'phone', 'guardians.index', PermissionKey::StudentsView, 'People'),
+            new NavItem('Change requests', 'pencil-square', 'change-requests.index', PermissionKey::StudentsManage, 'People'),
             new NavItem('Promotion', 'arrow-trending-up', 'students.promotion', PermissionKey::StudentsManage, 'People'),
             new NavItem('Staff', 'users', 'staff.index', PermissionKey::StaffManage, 'People'),
 

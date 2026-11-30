@@ -68,6 +68,11 @@ onMounted(load);
                     <span class="text-xs text-faint">Used to sign in</span>
                 </div>
             </dl>
+            <RouterLink :to="{ name: 'details' }" class="press flex items-center gap-3 border-t border-line px-5 py-3.5 text-sm font-bold hover:bg-paper/60" data-test="details-link">
+                <Icon name="user" class="text-faint" />
+                <span class="flex-1">Update my details, emergency contacts and medical notes</span>
+                <Icon name="chevron" size="size-4" class="text-faint" />
+            </RouterLink>
         </div>
 
         <p class="px-1 text-sm text-muted">To change your name or phone number, ask the school office: your phone number is also how you sign in.</p>

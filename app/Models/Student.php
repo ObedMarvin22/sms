@@ -28,6 +28,8 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property CarbonImmutable $admitted_on
  * @property StudentStatus $status
  * @property Residence $residence
+ * @property string|null $allergies Seen by staff; changed through DetailChanges.
+ * @property string|null $medical_notes
  * @property-read string $full_name
  */
 #[Fillable(['admission_number', 'first_name', 'last_name', 'other_names', 'gender', 'date_of_birth', 'admitted_on'])]
@@ -104,7 +106,7 @@ class Student extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()->useLogName('students')
-            ->logOnly(['admission_number', 'first_name', 'last_name', 'other_names', 'gender', 'date_of_birth', 'status', 'residence'])
+            ->logOnly(['admission_number', 'first_name', 'last_name', 'other_names', 'gender', 'date_of_birth', 'status', 'residence', 'allergies', 'medical_notes'])
             ->logOnlyDirty()->dontLogEmptyChanges();
     }
 

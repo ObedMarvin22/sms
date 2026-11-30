@@ -54,6 +54,7 @@ use App\Livewire\Fees\Messages as FeeMessages;
 use App\Livewire\Fees\Payments as FeePayments;
 use App\Livewire\Fees\Structures as FeeStructures;
 use App\Livewire\Grading\Scales as GradingScales;
+use App\Livewire\Guardians\ChangeRequests as GuardianChangeRequests;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
@@ -148,6 +149,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('students', StudentsIndex::class)->name('students.index');
                 Route::middleware('can:'.PermissionKey::StudentsManage->value)->group(function () {
                     Route::livewire('students/promotion', StudentsPromotion::class)->name('students.promotion');
+                    Route::livewire('change-requests', GuardianChangeRequests::class)->name('change-requests.index');
                     Route::livewire('students/import', StudentsImport::class)->name('students.import');
                     Route::get('students/import/template', StudentImportTemplateController::class)->name('students.import.template');
                 });

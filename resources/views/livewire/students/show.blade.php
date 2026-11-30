@@ -27,6 +27,28 @@
 
     <livewire:students.guardians :student-id="$student->id" />
 
+    {{-- Health and emergency contacts (parents ask to change them; the office approves). --}}
+    @php($emergency = \App\Models\EmergencyContact::where('student_id', $student->id)->orderBy('position')->get())
+    <div class="grid gap-4 rounded-xl border border-zinc-200 p-4 sm:grid-cols-2 dark:border-zinc-700" data-test="health">
+        <div>
+            <flux:heading>{{ __('Allergies and medical notes') }}</flux:heading>
+            @if ($student->allergies || $student->medical_notes)
+                @if ($student->allergies)<div class="mt-1 font-medium text-red-700 dark:text-red-400">{{ __('Allergies: :list', ['list' => $student->allergies]) }}</div>@endif
+                @if ($student->medical_notes)<p class="mt-1 text-sm whitespace-pre-line">{{ $student->medical_notes }}</p>@endif
+            @else
+                <flux:text size="sm" class="mt-1">{{ __('None on file.') }}</flux:text>
+            @endif
+        </div>
+        <div>
+            <flux:heading>{{ __('Emergency contacts') }}</flux:heading>
+            @forelse ($emergency as $contact)
+                <div class="mt-1 text-sm">{{ $contact->name }} <span class="text-zinc-500">({{ $contact->relationship }})</span> {{ $contact->phone }}</div>
+            @empty
+                <flux:text size="sm" class="mt-1">{{ __('None on file.') }}</flux:text>
+            @endforelse
+        </div>
+    </div>
+
     <livewire:students.fees :student-id="$student->id" />
 
     <div>

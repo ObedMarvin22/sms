@@ -306,7 +306,7 @@ child's house master or a head; the three parent backlog items below built in th
 - [x] 6. Boarding: houses, dormitories, beds, bed allocations, house masters.
 - [x] 7. Exeats: parent requests, house master or head approves, departure through the handover
       check, return recorded.
-- [ ] 8. Parent backlog: permission slips (agree, optional payment); requests to update contact,
+- [x] 8. Parent backlog: permission slips (agree, optional payment); requests to update contact,
       emergency and medical details (school approves); school documents for parents.
 - [ ] 9. Speed and demo data.
 
@@ -332,9 +332,9 @@ features came up while reviewing the parent app; each gets a slot when its sprin
 - [ ] One payment for several children (one Paystack checkout, a receipt per child).
 - [ ] Fee due dates from instalment plans, with push reminders and "Pay now".
 - [ ] School calendar: term dates, holidays and school events, "add to my calendar".
-- [ ] Permission slips (excursions) with agree and optional payment. Fits Sprint 8.
-- [ ] Parent asks to update contact details, emergency contacts and medical notes; the school
-      approves each change. Fits Sprint 8.
-- [ ] School documents for parents (booklist, rules, uniform list). Fits Sprint 8.
+- [x] Permission slips (excursions) with agree and optional payment. Fits Sprint 8. Done in Sprint 8.
+- [x] Parent asks to update contact details, emergency contacts and medical notes; the school
+      approves each change. Fits Sprint 8. Done in Sprint 8.
+- [x] School documents for parents (booklist, rules, uniform list). Fits Sprint 8. Done in Sprint 8.
 - Later: children in two schools under one login; feeding or canteen wallet; Twi, Ga and Ewe;
   optional per-school setting to show submitted marks to parents during the term.

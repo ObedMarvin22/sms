@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\ChildHomeworkController;
 use App\Http\Controllers\Api\V1\ChildPaymentController;
 use App\Http\Controllers\Api\V1\ChildrenController;
 use App\Http\Controllers\Api\V1\ChildReportCardsController;
+use App\Http\Controllers\Api\V1\DetailsController;
 use App\Http\Controllers\Api\V1\ExeatsController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
@@ -97,6 +98,8 @@ Route::domain('{school}.'.config('app.base_domain'))
 
                 Route::get('documents', [SchoolDocumentsController::class, 'index'])->name('documents.index');
                 Route::get('slips', [PermissionSlipsController::class, 'index'])->name('slips.index');
+                Route::get('details', [DetailsController::class, 'show'])->name('details.show');
+                Route::post('details', [DetailsController::class, 'store'])->middleware('throttle:parent-pickup')->name('details.store');
                 Route::post('slips/{slip}/answer', [PermissionSlipsController::class, 'answer'])->whereNumber('slip')->name('slips.answer');
                 Route::get('documents/{document}/file', [SchoolDocumentsController::class, 'file'])->whereNumber('document')->name('documents.file');
 
