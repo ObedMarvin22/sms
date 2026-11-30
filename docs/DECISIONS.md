@@ -1611,3 +1611,22 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   shows a count. The teacher has notes to a few other 4A families. A class notice from the
   teacher lets the parent try "Reply privately". It does nothing if the teacher already has
   conversations, and running it again changes nothing.
+
+## 2026-11-30 — Sprint 8 choices and homework (Sprint 8 step 1)
+
+Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For homework:
+
+- **Who sets it:** the subject's teacher in the class (the marks rule), the class teacher for
+  any subject their class takes (primary class teachers teach most subjects), and heads
+  (`grades.approve`). Assessment → Homework lists exactly those classes and subjects.
+- **What:** title (3–120), optional details (up to 3,000), optional due date (not in the past
+  when set), one optional photo or PDF (the chat attachments' rules, now shared as
+  `Support\Files\PrivateFile`, stored under `homework/{school}/{stream}/`). Changing it is
+  allowed; removing it soft-deletes, so the record stays. Logged (`homework` log).
+- **Parents:** a Homework tab on each child (between Attendance and Results), this term's
+  homework newest first, for the child's current class and the subjects they take (SHS
+  electives only for those programmes). Items since the last visit show "New", and the tab
+  shows a count (`homework_seen_id` on the guardian's link, moved when the list is opened).
+- **17:00 summary:** `homework:summary` (weekdays at 17:00) sends one push per family with
+  notices on, e.g. "Kofi: Mathematics, Science". Nothing on a day with no new homework.
+- **Context panel:** the teacher's "About {child}" panel shows the child's three latest homework.

@@ -25,6 +25,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property GuardianAccess $access_level
  * @property bool $is_primary
  * @property bool $can_pick_up
+ * @property int|null $homework_seen_id The newest homework this guardian has seen for the child.
  * @property-read Guardian $guardian
  * @property-read Student $student
  */

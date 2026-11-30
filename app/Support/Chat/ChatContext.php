@@ -3,6 +3,7 @@
 namespace App\Support\Chat;
 
 use App\Actions\Chat\ChatRules;
+use App\Actions\Homework\HomeworkRules;
 use App\Enums\ScoreStatus;
 use App\Models\AssessmentScore;
 use App\Models\AttendanceRecord;
@@ -15,7 +16,7 @@ use App\Support\Results\AttendanceSummary;
  * The teacher's context panel beside a conversation (SPEC section 10): the child's attendance
  * this term and recent marks. Marks are only for what this teacher may see: every subject for
  * the class teacher, otherwise the subjects they teach the child. A few small queries, loaded
- * only when the panel is opened (not on every poll). Homework joins in Sprint 8.
+ * only when the panel is opened (not on every poll). And the child's latest homework.
  */
 final class ChatContext
 {
@@ -28,13 +29,14 @@ final class ChatContext
      *     term: string|null,
      *     attendance: array{present: int, total: int}|null,
      *     days: list<array{date: string, status: string, label: string}>,
-     *     marks: list<array{task: string, subject: string, date: string, mark: string}>
+     *     marks: list<array{task: string, subject: string, date: string, mark: string}>,
+     *     homework: list<array{title: string, subject: string, due: string|null}>
      * }
      */
     public static function for(Student $student, Staff $staff): array
     {
         $term = Term::current()->first();
-        $context = ['term' => $term?->name, 'attendance' => null, 'days' => [], 'marks' => []];
+        $context = ['term' => $term?->name, 'attendance' => null, 'days' => [], 'marks' => [], 'homework' => []];
         if ($term === null) {
             return $context;
         }
@@ -53,6 +55,10 @@ final class ChatContext
                 'status' => $record->status->value,
                 'label' => $record->status->label(),
             ];
+        }
+
+        foreach (HomeworkRules::forChild($student, $term)->limit(3)->get() as $homework) {
+            $context['homework'][] = ['title' => $homework->title, 'subject' => $homework->subject->name, 'due' => $homework->due_on?->format('D j M')];
         }
 
         $contact = ChatRules::teachersFor($student)[$staff->id] ?? null;
