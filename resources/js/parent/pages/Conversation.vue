@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { api } from '../api.js';
 import { session } from '../session.js';
 import ChatAttachment from '../components/ChatAttachment.vue';
@@ -14,7 +15,8 @@ const messages = ref([]);
 const seenUpTo = ref(0);
 const expectation = ref('');
 const error = ref(null);
-const body = ref('');
+// A reply to a class notice arrives with a starting line (?draft=).
+const body = ref(typeof useRoute().query.draft === 'string' ? useRoute().query.draft : '');
 const file = ref(null);
 const picker = ref(null);
 const MAX_BYTES = 5 * 1024 * 1024;

@@ -1537,3 +1537,16 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   tap. The app checks type and size before uploading, and the server checks again.
 - Attachments are kept with their messages and are never deleted (the retention rule). On
   shared hosting they count towards the school's disk space; R2 can replace the disk later.
+
+## 2026-11-30 — Class broadcasts (Sprint 7 step 5)
+
+- **A class broadcast is an announcement** from the class teacher to their own class. Class
+  teachers could already send those, with "seen by" counts and the parent app's News tab, so
+  there is no second broadcast system to keep in step with it. What step 5 adds is the
+  one-way-then-private part: a notice from a teacher of the family's child shows **"Reply
+  privately to {teacher}"**, which opens (or starts) the conversation about that child with a
+  first line naming the notice. Whole-school notices from the office have no reply button.
+- **Messages → "Message the class"** (class teachers and heads) opens Announcements' form,
+  with the class already chosen when the teacher has only one.
+- Who may reply is worked out per child with the chat rules (`AnnouncementReplyOptions`), and
+  only for a single announcement, not the list.

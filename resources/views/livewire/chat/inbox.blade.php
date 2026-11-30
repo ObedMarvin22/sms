@@ -17,9 +17,14 @@
             <flux:heading size="xl">{{ __('Messages') }}</flux:heading>
             <flux:text>{{ __('Private conversations with the families of the children you teach. Messages are kept by the school and cannot be deleted.') }}</flux:text>
         </div>
-        @if ($this->staff)
-            <flux:button wire:click="startNew" variant="primary" icon="pencil-square" data-test="new-conversation">{{ __('New message') }}</flux:button>
-        @endif
+        <div class="flex flex-wrap gap-2">
+            @if ($canMessageClass)
+                <flux:button :href="route('announcements.index', ['new' => 1])" icon="megaphone" data-test="message-class">{{ __('Message the class') }}</flux:button>
+            @endif
+            @if ($this->staff)
+                <flux:button wire:click="startNew" variant="primary" icon="pencil-square" data-test="new-conversation">{{ __('New message') }}</flux:button>
+            @endif
+        </div>
     </div>
 
     @if (! $this->staff)

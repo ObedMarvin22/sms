@@ -24,6 +24,7 @@ use Livewire\Livewire;
 
 beforeEach(function () {
     $this->school = setUpChatSchool();
+    $this->onSchool($this->school); // route() inside Livewire views needs the school
     $this->p4 = chatStream('Primary 4');
     $this->p5 = chatStream('Primary 5');
     $this->ama = chatChild('Ama', $this->p4);

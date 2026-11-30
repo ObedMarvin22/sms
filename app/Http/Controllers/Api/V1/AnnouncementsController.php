@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Chat\AnnouncementReplyOptions;
 use App\Actions\ParentApp\ListParentAnnouncements;
 use App\Http\Resources\V1\AnnouncementResource;
 use Illuminate\Http\Request;
@@ -14,8 +15,14 @@ class AnnouncementsController extends ParentController
         return AnnouncementResource::collection($announcements->handle($this->guardian($request)));
     }
 
-    public function show(Request $request, int $announcement, ListParentAnnouncements $announcements): AnnouncementResource
+    /**
+     * One announcement. A class teacher's notice also says how to reply privately (reply_to).
+     */
+    public function show(Request $request, int $announcement, ListParentAnnouncements $announcements, AnnouncementReplyOptions $replies): AnnouncementResource
     {
-        return new AnnouncementResource($announcements->find($this->guardian($request), $announcement));
+        $guardian = $this->guardian($request);
+        $item = $announcements->find($guardian, $announcement);
+
+        return new AnnouncementResource($item->setAttribute('reply_to', $replies->handle($guardian, $item)));
     }
 }

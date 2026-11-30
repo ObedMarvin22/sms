@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Chat;
 
+use App\Actions\Announcements\AnnouncementRules;
 use App\Actions\Chat\ChatRules;
 use App\Actions\Chat\ListChatThreads;
 use App\Actions\Chat\MarkChatThreadRead;
@@ -69,9 +70,16 @@ class Inbox extends Component
     /** The New message picker is open (its pupil list is only loaded then). */
     public bool $picking = false;
 
+    /**
+     * Class teachers (and heads) can message a whole class: a one-way announcement that parents
+     * answer privately here. Worked out once, not on every poll.
+     */
+    public bool $canMessageClass = false;
+
     public function mount(): void
     {
         $this->authorize(PermissionKey::MessagesParents->value);
+        $this->canMessageClass = AnnouncementRules::streamsFor($this->user())->isNotEmpty();
 
         if ($this->selected !== null) {
             $this->markRead();
