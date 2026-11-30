@@ -33,7 +33,7 @@ const other = computed(() => (error.value && !error.value.field('phone') && !err
 
 <template>
     <section class="mx-auto max-w-sm">
-        <AuthHeader :title="`Welcome to ${session.school.name}`" text="Follow your children's attendance, fees and school news." />
+        <AuthHeader :title="`Welcome to ${session.school.name}`" text="Follow your children's attendance, results, fees and school news." />
 
         <form class="space-y-4 rounded-2xl bg-surface p-5 ring-1 ring-line" novalidate @submit.prevent="submit">
             <TextField v-model="phone" label="Phone number" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 412 3456" :error="error?.field('phone')" required />
