@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
 use App\Http\Controllers\Api\V1\OneTimePickupsController;
 use App\Http\Controllers\Api\V1\ParentAuthController;
+use App\Http\Controllers\Api\V1\PermissionSlipsController;
 use App\Http\Controllers\Api\V1\PickupPersonsController;
 use App\Http\Controllers\Api\V1\PushSubscriptionsController;
 use App\Http\Controllers\Api\V1\SchoolDocumentsController;
@@ -95,6 +96,8 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::delete('push-subscriptions', [PushSubscriptionsController::class, 'destroy'])->name('push.destroy');
 
                 Route::get('documents', [SchoolDocumentsController::class, 'index'])->name('documents.index');
+                Route::get('slips', [PermissionSlipsController::class, 'index'])->name('slips.index');
+                Route::post('slips/{slip}/answer', [PermissionSlipsController::class, 'answer'])->whereNumber('slip')->name('slips.answer');
                 Route::get('documents/{document}/file', [SchoolDocumentsController::class, 'file'])->whereNumber('document')->name('documents.file');
 
                 Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications.index');

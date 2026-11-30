@@ -14,6 +14,7 @@ import Pickup from './pages/Pickup.vue';
 import Notifications from './pages/Notifications.vue';
 import SetPassword from './pages/SetPassword.vue';
 import SignIn from './pages/SignIn.vue';
+import Slips from './pages/Slips.vue';
 
 // Hash URLs (/parent#/children/5): one Laravel page serves every screen, also offline.
 export const router = createRouter({
@@ -29,6 +30,7 @@ export const router = createRouter({
         { path: '/pickup', name: 'pickup', component: Pickup },
         { path: '/exeats', name: 'exeats', component: Exeats },
         { path: '/documents', name: 'documents', component: Documents },
+        { path: '/slips', name: 'slips', component: Slips },
         { path: '/news/:id(\\d+)', name: 'announcement', component: Announcement, props: (route) => ({ id: Number(route.params.id) }) },
         { path: '/notifications', name: 'notifications', component: Notifications },
         { path: '/account', name: 'account', component: Account },

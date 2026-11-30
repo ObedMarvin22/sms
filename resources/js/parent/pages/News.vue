@@ -44,6 +44,11 @@ watch(() => session.refreshes, () => load());
             <span class="flex-1"><span class="block font-bold">School documents</span><span class="text-sm text-muted">Booklists, rules and uniform lists</span></span>
             <Icon name="chevron" size="size-4" class="text-faint" />
         </RouterLink>
+        <RouterLink :to="{ name: 'slips' }" class="press mt-3 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line hover:bg-paper/60" data-test="slips-link">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-ink"><Icon name="check" /></span>
+            <span class="flex-1"><span class="block font-bold">Permission slips</span><span class="text-sm text-muted">Trips and activities to agree to</span></span>
+            <Icon name="chevron" size="size-4" class="text-faint" />
+        </RouterLink>
 
         <ErrorState v-if="error" class="mt-6" :message="error" @retry="load()" />
 

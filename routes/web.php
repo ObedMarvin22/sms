@@ -22,6 +22,7 @@ use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
+use App\Livewire\Announcements\Slips as PermissionSlipsScreen;
 use App\Livewire\Assessment\ClassTasks as AssessmentClassTasks;
 use App\Livewire\Assessment\CommentSheet as AssessmentCommentSheet;
 use App\Livewire\Assessment\MarkSheet as AssessmentMarkSheet;
@@ -199,6 +200,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 ->name('announcements.index');
             Route::middleware(['can:'.PermissionKey::AnnouncementsSend->value, 'school.ready'])->group(function () {
                 Route::livewire('documents', AnnouncementDocuments::class)->name('documents.index');
+                Route::livewire('permission-slips', PermissionSlipsScreen::class)->name('slips.index');
                 Route::get('documents/{document}/file', SchoolDocumentFileController::class)->whereNumber('document')->name('documents.file');
             });
 
