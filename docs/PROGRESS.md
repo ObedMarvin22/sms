@@ -263,7 +263,7 @@ days"; heads review only reported threads or after a logged complaint.
 
 - [x] 1. Threads and messages: one thread per child, guardian and teacher; who may message whom;
       messages never deleted; read marks.
-- [ ] 2. Teacher inbox (staff app): threads, unread counts, conversation, reply, polling.
+- [x] 2. Teacher inbox (staff app): threads, unread counts, conversation, reply, polling.
 - [ ] 3. Parent chat (parent app): Messages tab over `/api/v1`, polling, "Seen" marks.
 - [ ] 4. Attachments: photos and PDFs up to 5 MB, private per school.
 - [ ] 5. Class broadcasts from the class teacher; parents reply privately.

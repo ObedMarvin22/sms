@@ -23,6 +23,7 @@ use App\Livewire\Assessment\Progress as AssessmentProgress;
 use App\Livewire\Assessment\Schemes as AssessmentSchemes;
 use App\Livewire\Attendance\Register as AttendanceRegister;
 use App\Livewire\Attendance\Today as AttendanceToday;
+use App\Livewire\Chat\Inbox as ChatInbox;
 use App\Livewire\Classes\Index as ClassesIndex;
 use App\Livewire\Classes\Subjects as ClassSubjects;
 use App\Livewire\Console\Invoices as ConsoleInvoices;
@@ -180,6 +181,11 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::livewire('announcements', AnnouncementsIndex::class)
                 ->middleware(['can:'.PermissionKey::AnnouncementsSend->value, 'school.ready'])
                 ->name('announcements.index');
+
+            // Messages with parents (Sprint 7). Who may chat with whom: ChatRules.
+            Route::livewire('messages', ChatInbox::class)
+                ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
+                ->name('messages.index');
 
             // Payments and receipts: finance.view or payments.record (Gate in AppServiceProvider).
             Route::middleware(['can:view-payments', 'school.ready'])->group(function () {

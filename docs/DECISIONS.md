@@ -1491,3 +1491,16 @@ Obed chose the recommended options for Sprint 7 (see PROGRESS.md). For this step
   has seen. "Seen" and unread counts come from comparing ids, so reading is one small update and
   no per-message rows. Sending marks the thread read for the sender.
 - Messages are plain text up to 2,000 characters (attachments come in step 4).
+
+## 2026-11-30 — Teacher inbox (Sprint 7 step 2)
+
+- **Staff → Parents → Messages** (`messages.index`, `messages.parents`): the teacher's own
+  conversations only (looked up through their staff record), newest first, unread counts, the
+  last message, search by child or parent. Heads and administrators without a teaching staff
+  record see an explanation; reviewing other teachers' threads is step 7's safeguarding review.
+- **Polling:** the screen refreshes every 12 s with a conversation open and every 30 s without;
+  each refresh also moves the teacher's read mark, so parents see "Seen".
+- **Starting a conversation:** "New message" lists only the pupils the teacher teaches this year
+  (`ChatRules::studentIdsTaughtBy`) and their guardians above "contact only"; the list is loaded
+  only while the picker is open, so polling stays cheap.
+- Enter sends, Shift + Enter starts a new line. The last 50 messages show, with "Show earlier".
