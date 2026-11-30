@@ -1750,3 +1750,15 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   approves.** Declining needs a note. A newer request replaces a waiting one. Each request
   keeps what it replaced. New: `students.allergies` and `medical_notes`, and
   `emergency_contacts`. Both are shown on the staff student page, with allergies in red.
+
+## 2026-11-30 — Sprint 8 speed and demo data (Sprint 8 step 9)
+
+- **Speed:** the handover list for a child, and the parent's homework list, take the same number
+  of queries for 1 or 8 pickup persons and for 3 or 20 homework items (`PickupSpeedTest`).
+- **`DemoPickupSeeder`** (Greenhill, after DemoChatSeeder): two homework items for Primary 4A;
+  "Abena Mensah (Aunt)" as an active pickup person for the demo parent's child in 4A, with a
+  photo and the demo PIN `DemoPickupSeeder::PIN` (the SMS confirmation step is skipped for the
+  demo only); a restriction on another 4A child; a permission slip with a GH₵30.00 cost from
+  the demo teacher; and the school rules document. Running it again changes nothing.
+- **No demo boarders:** making demo students boarders would change the fee demo (boarding fee
+  structures), so boarding and exeats are tried by setting up a house by hand.

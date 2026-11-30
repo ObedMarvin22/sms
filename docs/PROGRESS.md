@@ -308,13 +308,20 @@ child's house master or a head; the three parent backlog items below built in th
       check, return recorded.
 - [x] 8. Parent backlog: permission slips (agree, optional payment); requests to update contact,
       emergency and medical details (school approves); school documents for parents.
-- [ ] 9. Speed and demo data.
+- [x] 9. Speed and demo data.
 
 Done when:
-- [ ] a child is released only to a verified, authorised person, and every release is logged (tested)
-- [ ] restrictions cannot be changed by parents and always show at handover (tested)
-- [ ] parents see homework and can request an exeat; house masters approve it (tested)
-- [ ] local suite green
+- [x] a child is released only to a verified, authorised person, and every release is logged (tested; handover checked in the browser)
+- [x] restrictions cannot be changed by parents and always show at handover (tested)
+- [x] parents see homework and can request an exeat; house masters approve it (tested; homework checked in the browser)
+- [x] local suite green; GitHub CI not checked from here (no `gh`)
+
+**Sprint 8 done (2026-11-30). STOP for review.** Not checked in the browser: Restrictions,
+Boarding houses, Exeats, Documents, Change requests and Permission slips as a head or
+administrator (they must set up two-factor first), and the exeat screens (the demo data has no
+boarders, so as not to disturb the fee demo). All are covered by tests. Deferred: demo
+boarding data; photos of guardians for the handover screen; SMS for "child collected"
+(built, off until a school turns it on).
 
 - [ ] Sprint 9 — finance reports and dry run. **STOP for review.**
 
