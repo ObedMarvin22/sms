@@ -1457,3 +1457,18 @@ review at the end of the sprint.
   usual promotion permission; **going against one is the head's call** (`grades.approve`) and
   needs a reason; each override is logged with the recommendation, the decision and the reason
   (`ApplyPromotions`, which then calls the existing `PromoteStudents`).
+
+## 2026-11-30 — Demo results and speed (Sprint 6 step 8)
+
+- **Demo heads:** `head@greenhill.test` (Joseph Asamoah) and `head@hillview.test` (Grace
+  Ofori), headteachers, password `DemoSchoolsSeeder::PASSWORD`. Heads must set up two-factor at
+  first sign-in, so whoever tests sets it up on their own phone.
+- **`DemoResultsSeeder`** (after `DemoAssessmentSeeder`, skipped by the other seeder tests): the
+  standard grade scales with a pass mark of 50; results for every submitted sheet; averages for
+  every class; remarks for Greenhill's Primary 2A and 3A; and those two classes' report cards
+  made, approved and published **through the real Actions** by the demo head, so the demo
+  parent (Comfort Opoku) has report cards and notices for Fiifi and Prince Kwabena. Those two
+  classes are always fully submitted in the demo data. Running it again changes nothing.
+- **Speed:** compiling a class reads all its report cards in one query (it was one per student);
+  tests check compiling and gathering a report card take the same number of queries for small
+  and large classes.
