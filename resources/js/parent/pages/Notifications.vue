@@ -23,6 +23,7 @@ const kinds = {
     pickup: { icon: 'user', tone: 'bg-late-soft text-late' },
     collected: { icon: 'check', tone: 'bg-present-soft text-present' },
     exeat: { icon: 'calendar', tone: 'bg-excused-soft text-excused' },
+    slip: { icon: 'check', tone: 'bg-late-soft text-late' },
 };
 
 async function load(more = false) {
@@ -50,6 +51,12 @@ async function open(notice) {
     }
     if (notice.kind === 'report_card' && notice.student_id) {
         router.push({ name: 'child', params: { id: notice.student_id }, query: { tab: 'results' } });
+        return;
+    }
+    if (notice.kind === 'slip') {
+        markRead(notice);
+        router.push({ name: 'slips' });
+
         return;
     }
     if (notice.kind === 'exeat') {

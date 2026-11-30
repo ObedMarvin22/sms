@@ -27,12 +27,15 @@ final class StaffNavigation
             new NavItem('Students', 'user-group', 'students.index', PermissionKey::StudentsView, 'People'),
             new NavItem('Class lists', 'queue-list', 'class-lists.index', PermissionKey::StudentsView, 'People'),
             new NavItem('Guardians', 'phone', 'guardians.index', PermissionKey::StudentsView, 'People'),
+            new NavItem('Change requests', 'pencil-square', 'change-requests.index', PermissionKey::StudentsManage, 'People'),
             new NavItem('Promotion', 'arrow-trending-up', 'students.promotion', PermissionKey::StudentsManage, 'People'),
             new NavItem('Staff', 'users', 'staff.index', PermissionKey::StaffManage, 'People'),
 
             new NavItem('Messages', 'chat-bubble-left-right', 'messages.index', PermissionKey::MessagesParents, 'Parents'),
             new NavItem('Message review', 'shield-check', 'messages.review', PermissionKey::AuditView, 'Parents'),
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
+            new NavItem('Documents', 'document-duplicate', 'documents.index', PermissionKey::AnnouncementsSend, 'Parents'),
+            new NavItem('Permission slips', 'document-check', 'slips.index', PermissionKey::AnnouncementsSend, 'Parents'),
 
             new NavItem('Houses', 'home-modern', 'boarding.houses', PermissionKey::BoardingManage, 'Boarding'),
             new NavItem('Exeats', 'arrow-right-start-on-rectangle', 'boarding.exeats', PermissionKey::ExeatApprove, 'Boarding'),

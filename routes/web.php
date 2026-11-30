@@ -13,13 +13,16 @@ use App\Http\Controllers\PickupPhotoController;
 use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReportCardPdfController;
 use App\Http\Controllers\SaasInvoicePdfController;
+use App\Http\Controllers\SchoolDocumentFileController;
 use App\Http\Controllers\SchoolLogoController;
 use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
+use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
+use App\Livewire\Announcements\Slips as PermissionSlipsScreen;
 use App\Livewire\Assessment\ClassTasks as AssessmentClassTasks;
 use App\Livewire\Assessment\CommentSheet as AssessmentCommentSheet;
 use App\Livewire\Assessment\MarkSheet as AssessmentMarkSheet;
@@ -51,6 +54,7 @@ use App\Livewire\Fees\Messages as FeeMessages;
 use App\Livewire\Fees\Payments as FeePayments;
 use App\Livewire\Fees\Structures as FeeStructures;
 use App\Livewire\Grading\Scales as GradingScales;
+use App\Livewire\Guardians\ChangeRequests as GuardianChangeRequests;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
@@ -145,6 +149,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('students', StudentsIndex::class)->name('students.index');
                 Route::middleware('can:'.PermissionKey::StudentsManage->value)->group(function () {
                     Route::livewire('students/promotion', StudentsPromotion::class)->name('students.promotion');
+                    Route::livewire('change-requests', GuardianChangeRequests::class)->name('change-requests.index');
                     Route::livewire('students/import', StudentsImport::class)->name('students.import');
                     Route::get('students/import/template', StudentImportTemplateController::class)->name('students.import.template');
                 });
@@ -195,6 +200,11 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::livewire('announcements', AnnouncementsIndex::class)
                 ->middleware(['can:'.PermissionKey::AnnouncementsSend->value, 'school.ready'])
                 ->name('announcements.index');
+            Route::middleware(['can:'.PermissionKey::AnnouncementsSend->value, 'school.ready'])->group(function () {
+                Route::livewire('documents', AnnouncementDocuments::class)->name('documents.index');
+                Route::livewire('permission-slips', PermissionSlipsScreen::class)->name('slips.index');
+                Route::get('documents/{document}/file', SchoolDocumentFileController::class)->whereNumber('document')->name('documents.file');
+            });
 
             // Messages with parents (Sprint 7). Who may chat with whom: ChatRules.
             Route::livewire('messages', ChatInbox::class)

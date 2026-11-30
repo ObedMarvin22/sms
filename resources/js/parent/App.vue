@@ -70,7 +70,7 @@ const tabs = [
     { name: 'account', label: 'Account', icon: 'user' },
 ];
 
-const activeTab = computed(() => ({ child: 'children', announcement: 'news', conversation: 'messages', pickup: 'children', exeats: 'children' })[route.name] ?? route.name);
+const activeTab = computed(() => ({ child: 'children', announcement: 'news', conversation: 'messages', pickup: 'children', exeats: 'children', documents: 'news', slips: 'news', details: 'account' })[route.name] ?? route.name);
 
 // The red count on a tab: notices on Notices, unread chat messages on Messages.
 const badge = (name) => (name === 'notifications' ? session.unread : name === 'messages' ? session.chatUnread : 0);

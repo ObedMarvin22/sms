@@ -7,6 +7,7 @@ use App\Notifications\AnnouncementPosted;
 use App\Notifications\ChildCollected;
 use App\Notifications\ExeatDecided;
 use App\Notifications\PaymentReceived;
+use App\Notifications\PermissionSlipSent;
 use App\Notifications\PickupPersonChanged;
 use App\Notifications\ReportCardPublished;
 use App\Notifications\StudentAbsent;
@@ -38,6 +39,7 @@ class NotificationResource extends JsonResource
                 PickupPersonChanged::class => 'pickup',
                 ChildCollected::class => 'collected',
                 ExeatDecided::class => 'exeat',
+                PermissionSlipSent::class => 'slip',
                 default => 'notice',
             },
             'message' => $data['message'] ?? '',
