@@ -12,6 +12,7 @@ use App\Http\Controllers\PaystackWebhookController;
 use App\Http\Controllers\PickupPhotoController;
 use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReportCardPdfController;
+use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\SaasInvoicePdfController;
 use App\Http\Controllers\SchoolDocumentFileController;
 use App\Http\Controllers\SchoolLogoController;
@@ -60,6 +61,7 @@ use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
+use App\Livewire\Reports\Collections as ReportsCollections;
 use App\Livewire\Results\ClassResults as ResultsClassResults;
 use App\Livewire\Results\Remarks as ResultsRemarks;
 use App\Livewire\Results\ReportCards as ResultsReportCards;
@@ -194,6 +196,10 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('fees/instalment-plans', FeeInstalmentPlans::class)->name('fees.plans');
                 Route::livewire('fees/billing', FeeBilling::class)->name('fees.billing');
                 Route::livewire('fees/messages', FeeMessages::class)->name('fees.messages');
+
+                // Finance reports (Sprint 9), each with Excel and PDF downloads.
+                Route::livewire('reports/collections', ReportsCollections::class)->name('reports.collections');
+                Route::get('reports/{report}/export', ReportExportController::class)->whereAlpha('report')->name('reports.export');
             });
 
             // Announcements to parents. Who may send to whom: AnnouncementRules.

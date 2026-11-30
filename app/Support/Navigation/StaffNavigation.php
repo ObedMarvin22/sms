@@ -51,6 +51,9 @@ final class StaffNavigation
             new NavItem('Report cards', 'document-text', 'results.report-cards', PermissionKey::GradesApprove, 'Assessment'),
             new NavItem('Teaching assignments', 'clipboard-document-list', 'staff.assignments', PermissionKey::StaffManage, 'People'),
 
+            // Sprint 9: finance reports.
+            new NavItem('Collections', 'banknotes', 'reports.collections', PermissionKey::FinanceView, 'Reports'),
+
             // Sprint 4: fees.
             new NavItem('Payments', 'banknotes', 'fees.payments', 'view-payments', 'Fees'),
             new NavItem('Billing', 'document-text', 'fees.billing', PermissionKey::FinanceView, 'Fees'),
