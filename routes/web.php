@@ -9,6 +9,7 @@ use App\Http\Controllers\ParentAppController;
 use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\PaystackReturnController;
 use App\Http\Controllers\PaystackWebhookController;
+use App\Http\Controllers\PickupPhotoController;
 use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReportCardPdfController;
 use App\Http\Controllers\SaasInvoicePdfController;
@@ -51,6 +52,7 @@ use App\Livewire\Grading\Scales as GradingScales;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
+use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Results\ClassResults as ResultsClassResults;
 use App\Livewire\Results\Remarks as ResultsRemarks;
@@ -199,7 +201,12 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::get('messages/attachments/{message}', ChatAttachmentController::class)->whereNumber('message')
                 ->middleware(['can:'.PermissionKey::MessagesParents->value, 'school.ready'])
                 ->name('messages.attachment');
-            // Pickup (Sprint 8): restrictions are for heads and administrators only.
+            // Pickup (Sprint 8): the handover screen (pickup.release; who sees which classes:
+            // HandoverRules) and restrictions (heads and administrators only).
+            Route::middleware(['can:'.PermissionKey::PickupRelease->value, 'school.ready'])->group(function () {
+                Route::livewire('pickup', PickupHandover::class)->name('pickup.handover');
+                Route::get('pickup/photos/{kind}/{id}', PickupPhotoController::class)->whereIn('kind', ['person', 'substitute', 'restriction'])->whereNumber('id')->name('pickup.photo');
+            });
             Route::livewire('pickup/restrictions', PickupRestrictions::class)
                 ->middleware(['can:'.PermissionKey::PickupRestrict->value, 'school.ready'])->name('pickup.restrictions');
 

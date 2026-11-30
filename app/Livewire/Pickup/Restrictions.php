@@ -2,11 +2,15 @@
 
 namespace App\Livewire\Pickup;
 
+use App\Actions\Pickup\RegisterSubstitute;
 use App\Actions\Pickup\SetPickupRestriction;
+use App\Actions\Pickup\SetSubstituteCutoff;
 use App\Enums\PermissionKey;
 use App\Models\PickupRestriction;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\Settings\SchoolSettings;
+use App\Support\Tenancy\CurrentSchool;
 use Flux\Flux;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\View\View;
@@ -43,9 +47,32 @@ class Restrictions extends Component
 
     public ?TemporaryUploadedFile $photo = null;
 
+    /** Same-day substitutes must be named before this time (settings.manage). */
+    public string $cutoff = RegisterSubstitute::DEFAULT_CUTOFF;
+
     public function mount(): void
     {
         $this->authorize(PermissionKey::PickupRestrict->value);
+        $this->cutoff = RegisterSubstitute::cutoff(SchoolSettings::for(app(CurrentSchool::class)->require())->all());
+    }
+
+    public function canChangeSettings(): bool
+    {
+        return $this->user()->can(PermissionKey::SettingsManage->value);
+    }
+
+    public function saveCutoff(SetSubstituteCutoff $set): void
+    {
+        $this->authorize(PermissionKey::SettingsManage->value);
+        $this->resetErrorBag('cutoff');
+        try {
+            $set->handle(app(CurrentSchool::class)->require(), $this->cutoff);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        Flux::toast(variant: 'success', text: __('Saved. Parents must name a same-day substitute before :time.', ['time' => $this->cutoff]));
     }
 
     private function user(): User
@@ -80,7 +107,8 @@ class Restrictions extends Component
         $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
         return Student::with('currentEnrolment.stream.schoolClass')
-            ->where(fn ($q) => $q->where('first_name', 'like', $like)->orWhere('last_name', 'like', $like)->orWhere('admission_number', 'like', $like))
+            ->where(fn ($q) => $q->where('first_name', 'like', $like)->orWhere('last_name', 'like', $like)->orWhere('admission_number', 'like', $like)
+                ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", [$like]))
             ->orderBy('first_name')->limit(8)->get();
     }
 

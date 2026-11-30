@@ -1674,3 +1674,26 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   person or a substitute. The message only says to contact the school office, so it does not
   reveal the restriction.
 - At handover (step 5) restrictions show at the top, in red, for every child who has one.
+
+## 2026-11-30 — Handover at the gate (Sprint 8 step 5)
+
+- **Pickup → Handover** (`pickup.release`): gate staff and heads see the whole school; class
+  teachers only their own classes. Find a child by name (first, last or full) or admission
+  number. Restrictions show first, in red, with any photo.
+- **Who a child may go to today:** a guardian allowed to pick up (`can_pick_up`), an active
+  pickup person whose dates include today, or today's one-time substitute. Never anyone whose
+  phone is under a restriction for that child; restricted guardians drop off the list too.
+- **Checks:** a pickup person needs their PIN and "face matches the photo". Their first
+  pickup is highlighted, and releasing records who verified them. A substitute needs their
+  one-time code (then used up) and a face check. A guardian needs "I know this parent, or
+  have checked their ID". **Five wrong PINs or codes lock that person for the day.** A
+  second handover on the same day needs an explicit tick.
+- **Every handover is recorded** (`pickups`: child, outcome, who, what was checked, staff
+  member, time; never changed or deleted). The guardians are told at once: in-app, push,
+  and SMS only if the school turns on the new optional event "A child is collected at the
+  gate" (School profile → SMS), like absence SMS.
+- **Cannot verify:** "Hold the child" records a hold with who came, and tells the guardians
+  the child is safe at school. Then **only a head or administrator** may release on their own
+  decision, with who is collecting and a reason (at least 10 characters). Restrictions still
+  apply.
+- **The substitute cut-off** is set on Pickup → Restrictions (`settings.manage`).

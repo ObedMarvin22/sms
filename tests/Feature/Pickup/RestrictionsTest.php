@@ -95,3 +95,18 @@ it('is forbidden to class teachers on the screen', function () {
 
     Livewire::test(Restrictions::class)->assertForbidden();
 });
+
+it('lets a head change the substitute cut-off', function () {
+    $this->actingAs($this->head);
+
+    Livewire::test(Restrictions::class)
+        ->assertSet('cutoff', '13:00')
+        ->set('cutoff', '12:30')
+        ->call('saveCutoff')
+        ->assertHasNoErrors()
+        ->set('cutoff', 'noon')
+        ->call('saveCutoff')
+        ->assertHasErrors('cutoff');
+
+    expect(RegisterSubstitute::cutoff($this->school->fresh()->settings ?? []))->toBe('12:30');
+});
