@@ -15,6 +15,7 @@ enum SmsEvent: string
     case Otp = 'otp';
     case UrgentChat = 'urgent_chat';
     case PickupCode = 'pickup_code';
+    case Collected = 'collected';
 
     public function label(): string
     {
@@ -24,6 +25,7 @@ enum SmsEvent: string
             self::Otp => 'Parent app code',
             self::UrgentChat => 'An urgent message from a teacher is unread',
             self::PickupCode => 'Pickup confirmation codes and PINs',
+            self::Collected => 'A child is collected at the gate',
         };
     }
 
@@ -34,7 +36,7 @@ enum SmsEvent: string
      */
     public static function optional(): array
     {
-        return [self::Absence, self::Payment];
+        return [self::Absence, self::Payment, self::Collected];
     }
 
     public static function tryOptional(string $value): ?self

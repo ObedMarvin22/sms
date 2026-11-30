@@ -301,7 +301,7 @@ child's house master or a head; the three parent backlog items below built in th
 - [x] 3. One-time substitutes before the cut-off: a same-day code by SMS; class teacher and gate
       staff alerted.
 - [x] 4. Restrictions ("not allowed to collect"), set only by heads and administrators.
-- [ ] 5. Handover screen: today's people, photos, substitutes, restrictions; check face and PIN;
+- [x] 5. Handover screen: today's people, photos, substitutes, restrictions; check face and PIN;
       release logged and parents told; first pickup verified; hold when not verified.
 - [ ] 6. Boarding: houses, dormitories, beds, bed allocations, house masters.
 - [ ] 7. Exeats: parent requests, house master or head approves, departure through the handover

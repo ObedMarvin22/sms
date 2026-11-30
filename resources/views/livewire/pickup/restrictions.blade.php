@@ -51,6 +51,18 @@
         </flux:table.rows>
     </flux:table>
 
+    @if ($this->canChangeSettings())
+        <form wire:submit="saveCutoff" class="flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700" data-test="pickup-settings">
+            <div>
+                <flux:heading>{{ __('Pickup settings') }}</flux:heading>
+                <flux:text size="sm">{{ __('Parents must name a substitute for today before this time. After it, they call the office.') }}</flux:text>
+            </div>
+            <div class="w-36"><flux:input type="time" wire:model="cutoff" :label="__('Cut-off')" /></div>
+            <flux:button type="submit">{{ __('Save') }}</flux:button>
+            <div class="basis-full"><flux:error name="cutoff" /></div>
+        </form>
+    @endif
+
     <flux:modal name="restriction" class="md:w-[34rem]">
         <form wire:submit="save" class="flex flex-col gap-4">
             <flux:heading size="lg">{{ __('Add a restriction') }}</flux:heading>
