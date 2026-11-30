@@ -1697,3 +1697,17 @@ Obed chose the recommended options for Sprint 8 (listed in PROGRESS.md). For hom
   decision, with who is collecting and a reason (at least 10 characters). Restrictions still
   apply.
 - **The substitute cut-off** is set on Pickup → Restrictions (`settings.manage`).
+
+## 2026-11-30 — Boarding houses and beds (Sprint 8 step 6)
+
+- **Boarding → Houses** (`boarding.manage`: proprietor, head, house master): houses (boys,
+  girls or mixed) with their house masters or mistresses (any active staff; the House master
+  role gives the permissions), dormitories in a house, and beds added by number (e.g. 1 to 24;
+  numbers already there are skipped).
+- **Beds:** only boarders (`residence` = boarding) get one. A bed holds one boarder and a
+  boarder has one bed at a time. A move ends the old allocation and starts a new one, so the
+  history is kept. Click a bed to fill or empty it; the screen counts boarders without a bed.
+  A bed that was never used can be removed; a used bed stays for the record. Logged
+  (`boarding` log).
+- A boarder's house (through their current bed) decides their house master, who approves
+  their exeats (step 7).
