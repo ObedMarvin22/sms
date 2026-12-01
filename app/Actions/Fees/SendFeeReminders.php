@@ -12,6 +12,7 @@ use App\Models\LedgerEntry;
 use App\Models\Notification;
 use App\Models\Student;
 use App\Models\User;
+use App\Notifications\FeeDue;
 use App\Notifications\FeeReminder;
 use App\Support\Money\Money;
 use App\Support\Tenancy\CurrentSchool;
@@ -57,7 +58,7 @@ class SendFeeReminders
         $skipped = 0;
         foreach (Student::whereIn('id', $studentIds)->get() as $student) {
             $owing = $balances[$student->id] ?? 0;
-            if ($owing <= 0 || $this->remindedRecently($student)) {
+            if ($owing <= 0 || self::remindedRecently($student->id)) {
                 $skipped++;
 
                 continue;
@@ -89,11 +90,15 @@ class SendFeeReminders
         return ['sent' => $sent, 'skipped' => $skipped];
     }
 
-    private function remindedRecently(Student $student): bool
+    /**
+     * Reminded about this child's fees in the last QUIET_DAYS days, by the bursar or by a
+     * due-date reminder (SendDueReminders): the two share one quiet period.
+     */
+    public static function remindedRecently(int $studentId): bool
     {
-        return Notification::where('type', FeeReminder::class)
+        return Notification::whereIn('type', [FeeReminder::class, FeeDue::class])
             ->where('notifiable_type', (new Guardian)->getMorphClass())
-            ->where('data->student_id', $student->id)
+            ->where('data->student_id', $studentId)
             ->where('created_at', '>=', now()->subDays(self::QUIET_DAYS))
             ->exists();
     }

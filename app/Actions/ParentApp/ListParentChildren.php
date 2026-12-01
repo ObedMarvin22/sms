@@ -4,9 +4,12 @@ namespace App\Actions\ParentApp;
 
 use App\Enums\GuardianAccess;
 use App\Models\AttendanceRecord;
+use App\Models\Bill;
 use App\Models\Guardian;
 use App\Models\GuardianStudent;
 use App\Models\LedgerEntry;
+use App\Models\Term;
+use App\Support\Fees\InstalmentSchedule;
 use App\Support\Money\Money;
 use App\Support\ParentApp\ParentChild;
 
@@ -41,10 +44,22 @@ class ListParentChildren
             ->selectRaw('student_id, SUM(amount) as total')
             ->pluck('total', 'student_id');
 
-        return array_values($links->map(fn (GuardianStudent $link) => new ParentChild(
-            $link,
-            $today->get($link->student_id)?->status,
-            in_array($link->student_id, $fullIds, true) ? Money::pesewas((int) ($balances[$link->student_id] ?? 0)) : null,
-        ))->all());
+        // This term's bills on an instalment plan, for "next due" (Parent app 2).
+        $term = Term::current()->first();
+        $bills = $term === null || $fullIds === [] ? collect() : Bill::with('instalments')->where('term_id', $term->id)
+            ->whereIn('student_id', $fullIds)->get()->filter(fn (Bill $b) => $b->instalments->count() > 1)->keyBy('student_id');
+
+        return array_values($links->map(function (GuardianStudent $link) use ($today, $fullIds, $balances, $bills): ParentChild {
+            $full = in_array($link->student_id, $fullIds, true);
+            $owing = (int) ($balances[$link->student_id] ?? 0);
+            $bill = $bills->get($link->student_id);
+
+            return new ParentChild(
+                $link,
+                $today->get($link->student_id)?->status,
+                $full ? Money::pesewas($owing) : null,
+                $bill === null ? null : InstalmentSchedule::next($bill, $owing),
+            );
+        })->all());
     }
 }

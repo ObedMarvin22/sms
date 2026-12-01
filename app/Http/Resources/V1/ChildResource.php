@@ -37,6 +37,11 @@ class ChildResource extends JsonResource
             'sees_fees' => $link->access_level === GuardianAccess::Full,
             'today' => $this->resource->today?->value,
             'balance' => MoneyData::of($this->resource->balance),
+            'next_due' => $this->resource->nextDue === null ? null : [
+                'due_on' => $this->resource->nextDue['due_on']->toDateString(),
+                'amount' => MoneyData::of($this->resource->nextDue['amount']),
+                'overdue' => $this->resource->nextDue['overdue'],
+            ],
         ];
     }
 }

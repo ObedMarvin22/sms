@@ -101,6 +101,14 @@ final readonly class Money implements JsonSerializable, Stringable
         return number_format(intdiv($abs, 100)).'.'.str_pad((string) ($abs % 100), 2, '0', STR_PAD_LEFT);
     }
 
+    /**
+     * For a URL or an API field: "1250.50", no separators or symbol.
+     */
+    public function decimal(): string
+    {
+        return ($this->pesewas < 0 ? '-' : '').intdiv(abs($this->pesewas), 100).'.'.str_pad((string) (abs($this->pesewas) % 100), 2, '0', STR_PAD_LEFT);
+    }
+
     public function jsonSerialize(): int
     {
         return $this->pesewas;

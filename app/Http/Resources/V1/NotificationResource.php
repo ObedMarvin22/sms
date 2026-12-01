@@ -6,6 +6,7 @@ use App\Models\Notification;
 use App\Notifications\AnnouncementPosted;
 use App\Notifications\ChildCollected;
 use App\Notifications\ExeatDecided;
+use App\Notifications\FeeDue;
 use App\Notifications\FeeReminder;
 use App\Notifications\PaymentReceived;
 use App\Notifications\PermissionSlipSent;
@@ -41,12 +42,13 @@ class NotificationResource extends JsonResource
                 ChildCollected::class => 'collected',
                 ExeatDecided::class => 'exeat',
                 PermissionSlipSent::class => 'slip',
-                FeeReminder::class => 'fee_reminder',
+                FeeReminder::class, FeeDue::class => 'fee_reminder',
                 default => 'notice',
             },
             'message' => $data['message'] ?? '',
             'student_id' => $data['student_id'] ?? null,
             'announcement_id' => $data['announcement_id'] ?? null,
+            'pay' => $data['pay'] ?? null, // a due-date reminder's amount, for "Pay now"
             'read' => $this->read_at !== null,
             'created_at' => $this->created_at?->toIso8601String(),
         ];
