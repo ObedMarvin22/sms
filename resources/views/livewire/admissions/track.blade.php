@@ -18,9 +18,12 @@
                     {{ __('You withdrew this application.') }}
                     @break
                 @default
-                    {{ __('The school will be in touch about the next step.') }}
+                    {{ \App\Actions\Admissions\ChangeApplicationStatus::message($application) }}
             @endswitch
         </p>
+        @if ($application->status_note)
+            <p class="mt-2 text-zinc-700">{{ $application->status_note }}</p>
+        @endif
         @if ($application->intake->note && ! $status->isClosed())
             <p class="mt-3 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-700">{{ $application->intake->note }}</p>
         @endif

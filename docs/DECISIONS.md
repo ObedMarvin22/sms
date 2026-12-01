@@ -2151,3 +2151,27 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Reports:** the collections report shows application fees on a line of their own, "not on
   any student's fee account", outside the students' total. They are filtered by dates,
   method and class (the class applied for), and appear as their own section in the export.
+
+## 2026-12-01 — Reviewing applications (Sprint 11, step 4)
+
+- **Admissions → Applications** (new `view-applications` gate: `admissions.manage`, or
+  `payments.record` so a bursar can open one to mark an office fee paid): every application with
+  a count per status, filters by class and status, and a search by child's or parent's name,
+  reference or phone. Phones are matched only when the search has at least four digits, so
+  searching a name never matches every phone.
+- **One application's page:** the child, the parent (phone shown as confirmed), the documents
+  (opened through a controller that finds them through the application, in this school only),
+  the fee, and the history from the activity log.
+- **Decisions** (`admissions.manage` only), each with an optional note for the parent:
+  - **invite** for an interview or test at a date and time from now on (it can be moved);
+  - **offer a place**, refused once offers, accepted places and admissions reach the class's
+    places;
+  - **waiting list**;
+  - **decline**.
+
+  An offer can still be withdrawn (to the waiting list or declined) before the parent
+  answers. Declined, withdrawn and admitted applications are closed.
+- **Telling the parent** (Obed's choice D): their tracking page always shows the latest message
+  and note. Email goes when they gave one; it doesn't resend the private link. SMS for
+  invitations and offers only goes if the school turns on the new optional SMS event "An
+  applicant is invited or offered a place" (off by default, since each SMS costs credit).

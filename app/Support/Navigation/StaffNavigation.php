@@ -71,6 +71,7 @@ final class StaffNavigation
             new NavItem('School profile', 'building-library', 'school.profile', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Academic years', 'calendar-days', 'academic-years.index', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('School calendar', 'calendar', 'calendar.index', PermissionKey::SettingsManage, 'School setup'),
+            new NavItem('Applications', 'inbox-stack', 'admissions.applications', 'view-applications', 'Admissions', ['admissions.application']),
             new NavItem('Open admissions', 'inbox-arrow-down', 'admissions.intakes', PermissionKey::AdmissionsManage, 'Admissions'),
             new NavItem('Timetable', 'calendar-days', 'timetable.view', 'view-timetable', 'Timetable'),
             new NavItem('Build the timetable', 'table-cells', 'timetable.build', PermissionKey::SettingsManage, 'Timetable'),

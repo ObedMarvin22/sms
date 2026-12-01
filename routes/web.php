@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\PermissionKey;
+use App\Http\Controllers\AdmissionDocumentController;
 use App\Http\Controllers\ChatAttachmentController;
 use App\Http\Controllers\ChatReviewAttachmentController;
 use App\Http\Controllers\ClassListPdfController;
@@ -22,6 +23,8 @@ use App\Http\Controllers\StudentImportTemplateController;
 use App\Http\Controllers\TimetablePdfController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
+use App\Livewire\Admissions\Applications as AdmissionApplications;
+use App\Livewire\Admissions\ApplicationShow as AdmissionApplicationShow;
 use App\Livewire\Admissions\Apply as AdmissionApply;
 use App\Livewire\Admissions\Intakes as AdmissionIntakes;
 use App\Livewire\Admissions\Track as AdmissionTrack;
@@ -166,6 +169,13 @@ Route::domain('{school}.'.config('app.base_domain'))
             // Online admissions (Sprint 11).
             Route::middleware(['can:'.PermissionKey::AdmissionsManage->value, 'school.ready'])->group(function () {
                 Route::livewire('admissions/intakes', AdmissionIntakes::class)->name('admissions.intakes');
+            });
+            // Admissions staff decide; staff who record payments can open one to mark the fee paid.
+            Route::middleware(['can:view-applications', 'school.ready'])->group(function () {
+                Route::livewire('admissions/applications', AdmissionApplications::class)->name('admissions.applications');
+                Route::livewire('admissions/applications/{application}', AdmissionApplicationShow::class)->whereNumber('application')->name('admissions.application');
+                Route::get('admissions/applications/{application}/documents/{document}', AdmissionDocumentController::class)
+                    ->whereNumber(['application', 'document'])->name('admissions.document');
             });
 
             // The timetable (Sprint 10): teachers see the published one; who may see which
