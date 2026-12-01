@@ -339,9 +339,9 @@ sprint after Sprint 9.
 - [x] 3. Term billing summary: billed against collected per class and fee item, collection
       rates, discounts and scholarships.
 - [x] 4. Paystack reconciliation: flagged transactions, marked resolved with a logged note.
-- [ ] 5. Finance dashboard: collected this term and today, outstanding, collection rate, weekly
+- [x] 5. Finance dashboard: collected this term and today, outstanding, collection rate, weekly
       chart, top debtors by class.
-- [ ] 6. Exports: Excel and PDF for every report.
+- [x] 6. Exports: Excel and PDF for every report.
 - [ ] 7. Report-card dry run on both demo schools, all four templates, findings in
       `docs/DRY-RUN.md`.
 - [ ] 8. Fixes from the dry run, and report speed at full-school size.
