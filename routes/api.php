@@ -3,6 +3,7 @@
 use App\Enums\PermissionKey;
 use App\Http\Controllers\Api\V1\AbsenceReportsController;
 use App\Http\Controllers\Api\V1\AnnouncementsController;
+use App\Http\Controllers\Api\V1\CalendarController;
 use App\Http\Controllers\Api\V1\ChatController;
 use App\Http\Controllers\Api\V1\ChildAttendanceController;
 use App\Http\Controllers\Api\V1\ChildDocumentsController;
@@ -71,6 +72,11 @@ Route::domain('{school}.'.config('app.base_domain'))
                     ->middleware('throttle:parent-chat')->name('messages.report');
                 Route::post('messages/{thread}', [ChatController::class, 'send'])->whereNumber('thread')
                     ->middleware('throttle:parent-chat')->name('messages.send');
+
+                // The school calendar, and .ics files to add it to the phone (Parent app 2).
+                Route::get('calendar', [CalendarController::class, 'index'])->name('calendar.index');
+                Route::get('calendar.ics', [CalendarController::class, 'ics'])->name('calendar.ics');
+                Route::get('calendar/{event}.ics', [CalendarController::class, 'ics'])->whereNumber('event')->name('calendar.event.ics');
 
                 // Telling the school a child will be away (Parent app 2).
                 Route::get('absence-reports', [AbsenceReportsController::class, 'index'])->name('absence-reports.index');

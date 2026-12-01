@@ -5,6 +5,7 @@ namespace App\Actions\Attendance;
 use App\Enums\EnrolmentStatus;
 use App\Enums\PermissionKey;
 use App\Models\AcademicYear;
+use App\Models\CalendarEvent;
 use App\Models\ClassTeacherAssignment;
 use App\Models\Enrolment;
 use App\Models\School;
@@ -81,23 +82,26 @@ final class AttendanceRules
     public static function dayProblem(CarbonImmutable $date): ?string
     {
         $term = Term::current()->first();
+        $closed = $date->isWeekend() ? null : CalendarEvent::closing($date)->first();
 
         return match (true) {
             $date->isAfter(CarbonImmutable::today()) => 'A register cannot be taken for a future day.',
             $date->isWeekend() => 'There is no register at weekends.',
             $term === null => 'Set a current term first.',
             $date->lt($term->starts_on) || $date->gt($term->ends_on) => "The date must fall within {$term->name} ({$term->starts_on->format('j M')} – {$term->ends_on->format('j M Y')}).",
+            $closed !== null => "There is no school on {$date->format('D j M')}: {$closed->title}. No register is taken.",
             default => null,
         };
     }
 
     /**
-     * A weekday inside a term: a day the school is open.
+     * A weekday inside a term that is not a holiday or closure: a day the school is open.
      */
     public static function isSchoolDay(CarbonImmutable $date): bool
     {
         return ! $date->isWeekend()
-            && Term::whereDate('starts_on', '<=', $date)->whereDate('ends_on', '>=', $date)->exists();
+            && Term::whereDate('starts_on', '<=', $date)->whereDate('ends_on', '>=', $date)->exists()
+            && ! CalendarEvent::closing($date)->exists();
     }
 
     public static function currentTerm(): ?Term
