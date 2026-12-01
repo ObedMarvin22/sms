@@ -27,6 +27,7 @@ enum PermissionKey: string
     case ExeatApprove = 'exeat.approve';
     case AdmissionsManage = 'admissions.manage';
     case AuditView = 'audit.view';
+    case AnalyticsView = 'analytics.view'; // whole-school dashboards (Sprint 13); fee figures also need finance.view
     case PortalChildren = 'portal.children';
 
     /**
