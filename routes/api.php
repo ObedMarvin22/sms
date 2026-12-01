@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\ChildHomeworkController;
 use App\Http\Controllers\Api\V1\ChildPaymentController;
 use App\Http\Controllers\Api\V1\ChildrenController;
 use App\Http\Controllers\Api\V1\ChildReportCardsController;
+use App\Http\Controllers\Api\V1\ChildTimetableController;
 use App\Http\Controllers\Api\V1\DetailsController;
 use App\Http\Controllers\Api\V1\ExeatsController;
 use App\Http\Controllers\Api\V1\FamilyPaymentController;
@@ -57,6 +58,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('children/{student}/statement.pdf', [ChildDocumentsController::class, 'statement'])->whereNumber('student')->name('children.statement.pdf');
                 Route::get('children/{student}/receipts/{payment}.pdf', [ChildDocumentsController::class, 'receipt'])->whereNumber(['student', 'payment'])->name('children.receipt.pdf');
                 Route::get('children/{student}/homework', [ChildHomeworkController::class, 'index'])->whereNumber('student')->name('children.homework');
+                Route::get('children/{student}/timetable', ChildTimetableController::class)->whereNumber('student')->name('children.timetable');
                 Route::get('children/{student}/homework/{homework}/file', [ChildHomeworkController::class, 'attachment'])->whereNumber(['student', 'homework'])->name('children.homework.file');
                 Route::get('children/{student}/report-cards', [ChildReportCardsController::class, 'index'])->whereNumber('student')->name('children.report-cards');
                 Route::get('children/{student}/report-cards/{reportCard}.pdf', [ChildReportCardsController::class, 'pdf'])->whereNumber(['student', 'reportCard'])->name('children.report-card.pdf');

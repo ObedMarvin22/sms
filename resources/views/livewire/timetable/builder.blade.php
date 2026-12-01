@@ -7,9 +7,14 @@
             <flux:text>{{ __('Choose a subject, then click the periods to put it in. A period where its teacher is teaching another class is greyed out.') }}</flux:text>
         </div>
         @if ($this->timetable)
-            <flux:badge :color="$this->timetable->isPublished() ? 'green' : 'zinc'" data-test="timetable-status">
-                {{ $this->timetable->isPublished() ? __('Published') : __('Draft') }}
-            </flux:badge>
+            <div class="flex items-center gap-2">
+                <flux:badge :color="$this->timetable->isPublished() ? 'green' : 'zinc'" data-test="timetable-status">
+                    {{ $this->timetable->isPublished() ? __('Published') : __('Draft') }}
+                </flux:badge>
+                @unless ($this->timetable->isPublished())
+                    <flux:button variant="primary" icon="megaphone" wire:click="publish" wire:confirm="{{ __('Publish :term\'s timetable? Teachers and parents will see it, and every change after this is logged.', ['term' => $this->timetable->term->name]) }}" data-test="publish">{{ __('Publish') }}</flux:button>
+                @endunless
+            </div>
         @endif
     </div>
 

@@ -417,13 +417,13 @@ venue note per lesson; SHS elective blocks included; cover for absent teachers l
       timetable per term, copy last term's.
 - [x] 4. My timetable for teachers, "now and next" on their dashboard, any class or teacher for
       heads, PDFs per class, per teacher and the whole school.
-- [ ] 5. Publishing (draft until the head publishes; changes after that logged); the child's
+- [x] 5. Publishing (draft until the head publishes; changes after that logged); the child's
       timetable in the parent app, SHS children seeing their own electives.
 - [ ] 6. Demo timetables for both schools, a speed check at full size, a browser check.
 
 Done when:
 - [x] no teacher can be placed in two classes at the same time (tested)
-- [ ] a parent sees only their child's timetable, with their own electives (tested)
+- [x] a parent sees only their child's timetable, with their own electives (tested)
 - [ ] the builder stays quick at full-school size (tested)
 - [ ] local suite green
 
