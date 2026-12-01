@@ -196,3 +196,11 @@ describe('screen', function () {
             ->assertHasErrors('new');
     });
 });
+
+it('spaces a stream after a class name that does not end in a number', function () {
+    $creche = SchoolClass::factory()->for($this->school)->create(['name' => 'Creche', 'level' => SchoolLevel::Creche]);
+    $p1 = SchoolClass::factory()->for($this->school)->create(['name' => 'Primary 1', 'level' => SchoolLevel::Primary]);
+
+    expect(Stream::factory()->for($this->school)->for($creche)->create(['name' => 'A'])->full_name)->toBe('Creche A')
+        ->and(Stream::factory()->for($this->school)->for($p1)->create(['name' => 'B'])->full_name)->toBe('Primary 1B');
+});

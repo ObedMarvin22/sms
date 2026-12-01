@@ -72,7 +72,7 @@
             @endif
         </tr>
         <tr>
-            <td><div class="label">Attendance</div><div class="value">{{ $d->attendance['total'] > 0 ? $d->attendance['present'].' of '.$d->attendance['total'].' days' : '–' }}</div></td>
+            <td><div class="label">Attendance</div><div class="value">{{ $d->attendance['total'] > 0 ? $d->attendance['present'].' of '.$d->attendance['total'].' days' : 'Not recorded' }}</div></td>
             <td colspan="2"><div class="label">Term</div><div class="value">{{ $d->term->starts_on->format('j M') }} to {{ $d->term->ends_on->format('j M Y') }}</div></td>
             <td colspan="2"><div class="label">Next term begins</div><div class="value">{{ $d->nextTerm?->starts_on->format('j M Y') ?? 'To be announced' }}</div></td>
         </tr>
