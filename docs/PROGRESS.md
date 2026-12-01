@@ -410,7 +410,7 @@ venue note per lesson; SHS elective blocks included; cover for absent teachers l
 
 - [x] 1. Bell schedules: periods, breaks and assembly with times; each class follows one; the
       usual Primary day (35 minutes) and Secondary day (40 minutes) set up in one step.
-- [ ] 2. Weekly period targets per class and subject, with level defaults; teachers from the
+- [x] 2. Weekly period targets per class and subject, with level defaults; teachers from the
       teaching assignments, subjects with no teacher flagged.
 - [ ] 3. Timetable builder: a stream's week, clash checks (teacher double-booked refused; over
       target and overloaded day warned), periods still to place, SHS elective blocks, one

@@ -1971,3 +1971,25 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   change school day, until those lessons are moved. Until step 3 there are no lessons, so these
   checks (`TimetableRules::periodInUse`, `classHasLessons`) answer "no"; step 3 fills them in.
 - Changes are in the new `timetable` activity log. Staff with `settings.manage` may edit.
+
+## 2026-12-01 — Periods a week (Sprint 10, timetable step 2)
+
+- **School setup → Periods a week:** for each class, how many periods a week each of its
+  subjects gets (0 to 15; 0 means it is not timetabled). The same number applies to every
+  stream of the class. Changes are logged.
+- **"Fill in the usual numbers"** sets a target for each class subject that has none. The
+  numbers fit the usual school days:
+  - Primary: 38 of 40 lessons (English and Mathematics 6, Science 5, OWOP and Ghanaian
+    Language 4, Creative Arts, RME and Computing 3, PE and French 2);
+  - JHS: 43 of 45;
+  - KG: 32, early years 30;
+  - SHS: core 5 (Social Studies 4), each elective 5.
+
+  A subject without a usual number gets 2. These are my starting numbers for Obed to adjust;
+  they are not a GES rule.
+- **The screen shows** the class's total against the week's lessons (from its bell schedule),
+  in red when it is over. For SHS it says electives share periods, because elective blocks put
+  several subjects in one period, so the total can be higher. It also lists any stream with
+  no teacher assigned for a timetabled subject this year.
+- Teachers stay where they are: the teaching assignments (Staff → teaching) decide who teaches a
+  subject to a stream, and the builder uses them.
