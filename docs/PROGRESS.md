@@ -429,7 +429,7 @@ Done when:
 
 **STOP for review.**
 
-### Sprint 11 — online admissions (started 2026-12-01, Obed's choice)
+### Sprint 11 — online admissions (done 2026-12-01, Obed's choice)
 
 Choices (Obed, "Go" with the recommendations): an application fee paid online through Paystack
 or marked paid at the office; the parent's phone confirmed by SMS code before sending, with
@@ -453,6 +453,6 @@ Done when:
 - [x] an application cannot be sent without the phone's SMS code (tested)
 - [x] an admitted applicant becomes a student with a guardian and an enrolment, once (tested)
 - [x] application fees never reach a student's fee account (tested)
-- [ ] local suite green
+- [x] local suite green (1,701 passed, 2 skipped)
 
 **STOP for review.**
