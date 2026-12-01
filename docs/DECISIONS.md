@@ -2090,3 +2090,19 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   the same number of queries however full the timetable is.
 - **PDF:** a big elective block shows two subjects to a row, using subject codes and teachers'
   initials, with a key of the codes under the grid, so an SHS class fits on one landscape page.
+
+## 2026-12-01 — Opening admissions (Sprint 11, step 1)
+
+- **New permission `admissions.manage`**: proprietor, headteacher and administrator by default.
+  It is not marked sensitive (no money; recording an office-paid fee will need
+  `payments.record`). Existing schools' roles of those names get it from a one-off data
+  migration, because re-running role setup never changes an existing role. A school can take
+  it away under Roles.
+- **Admissions → Open admissions:** one row per class and **entry year**, with opening and
+  closing dates (a year at most), places (or no limit), the application fee (empty or 0 for
+  free), up to 6 documents parents must upload, and a note for parents (e.g. the entrance
+  test). It can be closed early and opened again. Changes go in the `admissions` log.
+- **The entry year is a label** ("2027/2028"), not an academic year in the system. Schools
+  take applications for next September before that year is set up here. The year and stream
+  are chosen when a child is admitted (step 5). Alternative: make schools create next year
+  first. Rejected: it would block admissions on an unrelated set-up step.

@@ -25,6 +25,7 @@ enum PermissionKey: string
     case PickupRestrict = 'pickup.restrict';
     case BoardingManage = 'boarding.manage';
     case ExeatApprove = 'exeat.approve';
+    case AdmissionsManage = 'admissions.manage';
     case AuditView = 'audit.view';
     case PortalChildren = 'portal.children';
 

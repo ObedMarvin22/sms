@@ -61,6 +61,7 @@ enum RoleKey: string
                 P::MessagesParents, P::AnnouncementsSend,
                 P::PickupRelease, P::PickupRestrict,
                 P::BoardingManage, P::ExeatApprove,
+                P::AdmissionsManage,
                 P::AuditView,
             ],
             self::Headteacher => [
@@ -72,6 +73,7 @@ enum RoleKey: string
                 P::MessagesParents, P::AnnouncementsSend,
                 P::PickupRelease, P::PickupRestrict,
                 P::BoardingManage, P::ExeatApprove,
+                P::AdmissionsManage,
                 P::AuditView,
             ],
             self::Administrator => [
@@ -80,6 +82,7 @@ enum RoleKey: string
                 P::AttendanceEditLocked,
                 P::MessagesParents, P::AnnouncementsSend,
                 P::PickupRestrict,
+                P::AdmissionsManage,
                 P::AuditView,
             ],
             self::Bursar => [
