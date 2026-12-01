@@ -19,6 +19,7 @@ use App\Http\Controllers\SchoolLogoController;
 use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
+use App\Http\Controllers\TimetablePdfController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
@@ -83,6 +84,7 @@ use App\Livewire\Subjects\Programmes as SubjectsProgrammes;
 use App\Livewire\Timetable\BellSchedules;
 use App\Livewire\Timetable\Builder as TimetableBuilder;
 use App\Livewire\Timetable\PeriodTargets;
+use App\Livewire\Timetable\View as TimetableView;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -152,6 +154,15 @@ Route::domain('{school}.'.config('app.base_domain'))
         // saas.read-only: banner for an overdue Orange Tree invoice; no changes once locked.
         Route::middleware(['auth', 'verified', 'two-factor.required', 'saas.read-only'])->group(function () {
             Route::view('dashboard', 'dashboard')->name('dashboard');
+
+            // The timetable (Sprint 10): teachers see the published one; who may see which
+            // class or teacher is checked inside (TimetableAccess).
+            Route::middleware(['can:view-timetable', 'school.ready'])->group(function () {
+                Route::livewire('timetable', TimetableView::class)->name('timetable.view');
+                Route::get('timetable/class/{stream}.pdf', [TimetablePdfController::class, 'stream'])->whereNumber('stream')->name('timetable.pdf.class');
+                Route::get('timetable/teacher/{staff}.pdf', [TimetablePdfController::class, 'teacher'])->whereNumber('staff')->name('timetable.pdf.teacher');
+                Route::get('timetable/school.pdf', [TimetablePdfController::class, 'school'])->name('timetable.pdf.school');
+            });
 
             // Student screens need a current term and a class first (setup wizard).
             Route::middleware(['can:'.PermissionKey::StudentsView->value, 'school.ready'])->group(function () {
