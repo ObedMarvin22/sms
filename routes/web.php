@@ -61,6 +61,7 @@ use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
+use App\Livewire\Reports\Billing as ReportsBilling;
 use App\Livewire\Reports\Collections as ReportsCollections;
 use App\Livewire\Reports\Debtors as ReportsDebtors;
 use App\Livewire\Results\ClassResults as ResultsClassResults;
@@ -201,6 +202,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 // Finance reports (Sprint 9), each with Excel and PDF downloads.
                 Route::livewire('reports/collections', ReportsCollections::class)->name('reports.collections');
                 Route::livewire('reports/debtors', ReportsDebtors::class)->name('reports.debtors');
+                Route::livewire('reports/billing', ReportsBilling::class)->name('reports.billing');
                 Route::get('reports/{report}/export', ReportExportController::class)->whereAlpha('report')->name('reports.export');
             });
 
