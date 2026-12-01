@@ -12,6 +12,7 @@ import Details from './pages/Details.vue';
 import Documents from './pages/Documents.vue';
 import Exeats from './pages/Exeats.vue';
 import FamilyPay from './pages/FamilyPay.vue';
+import Meetings from './pages/Meetings.vue';
 import Messages from './pages/Messages.vue';
 import News from './pages/News.vue';
 import Pickup from './pages/Pickup.vue';
@@ -36,6 +37,7 @@ export const router = createRouter({
         { path: '/exeats', name: 'exeats', component: Exeats },
         { path: '/documents', name: 'documents', component: Documents },
         { path: '/calendar', name: 'calendar', component: Calendar },
+        { path: '/meetings', name: 'meetings', component: Meetings },
         { path: '/pay', name: 'family-pay', component: FamilyPay },
         { path: '/slips', name: 'slips', component: Slips },
         { path: '/details', name: 'details', component: Details },

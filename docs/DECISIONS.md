@@ -2240,3 +2240,22 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - The bookings table (`pta_bookings`) came in this step rather than step 3, because blocking
   needs to know what is booked. The unique index (meeting, teacher, slot) is the last guard
   against booking a slot twice.
+
+## 2026-12-01 — Booking in the parent app (Sprint 12, step 3)
+
+- **Parents → PTA meetings** lists coming meetings that include one of the family's children.
+  For each child: their class teacher first, then subject teachers (one row per teacher, the
+  subjects joined), each with their free times. The next meeting is also a card on the
+  Children page, highlighted while booking is open.
+- **One time per teacher per child.** Two children with the same teacher means two times.
+- **A parent is never in two places at once**, checked per guardian across all their children.
+  Two guardians of the same child (say mother and father) can each book their own times; the
+  child's booking with a teacher still blocks the other guardian from booking that teacher again.
+- **Only the guardian who booked can change or cancel it**, and only while booking is open.
+  After it closes, the school changes it (step 4). A cancelled booking is deleted; the activity
+  log keeps booked, moved and cancelled.
+- **Double booking:** the teacher's staff row is locked while checking, and the unique index
+  catches anything that slips past; the parent sees "Someone has just booked that time".
+- **Editing a meeting once parents have booked:** the day can't change, and every booked time
+  must still be a slot. Alternative considered: moving bookings automatically, rejected because
+  parents would not know their time had changed.

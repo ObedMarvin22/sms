@@ -6,6 +6,7 @@ use App\Actions\Calendar\SaveCalendarEvent;
 use App\Actions\Students\Enrolments;
 use App\Enums\PermissionKey;
 use App\Models\CalendarEvent;
+use App\Models\PtaBooking;
 use App\Models\PtaMeeting;
 use App\Models\SchoolClass;
 use App\Models\User;
@@ -93,8 +94,12 @@ class SaveMeeting
             'school_class_ids' => $classIds === [] ? null : $classIds, 'note' => $note === '' ? null : $note,
         ];
         $probe = new PtaMeeting($fields);
-        if (MeetingSlots::for($probe) === []) {
+        $slots = array_column(MeetingSlots::for($probe), 'start');
+        if ($slots === []) {
             throw ValidationException::withMessages(['slot_minutes' => 'There is no room for a slot in those hours.']);
+        }
+        if ($meeting !== null) {
+            $this->keepBookings($meeting, $day, $slots);
         }
 
         return DB::transaction(function () use ($by, $meeting, $fields, $day, $starts, $title, $note): PtaMeeting {
@@ -110,6 +115,27 @@ class SaveMeeting
 
             return $meeting;
         });
+    }
+
+    /**
+     * Once parents have booked, the day stays put and every booked time must still be a slot:
+     * an edit never quietly strands a family's booking.
+     *
+     * @param  list<string>  $slots
+     */
+    private function keepBookings(PtaMeeting $meeting, CarbonImmutable $day, array $slots): void
+    {
+        $booked = PtaBooking::where('pta_meeting_id', $meeting->id)->pluck('starts_at')->map(fn ($t) => substr((string) $t, 0, 5))->unique();
+        if ($booked->isEmpty()) {
+            return;
+        }
+        if (! $day->isSameDay($meeting->meets_on)) {
+            throw ValidationException::withMessages(['meets_on' => "Parents have booked {$booked->count()} times, so the day can't change. Ask them to cancel first."]);
+        }
+        $lost = $booked->diff($slots)->sort()->values();
+        if ($lost->isNotEmpty()) {
+            throw ValidationException::withMessages(['slot_minutes' => 'Parents have booked '.$lost->implode(', ').', which would no longer be times at this meeting.']);
+        }
     }
 
     private function moment(string $value, string $field): CarbonImmutable
