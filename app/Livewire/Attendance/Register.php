@@ -7,6 +7,7 @@ use App\Actions\Attendance\TakeAttendance;
 use App\Actions\Students\Enrolments;
 use App\Enums\AttendanceStatus;
 use App\Enums\PermissionKey;
+use App\Models\AbsenceReport;
 use App\Models\AttendanceRecord;
 use App\Models\AttendanceSession;
 use App\Models\Enrolment;
@@ -43,6 +44,9 @@ class Register extends Component
 
     /** @var array<int, string> student id => time guardians were told of the absence */
     public array $notifiedAt = [];
+
+    /** @var array<int, string> student id => what the parent reported, e.g. "Sick, reported by Ama Mensah" */
+    public array $reported = [];
 
     public function mount(): void
     {
@@ -136,6 +140,10 @@ class Register extends Component
     {
         $status = AttendanceStatus::from($status);
         foreach (array_keys($this->marks) as $studentId) {
+            // A child the parent reported away stays excused.
+            if (isset($this->reported[$studentId])) {
+                continue;
+            }
             $this->marks[$studentId]['status'] = $status->value;
         }
     }
@@ -182,17 +190,26 @@ class Register extends Component
         $session = $this->session();
         $saved = $session === null ? collect() : AttendanceRecord::where('attendance_session_id', $session->id)->get()->keyBy('student_id');
 
+        $day = $this->day();
+        $reports = $day === null ? collect() : AbsenceReport::with('guardian')->covering($day)
+            ->whereIn('student_id', $this->enrolments()->pluck('student_id'))->get()->keyBy('student_id');
+
         $this->marks = [];
         $this->notifiedAt = [];
+        $this->reported = [];
         foreach ($this->enrolments() as $enrolment) {
             $record = $saved->get($enrolment->student_id);
+            $report = $reports->get($enrolment->student_id);
             if ($record?->absence_notified_at !== null) {
                 $this->notifiedAt[$enrolment->student_id] = $record->absence_notified_at->format('H:i');
             }
-            $this->marks[$enrolment->student_id] = [
-                'status' => $record->status->value ?? AttendanceStatus::Present->value,
-                'note' => (string) $record?->note,
-            ];
+            if ($report !== null) {
+                $this->reported[$enrolment->student_id] = __(':reason, reported by :name', ['reason' => $report->reason->label(), 'name' => $report->guardian->name]);
+            }
+            // Not marked yet: a child the parent reported away starts as excused (Parent app 2).
+            $this->marks[$enrolment->student_id] = $record === null && $report !== null
+                ? ['status' => AttendanceStatus::Excused->value, 'note' => $report->registerNote()]
+                : ['status' => $record->status->value ?? AttendanceStatus::Present->value, 'note' => (string) $record?->note];
         }
     }
 

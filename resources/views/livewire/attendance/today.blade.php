@@ -41,5 +41,24 @@
                 @endforeach
             </flux:table.rows>
         </flux:table>
+
+        @php($reports = $this->reports())
+        <section class="flex flex-col gap-2" data-test="parent-reports">
+            <flux:heading size="lg">{{ __('Reported away by parents') }}</flux:heading>
+            @forelse ($reports as $report)
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-zinc-100 py-2 dark:border-zinc-700" wire:key="report-{{ $report->id }}">
+                    <div>
+                        <span class="font-medium">{{ $report->student->full_name }}</span>
+                        <flux:text size="sm" class="inline">{{ $report->student->currentEnrolment?->stream->full_name }}</flux:text>
+                    </div>
+                    <flux:text size="sm">
+                        {{ $report->reason->label() }}@if ($report->note), {{ $report->note }}@endif.
+                        {{ __('Told by :name', ['name' => $report->guardian->name]) }}{{ $report->starts_on->equalTo($report->ends_on) ? '' : ', '.__('away until :date', ['date' => $report->ends_on->format('D j M')]) }}.
+                    </flux:text>
+                </div>
+            @empty
+                <flux:text size="sm">{{ __('No parent has reported a child away today.') }}</flux:text>
+            @endforelse
+        </section>
     @endif
 </div>

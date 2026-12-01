@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import { api } from '../api.js';
 import { session } from '../session.js';
 import { marks, thisMonth } from '../format.js';
+import AbsenceReports from '../components/AbsenceReports.vue';
 import AttendanceMonth from '../components/AttendanceMonth.vue';
 import Crest from '../components/Crest.vue';
 import ErrorState from '../components/ErrorState.vue';
@@ -115,10 +116,13 @@ watch(() => session.refreshes, load);
                 </button>
             </div>
 
-            <AttendanceMonth v-if="tab === 'attendance'" :key="`a${child.id}`" :child-id="child.id" />
-            <HomeworkPanel v-else-if="tab === 'homework'" :key="`h${child.id}`" :child-id="child.id" @seen="homeworkNew = 0" />
+            <template v-if="tab === 'attendance'">
+                <AbsenceReports :key="`ar${child.id}`" :child-id="child.id" :child-name="child.name.split(' ')[0]" />
+                <AttendanceMonth :key="`a${child.id}`" :child-id="child.id" />
+            </template>
+            <HomeworkPanel v-if="tab === 'homework'" :key="`h${child.id}`" :child-id="child.id" @seen="homeworkNew = 0" />
             <ResultsPanel v-else-if="tab === 'results'" :key="`r${child.id}`" :child-id="child.id" />
-            <FeesPanel v-else-if="child.sees_fees" :key="`f${child.id}`" :child-id="child.id" />
+            <FeesPanel v-else-if="tab === 'fees' && child.sees_fees" :key="`f${child.id}`" :child-id="child.id" />
             </div>
         </div>
     </section>

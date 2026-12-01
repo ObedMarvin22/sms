@@ -5,11 +5,13 @@ namespace App\Livewire\Attendance;
 use App\Actions\Attendance\AttendanceRules;
 use App\Enums\AttendanceStatus;
 use App\Enums\PermissionKey;
+use App\Models\AbsenceReport;
 use App\Models\AttendanceRecord;
 use App\Models\AttendanceSession;
 use App\Models\Stream;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -52,6 +54,19 @@ class Today extends Component
         }
 
         return $rows;
+    }
+
+    /**
+     * Children whose parents said they would be away today (Parent app 2), by class.
+     *
+     * @return Collection<int, AbsenceReport>
+     */
+    public function reports(): Collection
+    {
+        return AbsenceReport::with(['student.currentEnrolment.stream.schoolClass', 'guardian'])
+            ->covering(CarbonImmutable::today())->get()
+            ->sortBy(fn (AbsenceReport $r) => [$r->student->currentEnrolment?->stream->schoolClass->sequence ?? 999, $r->student->first_name])
+            ->values();
     }
 
     public function dayProblem(): ?string

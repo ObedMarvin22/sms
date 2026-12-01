@@ -352,8 +352,30 @@ Done when:
 - [x] the dry run is written up and its fixes are in (both schools, all levels)
 - [x] local suite green (1,535 passed, 2 skipped)
 
-- [ ] Parent app 2 (after Sprint 9): report an absence, one payment for several children, fee
-      due dates with reminders, school calendar. **STOP for review.**
+### Parent app 2 — the parent backlog (started 2026-12-01)
+
+The four parent features agreed on 2026-11-24. Choices (Obed, "Go" with the recommendations):
+any guardian with app access may report an absence; due-date reminders go by push and in-app,
+by SMS only if the school turns on the fee-reminder SMS event; every online payment gets lines
+(one per child); "add to my calendar" is an `.ics` download; holidays block registers.
+
+- [x] 1. Parent reports an absence (today until the register locks, or up to 30 days ahead, up
+      to 14 days long); the register opens with the child excused and labelled; no absence
+      notice for a reported child; Today's attendance lists the reports.
+- [ ] 2. School calendar: holidays, closures and events; Ghana's public holidays pre-filled;
+      holidays block registers and absence reports; parent Calendar page with `.ics`.
+- [ ] 3. Fee due-date reminders: daily job, 3 days before and 1 day after; push and in-app,
+      "Pay now" with the amount due; next due date on the child's card.
+- [ ] 4. One payment for several children: transaction lines, a receipt per child.
+- [ ] 5. Demo data and a browser check of the parent app.
+
+Done when:
+- [ ] a reported absence shows as excused and sends no absence SMS (tested)
+- [ ] no register can be taken on a holiday (tested)
+- [ ] a payment for several children gives each child their own receipt and ledger entry (tested)
+- [ ] local suite green
+
+**STOP for review.**
 
 (Each Phase 2 sprint will be broken into steps here before it starts. Phase 3 needs Obed's
 go-ahead.)
