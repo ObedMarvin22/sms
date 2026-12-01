@@ -1837,3 +1837,25 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Step 6 (exports)** came with steps 1 to 3: Collections, Debtors and Term billing each
   download as Excel (a sheet per section) and PDF with the screen's filters. Paystack checks
   is a working list, not a report, so it has no download.
+
+## 2026-12-01 — Report-card dry run and fixes (Sprint 9 steps 7 and 8)
+
+- **Dry run:** seven classes across both demo schools and all four layouts were taken through
+  the whole cycle with the real actions and timed. Write-up and timings are in `docs/DRY-RUN.md`.
+- **Stream names:** a space goes between the class and the stream when the class name does not
+  end in a number ("Creche A"; "Primary 1A" is unchanged). This changes every screen that
+  shows a stream, not just the cards. Alternative: store a display name per stream. Rejected:
+  it would need a migration and editing for no gain.
+- **Card marks always show one decimal place** (87.0, not 87), so columns line up.
+  Attendance with no registers reads "Not recorded". The SHS aggregate note names the rule in
+  full (best 3 electives; Social Studies not counted).
+- **PDF speed is left as it is.** dompdf layout is about 0.5 s a report card and 11 ms a row in
+  a report. Turning off font subsetting saves 20% but makes every PDF carry the whole DejaVu
+  font. DejaVu is kept because it prints Ghanaian letters.
+- **Open for Obed:** at about 80 report cards a minute shared by every school, many schools
+  generating in the same week will queue for hours. The options are in `docs/DRY-RUN.md`
+  (recommended: leave it for the pilot and re-measure on the server).
+- **Demo fees:** `DemoFeesSeeder` bills every demo student through the real billing run and
+  records about 500 payments per school over eight weeks. It uses `Carbon::setTestNow` so each
+  payment is recorded on its own day, within the 30-day back-dating rule. It runs with the other
+  slow seeders, so it is skipped under tests; it has its own test.

@@ -344,7 +344,7 @@ sprint after Sprint 9.
 - [x] 6. Exports: Excel and PDF for every report.
 - [x] 7. Report-card dry run on both demo schools, all four templates, findings in
       `docs/DRY-RUN.md`.
-- [ ] 8. Fixes from the dry run, and report speed at full-school size.
+- [x] 8. Fixes from the dry run, and report speed at full-school size.
 
 Done when:
 - [ ] collections, debtors and billing totals match the ledger exactly (tested)

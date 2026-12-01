@@ -87,3 +87,26 @@ The scripts are not kept in the repository: they write to the demo database. To 
 sign in as the head at `http://greenhill.localhost:8001` after `php artisan migrate:fresh --seed`.
 Primary 2A and 3A have published cards; every other class can be taken through
 Marks → Results → Remarks → Report cards by hand.
+
+## Finance reports at full-school size (step 8)
+
+`DemoFeesSeeder` now bills every student in both demo schools (600 bills each) and records about
+500 payments per school over eight weeks: cash, mobile money and bank, plus one reversal.
+Timed on 1 December 2026:
+
+| Report | Greenhill | Hillview | Queries |
+|---|---|---|---|
+| Collections (term totals) | 39 ms | 17 ms | 8 |
+| Collections table (with every payment) | 174 ms | 217 ms | 14 |
+| Debtors (about 335 students owing) | 180 ms | 226 ms | 11 |
+| Term billing summary | 79 ms | 91 ms | 4 |
+| Finance dashboard (all of the above) | 354 ms | 349 ms | 34 |
+| Collections Excel | 686 ms | 814 ms | 14 |
+| Debtors PDF | 4.6 s | 4.5 s | 11 |
+
+The query counts stay the same however many students there are; `ReportsSpeedTest` now enforces
+that. The only slow item is a PDF of a long list: dompdf takes about 11 ms a row, and the
+styles make no difference (separate borders were tried and were no faster). A whole-school
+debtors PDF of 600 rows would take about 7 s here, probably 15 s on shared hosting. That is
+inside PHP's 30 s limit, so it is left as it is. **Excel is the format for long lists.** PDF is
+for printing a class or a filtered list.
