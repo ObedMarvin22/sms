@@ -2291,3 +2291,21 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   in-app and push only.
 - Walk-in families have no parent account, so they get no notices.
 - Opening any of these notices in the app goes to PTA meetings.
+
+## 2026-12-01 — Demo PTA meetings (Sprint 12, step 6)
+
+- **DemoMeetingsSeeder** (in the full seed, after fees): each demo school has a "First term PTA
+  meeting" on a Friday afternoon three to nine days after seeding, booking open since the day
+  before. Class teachers are in their classroom, subject teachers in the staff room, and one
+  teacher is away for the last 40 minutes.
+- About a quarter of families have booked their class teacher, and some a subject teacher too;
+  families are picked by a hash of the child's id, because children are enrolled round the
+  classes in turn and "every fourth child" landed on only three classes. A couple of busy
+  teachers end up full, which shows the "no free times left" message.
+- The demo parent has one time (their first child's class teacher, "Reading at home") and the
+  rest free to try.
+- **A primary class teacher's role** now reads "Class teacher, 7 subjects" rather than listing
+  every subject; two or fewer are still named.
+- Browser check (parent app, phone size): the next meeting shows on the Children page; booking
+  marks the time the parent is already with another teacher as "with another teacher"; book,
+  change time (topic kept) and cancel all work.
