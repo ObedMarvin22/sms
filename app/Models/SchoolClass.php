@@ -21,6 +21,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property SchoolLevel $level
  * @property string $name
  * @property int $sequence
+ * @property int|null $bell_schedule_id the school day it follows; null for the default (timetable)
  * @property-read Collection<int, Stream> $streams
  */
 #[Fillable(['level', 'name', 'sequence'])]
