@@ -364,7 +364,7 @@ by SMS only if the school turns on the fee-reminder SMS event; every online paym
       notice for a reported child; Today's attendance lists the reports.
 - [x] 2. School calendar: holidays, closures and events; Ghana's public holidays pre-filled;
       holidays block registers and absence reports; parent Calendar page with `.ics`.
-- [ ] 3. Fee due-date reminders: daily job, 3 days before and 1 day after; push and in-app,
+- [x] 3. Fee due-date reminders: daily job, 3 days before and 1 day after; push and in-app,
       "Pay now" with the amount due; next due date on the child's card.
 - [ ] 4. One payment for several children: transaction lines, a receipt per child.
 - [ ] 5. Demo data and a browser check of the parent app.

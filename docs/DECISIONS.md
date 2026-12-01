@@ -1902,3 +1902,27 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   as "begins" and "ends" entries, so a whole term doesn't fill the phone's calendar. Holidays
   are all-day entries; an event with a time runs two hours. A live calendar link was not built:
   it would need a secret address that works without signing in.
+
+## 2026-12-01 — Fee due-date reminders (Parent app 2, step 3)
+
+- **`fees:due-reminders`**, every morning at 07:00. It covers this term's bills on an instalment
+  plan (two or more instalments, as the debtors report counts a plan):
+  - **due soon:** an unpaid instalment due in the next 3 days;
+  - **overdue:** an unpaid instalment whose day passed in the last 14 days.
+- **What is unpaid** is counted the same way as the debtors report: payments clear the oldest
+  debt first (`InstalmentSchedule`). The notice asks for what makes the family *up to date*: a
+  missed GH₵330 plus an earlier missed GH₵440 is "pay GH₵770".
+- **Once per instalment:** each instalment records when its "due soon" and "overdue" reminders
+  were dealt with (`due_reminded_at`, `overdue_reminded_at`, two new nullable columns), even
+  when nothing was owed. A day of cron missed is caught up the next morning. Only the most
+  urgent reminder goes out in one run; the others are marked done.
+- **Quiet period:** a family reminded in the last 3 days, by the bursar or by this job, is
+  skipped and tried again tomorrow. `SendFeeReminders::remindedRecently()` is shared by both.
+- **Who and how:** in-app and push to guardians with full access, opening the child's Fees with
+  "Pay now" set to the amount (`?pay=770.00`). **SMS only if the school turns on** "A fee
+  instalment is due soon or missed" (new optional SMS event `fee_due`, off by default; Obed's
+  choice B).
+- **Parent app:** the child's card and the children list show the next payment ("GH₵330.00 due
+  30 Oct", or "GH₵770.00 overdue" in red), the same figure the reminder gives.
+- New `Money::decimal()` ("1100.00", no separators) for URLs and API fields; `plain()` keeps
+  the comma for display.
