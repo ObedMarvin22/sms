@@ -1926,3 +1926,31 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   30 Oct", or "GH₵770.00 overdue" in red), the same figure the reminder gives.
 - New `Money::decimal()` ("1100.00", no separators) for URLs and API fields; `plain()` keeps
   the comma for display.
+
+## 2026-12-01 — One payment for several children (Parent app 2, step 4)
+
+- **Lines for every online payment** (Obed's choice C): new `paystack_transaction_lines`, one
+  per child with that child's amount and, once settled, their payment. The migration gives every
+  existing transaction its one line (checked on a temporary row). A transaction made without
+  lines (an old row, or a factory in tests) gets its line when it is settled, so there is only
+  one way to settle.
+- **`paystack_transactions.student_id` is now nullable**: it holds the child for a payment for
+  one child and is empty for several. Nothing was dropped or renamed. `payment_id` on the
+  transaction is the first child's payment, so "already recorded" checks work as before.
+- **Settling:** Paystack's confirmation is checked against the transaction's *total*, as before.
+  If it matches, a payment is recorded for each line, inside one database transaction: every
+  child gets a receipt and a ledger entry, or none does. Payment references must be unique per
+  method, so with several children they are `REF-1`, `REF-2`, … The note says "Part of one
+  online payment of GH₵… for …". If the amount differs, the whole payment is flagged on
+  Paystack checks and nothing is recorded for anyone.
+- **The Paystack charge** (when the school passes it on) is worked out once on the total. The
+  collections report counts each transaction's charge once, through its lines.
+- **Who:** a parent can pay only for children whose fees they see (full access); up to 10
+  children, each once. Each amount follows the usual fee rules. Paying more than is owed leaves
+  a credit, as with a payment for one child.
+- **Parent app:** "Pay for several children" on the Children page, shown when the parent pays
+  fees for two or more children and something is owed. Each child who owes is ticked, with the
+  amount due now (the instalment figure if there is a plan, else the balance). The parent sees
+  the breakdown with any charge, then one Paystack page.
+- **Staff screens:** Paystack checks, the warning on Payments, and the return page show every
+  child's name ("Ama Mensah and Kofi Mensah"). The return page lists each child's receipt.
