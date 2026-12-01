@@ -1780,3 +1780,21 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   Excel workbook (a sheet per section, through the installed `maatwebsite/excel`) or an A4 PDF
   with the school header (dompdf, landscape for wide tables). `reports/{report}/export` serves
   every report with the screen's filters.
+
+## 2026-12-01 — Debtors report and fee reminders (Sprint 9 step 2)
+
+- **Reports → Debtors** (`finance.view`): every student with a balance above zero (from the
+  ledger, one grouped query), biggest first. Each balance is split into **this term** (what
+  is still owed of this term's bill; payments clear the oldest debt first) and **earlier
+  terms** (the rest).
+- **Overdue** = earlier-term arrears, plus, where this term's bill is on an instalment plan
+  (two or more instalments), the instalments already due that payments have not covered. A
+  bill with a single instalment is not a plan, so its unpaid term fee is not counted overdue.
+- Filters: class, level, day or boarding, owing at least, overdue only. The main contact
+  (primary guardian, else the first with access) and their phone are shown to staff.
+- **Fee reminders** (new: there was no existing fee-reminder SMS): finance staff
+  (`fees.manage` or `payments.record`) choose families and send. Every full-access guardian
+  gets an in-app notice and a push, and the main contact gets one SMS (event `fee_reminder`,
+  using credit). Students owing nothing, or reminded in the last 3 days, are skipped; at most
+  500 at a time; logged. In the parent app the notice opens the child's Fees tab.
+- Excel and PDF downloads with the same filters.

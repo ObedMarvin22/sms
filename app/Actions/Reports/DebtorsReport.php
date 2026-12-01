@@ -14,6 +14,7 @@ use App\Models\Student;
 use App\Models\Term;
 use App\Support\Money\Money;
 use App\Support\Reports\ReportTable;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -49,8 +50,9 @@ class DebtorsReport
             return ['rows' => [], 'owing' => Money::zero(), 'earlier' => Money::zero(), 'overdue' => Money::zero(), 'count' => 0, 'term' => $term];
         }
 
+        $residence = Residence::tryFrom((string) ($filters['residence'] ?? ''));
         $students = Student::with('currentEnrolment.stream.schoolClass')->whereIn('id', $balances->keys())
-            ->when(($filters['residence'] ?? '') !== '' && ($filters['residence'] ?? null) !== null, fn ($q) => $q->where('residence', Residence::from((string) $filters['residence'])->value))
+            ->when($residence !== null, fn ($q) => $q->where('residence', $residence?->value))
             ->get();
 
         $classId = $filters['class_id'] ?? null;
@@ -61,8 +63,8 @@ class DebtorsReport
             return ($classId === null || $class?->id === $classId) && ($level === null || $class?->level === $level);
         });
 
-        $ids = $students->modelKeys();
-        $bills = $term === null ? collect() : Bill::where('term_id', $term->id)->whereIn('student_id', $ids)->get()->keyBy('student_id');
+        $ids = array_values(array_map(intval(...), $students->modelKeys()));
+        $bills = $term === null ? new EloquentCollection : Bill::where('term_id', $term->id)->whereIn('student_id', $ids)->get()->keyBy('student_id');
         $dueByBill = $bills->isEmpty() ? collect() : BillInstalment::whereIn('bill_id', $bills->modelKeys())->where('due_on', '<=', $today->toDateString())
             ->groupBy('bill_id')->select('bill_id', DB::raw('SUM(amount) AS due'))->pluck('due', 'bill_id')->map(fn ($v) => (int) $v);
         $plans = $bills->isEmpty() ? collect() : BillInstalment::whereIn('bill_id', $bills->modelKeys())->groupBy('bill_id')->havingRaw('COUNT(*) > 1')->pluck('bill_id')->flip(); // a single instalment is not a plan
@@ -79,7 +81,8 @@ class DebtorsReport
             $overdue = $earlier;
             if ($bill !== null && $plans->has($bill->id)) {
                 $paidTowardsTerm = max(0, $bill->net->pesewas) - $thisTerm;
-                $overdue += max(0, ($dueByBill[$bill->id] ?? 0) - $paidTowardsTerm);
+                $dueNow = (int) ($dueByBill[$bill->id] ?? 0); // a SUM from the database
+                $overdue += max(0, $dueNow - $paidTowardsTerm);
             }
 
             if (($filters['min'] ?? null) !== null && $owing < (int) $filters['min']) {

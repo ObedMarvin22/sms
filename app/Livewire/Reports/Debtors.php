@@ -108,7 +108,7 @@ class Debtors extends Component
 
     public function selectAll(): void
     {
-        $this->selected = array_map(fn (array $r) => (string) $r['student']->id, $this->report['rows']);
+        $this->selected = array_values(array_map(fn (array $r) => (string) $r['student']->id, $this->report['rows']));
     }
 
     public function canRemind(): bool
