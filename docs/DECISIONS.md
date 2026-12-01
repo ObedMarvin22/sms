@@ -1859,3 +1859,21 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   records about 500 payments per school over eight weeks. It uses `Carbon::setTestNow` so each
   payment is recorded on its own day, within the 30-day back-dating rule. It runs with the other
   slow seeders, so it is skipped under tests; it has its own test.
+
+## 2026-12-01 — Parents report absences (Parent app 2, step 1)
+
+- **Who:** any guardian who can see the child in the app (full or limited access), only for
+  their own children (Obed's choice A).
+- **When:** from today until the register locks (10:00 by default), up to 30 days ahead, at most
+  14 days in one report, and only if the range includes a school day. A report can be cancelled
+  until its first day; after that the parent messages the class teacher. Reports are never
+  deleted (cancelled ones are kept), and both are in the `attendance` activity log.
+- **Register:** a child not yet marked opens as **Excused** with the note "Reported by parent:
+  Sick (…)" and a badge naming who reported. "Mark all present" leaves them excused. If the
+  register was already taken with the child absent and no notice sent, the mark becomes
+  excused at once (logged as `parent_reported`).
+- **No absence notice** goes to a family who reported the absence, even if a teacher marks the
+  child absent anyway. Alternative: notify anyway. Rejected: the parent already knows, and each
+  SMS costs credit.
+- **Head's view:** Today's attendance lists the day's reports. A push to the class teacher was
+  considered, but the register already shows the report where the teacher needs it.
