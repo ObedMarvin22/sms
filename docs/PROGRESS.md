@@ -397,3 +397,34 @@ features came up while reviewing the parent app; each gets a slot when its sprin
 - [x] School documents for parents (booklist, rules, uniform list). Fits Sprint 8. Done in Sprint 8.
 - Later: children in two schools under one login; feeding or canteen wallet; Twi, Ga and Ewe;
   optional per-school setting to show submitted marks to parents during the term.
+
+---
+
+## Phase 3
+
+### Sprint 10 — timetable (started 2026-12-01, Obed's go-ahead)
+
+Choices (Obed, "Go" with the recommendations): lessons placed by hand with clash and target
+checks (no automatic generator yet); named bell schedules, one per class; no rooms, an optional
+venue note per lesson; SHS elective blocks included; cover for absent teachers later.
+
+- [x] 1. Bell schedules: periods, breaks and assembly with times; each class follows one; the
+      usual Primary day (35 minutes) and Secondary day (40 minutes) set up in one step.
+- [ ] 2. Weekly period targets per class and subject, with level defaults; teachers from the
+      teaching assignments, subjects with no teacher flagged.
+- [ ] 3. Timetable builder: a stream's week, clash checks (teacher double-booked refused; over
+      target and overloaded day warned), periods still to place, SHS elective blocks, one
+      timetable per term, copy last term's.
+- [ ] 4. My timetable for teachers, "now and next" on their dashboard, any class or teacher for
+      heads, PDFs per class, per teacher and the whole school.
+- [ ] 5. Publishing (draft until the head publishes; changes after that logged); the child's
+      timetable in the parent app, SHS children seeing their own electives.
+- [ ] 6. Demo timetables for both schools, a speed check at full size, a browser check.
+
+Done when:
+- [ ] no teacher can be placed in two classes at the same time (tested)
+- [ ] a parent sees only their child's timetable, with their own electives (tested)
+- [ ] the builder stays quick at full-school size (tested)
+- [ ] local suite green
+
+**STOP for review.**

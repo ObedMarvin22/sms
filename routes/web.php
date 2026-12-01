@@ -80,6 +80,7 @@ use App\Livewire\Students\Promotion as StudentsPromotion;
 use App\Livewire\Students\Show as StudentsShow;
 use App\Livewire\Subjects\Index as SubjectsIndex;
 use App\Livewire\Subjects\Programmes as SubjectsProgrammes;
+use App\Livewire\Timetable\BellSchedules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -271,6 +272,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('settings/academic-years', AcademicYears::class)->name('academic-years.index');
                 Route::livewire('settings/academic-years/create', CreateAcademicYear::class)->name('academic-years.create');
                 Route::livewire('settings/calendar', CalendarIndex::class)->name('calendar.index');
+                Route::livewire('settings/bell-schedules', BellSchedules::class)->name('timetable.bell-schedules');
                 Route::livewire('settings/classes', ClassesIndex::class)->name('classes.index');
                 Route::livewire('settings/class-subjects', ClassSubjects::class)->name('class-subjects.index');
                 Route::livewire('settings/subjects', SubjectsIndex::class)->name('subjects.index');

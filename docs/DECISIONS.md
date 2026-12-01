@@ -1954,3 +1954,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   the breakdown with any charge, then one Paystack page.
 - **Staff screens:** Paystack checks, the warning on Payments, and the return page show every
   child's name ("Ama Mensah and Kofi Mensah"). The return page lists each child's receipt.
+
+## 2026-12-01 — Bell schedules (Sprint 10, timetable step 1)
+
+- **A school day is a named bell schedule:** rows of lesson, break or assembly, with start and
+  end times. It is the same Monday to Friday. A different Friday (e.g. early closing) can be
+  added later as a schedule for the day; not needed for the pilot.
+- **Each class follows one schedule** (`school_classes.bell_schedule_id`). A class with none
+  follows the school's default (Obed's choice B). The first schedule made becomes the default;
+  the default can't be removed, and removing another sends its classes back to the default.
+- **"Set up the usual school days"** makes a Primary day (assembly, eight 35-minute periods,
+  break and lunch, 08:00–13:55) and a Secondary day (nine 40-minute periods, 07:30–14:55). JHS
+  and SHS classes follow the Secondary day, the rest the Primary day. Every time is editable.
+- **Rows keep their ids when edited**, because lessons (step 3) point at a lesson period. Once
+  lessons are placed, a period can't be removed or turned into a break, and a class can't
+  change school day, until those lessons are moved. Until step 3 there are no lessons, so these
+  checks (`TimetableRules::periodInUse`, `classHasLessons`) answer "no"; step 3 fills them in.
+- Changes are in the new `timetable` activity log. Staff with `settings.manage` may edit.
