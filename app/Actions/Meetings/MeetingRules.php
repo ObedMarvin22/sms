@@ -4,6 +4,7 @@ namespace App\Actions\Meetings;
 
 use App\Models\AcademicYear;
 use App\Models\ClassTeacherAssignment;
+use App\Models\PtaBooking;
 use App\Models\PtaMeeting;
 use App\Models\Staff;
 use App\Models\Stream;
@@ -55,6 +56,17 @@ final class MeetingRules
         }
 
         return collect($teachers)->sortBy(fn (array $t) => $t['staff']->full_name);
+    }
+
+    /**
+     * The slot starts already booked with a teacher ("HH:MM").
+     *
+     * @return list<string>
+     */
+    public static function bookedStarts(PtaMeeting $meeting, Staff $teacher): array
+    {
+        return array_values(PtaBooking::where(['pta_meeting_id' => $meeting->id, 'staff_id' => $teacher->id])
+            ->pluck('starts_at')->map(fn ($t) => substr((string) $t, 0, 5))->all());
     }
 
     /**

@@ -75,6 +75,7 @@ final class StaffNavigation
             new NavItem('Applications', 'inbox-stack', 'admissions.applications', 'view-applications', 'Admissions', ['admissions.application']),
             new NavItem('Open admissions', 'inbox-arrow-down', 'admissions.intakes', PermissionKey::AdmissionsManage, 'Admissions'),
             new NavItem('Timetable', 'calendar-days', 'timetable.view', 'view-timetable', 'Timetable'),
+            new NavItem('My PTA meetings', 'chat-bubble-left-right', 'meetings.mine', 'view-timetable', 'Timetable'),
             new NavItem('Build the timetable', 'table-cells', 'timetable.build', PermissionKey::SettingsManage, 'Timetable'),
             new NavItem('Bell schedules', 'clock', 'timetable.bell-schedules', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Periods a week', 'queue-list', 'timetable.targets', PermissionKey::SettingsManage, 'School setup'),
