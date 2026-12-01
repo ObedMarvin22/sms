@@ -72,6 +72,7 @@ final class StaffNavigation
             new NavItem('Academic years', 'calendar-days', 'academic-years.index', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('School calendar', 'calendar', 'calendar.index', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Bell schedules', 'clock', 'timetable.bell-schedules', PermissionKey::SettingsManage, 'School setup'),
+            new NavItem('Periods a week', 'queue-list', 'timetable.targets', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Classes', 'rectangle-group', 'classes.index', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Subjects', 'book-open', 'subjects.index', PermissionKey::SettingsManage, 'School setup'),
             new NavItem('Class subjects', 'table-cells', 'class-subjects.index', PermissionKey::SettingsManage, 'School setup'),
