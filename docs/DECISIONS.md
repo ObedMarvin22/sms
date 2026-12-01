@@ -1993,3 +1993,34 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   no teacher assigned for a timetabled subject this year.
 - Teachers stay where they are: the teaching assignments (Staff → teaching) decide who teaches a
   subject to a stream, and the builder uses them.
+
+## 2026-12-01 — The timetable builder (Sprint 10, step 3)
+
+- **One timetable per term** (`timetables`), made as a draft the first time it is opened. A
+  lesson (`timetable_lessons`) is a subject for a stream in a lesson period on a weekday
+  (Monday to Friday), with an optional venue note (Obed's choice C: no room booking).
+- **The teacher is not stored on the lesson.** It is the stream's teacher for that subject in
+  the term's year, from the teaching assignments. Changing an assignment therefore changes the
+  timetable everywhere at once. The alternative, copying the teacher onto each lesson, would
+  leave old names behind. The cost: a change of assignment can create a clash, so the builder
+  lists every clash for the whole school ("Kojo Addo on Monday: Mathematics, Primary 4A and
+  Science, Primary 5A at the same time").
+- **Clashes are judged by the clock**, not by period number, because classes can follow
+  different school days. A teacher in Primary 4A at 08:15–08:50 can't take SHS 1A's 07:45–08:25
+  or 08:25–09:05 period, but can take 09:05–09:45.
+- **Refused:** a teacher in two places at once; a break or a period of another school day; a
+  subject the class doesn't take; Saturday. **Warned, but allowed:** a subject over its periods
+  a week, a subject with no teacher yet, and a teacher with more than 7 lessons in a day.
+- **Elective blocks** (Obed's choice D): in an SHS class, "Add electives beside what is there"
+  puts another elective in the same period. An elective is a subject that is an elective in
+  some programme and core in none. Core subjects are always whole-class. Without the tick,
+  placing a subject replaces what was in the period.
+- **The screen:** subjects on the left with "placed/target" (green when done, red when over)
+  and each subject's teacher; the week on the right. Once a subject is chosen, periods where its
+  teacher is already teaching another class show "Teacher busy". "Copy the whole school" from
+  another term fills an empty timetable; "Clear this class" empties one class's week.
+- **Logging:** building a draft isn't logged lesson by lesson (hundreds of rows). Every change
+  after publishing is (step 5). Bell schedule rows with lessons now can't be removed or turned
+  into breaks, and a class with lessons can't change school day.
+- Found by PHPStan while building: a computed property called `stream()` overrode Livewire's
+  own `Component::stream()` method. It is named `currentStream` instead.
