@@ -1,7 +1,8 @@
 @extends('pdf.report-cards.layout')
 
 @php
-    $fmt = fn ($v) => $v === null ? '–' : rtrim(rtrim(number_format((float) $v, 1), '0'), '.');
+    // Always one decimal place, so a column of marks lines up (Sprint 9 dry run).
+    $fmt = fn ($v) => $v === null ? '–' : number_format((float) $v, 1);
     $first = $d->results->first();
     $split = $first ? \App\Support\Results\ReportCardData::split($first) : null;
 @endphp

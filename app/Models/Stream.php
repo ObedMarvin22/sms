@@ -38,9 +38,15 @@ class Stream extends Model
         return $this->belongsTo(SchoolClass::class);
     }
 
+    /**
+     * "Primary 1" and "A" make "Primary 1A"; a class name that does not end in a number gets a
+     * space, so "Creche" and "A" make "Creche A" (found in the Sprint 9 dry run).
+     */
     public function getFullNameAttribute(): string
     {
-        return $this->schoolClass->name.$this->name;
+        $class = $this->schoolClass->name;
+
+        return preg_match('/\d$/', $class) === 1 ? $class.$this->name : $class.' '.$this->name;
     }
 
     public function getActivitylogOptions(): LogOptions

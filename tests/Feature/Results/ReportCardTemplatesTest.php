@@ -137,7 +137,9 @@ it('prints a primary report card with NaCCA grades and no aggregate', function (
     $html = rcHtml(ReportCard::where('student_id', $yaw->id)->sole());
 
     expect($html)->toContain('Proficient')->toContain('<td class="grade">P</td>')->not->toContain('Aggregate')
-        ->toContain('HP Highly proficient (80–100)');
+        ->toContain('HP Highly proficient (80–100)')
+        // Sprint 9 dry run: whole marks keep their decimal, and no registers reads plainly.
+        ->toContain('<strong>70.0</strong>')->toContain('Not recorded')->toContain('Primary 4A');
 });
 
 it('prints an early-years report card with the comment for each learning area', function () {
