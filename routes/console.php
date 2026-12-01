@@ -58,6 +58,11 @@ Schedule::command('fees:due-reminders')
     ->dailyAt('07:00')
     ->withoutOverlapping();
 
+// PTA meeting notices (SendMeetingNotices): booking open, the evening before, an hour before.
+Schedule::command('meetings:notices')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping();
+
 // Documents of applications declined or withdrawn over 12 months ago (CleanUpApplications).
 Schedule::command('admissions:clean-up')
     ->dailyAt('02:30')

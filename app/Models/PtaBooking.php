@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $walk_in_name
  * @property string|null $topic
  * @property CarbonImmutable|null $attended_at
+ * @property CarbonImmutable|null $reminded_at the hour-before reminder
  * @property-read PtaMeeting $meeting
  * @property-read Staff $staff
  * @property-read Student $student
@@ -73,6 +74,6 @@ class PtaBooking extends Model
 
     protected function casts(): array
     {
-        return ['attended_at' => 'immutable_datetime'];
+        return ['attended_at' => 'immutable_datetime', 'reminded_at' => 'immutable_datetime'];
     }
 }

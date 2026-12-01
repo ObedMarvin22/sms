@@ -27,6 +27,8 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $note
  * @property int|null $calendar_event_id
  * @property int|null $created_by
+ * @property CarbonImmutable|null $open_notified_at
+ * @property CarbonImmutable|null $evening_reminded_at
  * @property-read CalendarEvent|null $calendarEvent
  */
 class PtaMeeting extends Model
@@ -75,6 +77,8 @@ class PtaMeeting extends Model
             'booking_opens_at' => 'immutable_datetime',
             'booking_closes_at' => 'immutable_datetime',
             'school_class_ids' => 'array',
+            'open_notified_at' => 'immutable_datetime',
+            'evening_reminded_at' => 'immutable_datetime',
         ];
     }
 

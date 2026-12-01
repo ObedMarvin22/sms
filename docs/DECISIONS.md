@@ -2275,3 +2275,19 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Print-out:** one A4 page per teacher (dompdf), with a tick box per slot and free rows for
   writing in walk-ins. A teacher always gets their own list; settings staff can print one
   teacher or every teacher.
+
+## 2026-12-01 — PTA meeting notices (Sprint 12, step 5)
+
+- **`meetings:notices` every 15 minutes** (cron, like the other jobs). Each notice is stamped so
+  it goes once, and the stamp is written before sending, so a failure never sends twice.
+- **Booking open:** in-app and push to every family who sees, in the app, a child in one of the
+  meeting's classes (one notice per parent, however many children). Not to contact-only links.
+- **The evening before** (from 18:00; skipped if the scheduler only runs after 09:00 on the
+  day): each parent's own times, e.g. "14:10 with Abena Asante (Ama); 14:30 with Kofi Owusu
+  (Kwame)". **SMS only with this one**, and only if the school turns on the new optional event
+  "A PTA meeting reminder, the evening before" (School profile → SMS). Alternative considered:
+  SMS also when booking opens; rejected for cost, since every family would get it.
+- **An hour before** each parent's first time (not once it has started): their times again,
+  in-app and push only.
+- Walk-in families have no parent account, so they get no notices.
+- Opening any of these notices in the app goes to PTA meetings.
