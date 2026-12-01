@@ -3,6 +3,7 @@
 namespace App\Livewire\Admissions;
 
 use App\Actions\Admissions\ApplicationFee;
+use App\Actions\Admissions\RespondToApplication;
 use App\Actions\Paystack\SettlePaystackTransaction;
 use App\Enums\PaystackTransactionStatus;
 use App\Models\AdmissionApplication;
@@ -51,6 +52,30 @@ class Track extends Component
             } catch (PaystackException) {
                 // Paystack unreachable: the webhook or tonight's check will record it.
             }
+        }
+    }
+
+    public function accept(RespondToApplication $respond): void
+    {
+        $this->respond(fn () => $respond->accept($this->application()));
+    }
+
+    public function decline(RespondToApplication $respond): void
+    {
+        $this->respond(fn () => $respond->decline($this->application()));
+    }
+
+    public function withdraw(RespondToApplication $respond): void
+    {
+        $this->respond(fn () => $respond->withdraw($this->application()));
+    }
+
+    private function respond(callable $answer): void
+    {
+        try {
+            $answer();
+        } catch (ValidationException $e) {
+            $this->addError('status', (string) collect($e->errors())->flatten()->first());
         }
     }
 

@@ -2,12 +2,14 @@
 
 namespace App\Livewire\Admissions;
 
+use App\Actions\Admissions\AdmitApplicant;
 use App\Actions\Admissions\ApplicationFee;
 use App\Actions\Admissions\ChangeApplicationStatus;
 use App\Enums\ApplicationStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PermissionKey;
 use App\Models\AdmissionApplication;
+use App\Models\Stream;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
@@ -38,6 +40,8 @@ class ApplicationShow extends Component
     public string $note = '';
 
     public string $feeMethod = 'cash';
+
+    public string $streamId = '';
 
     public string $feeReference = '';
 
@@ -116,6 +120,35 @@ class ApplicationShow extends Component
         }
         Flux::modal('fee')->close();
         Flux::toast(variant: 'success', text: __('The application fee is marked paid.'));
+    }
+
+    /**
+     * The streams of the class applied for, to admit into.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection<int, Stream>
+     */
+    public function streams(): \Illuminate\Database\Eloquent\Collection
+    {
+        return Stream::with('schoolClass')->where('school_class_id', $this->application()->intake->school_class_id)->orderBy('name')->get();
+    }
+
+    public function admit(AdmitApplicant $admit): void
+    {
+        $this->resetErrorBag();
+        $stream = $this->streams()->firstWhere('id', (int) ($this->streamId !== '' ? $this->streamId : ($this->streams()->first()->id ?? 0)));
+        if ($stream === null) {
+            $this->addError('stream_id', __('Choose a stream.'));
+
+            return;
+        }
+        try {
+            $student = $admit->handle($this->user(), $this->application(), $stream);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        Flux::toast(variant: 'success', text: __(':name is admitted as :number.', ['name' => $student->full_name, 'number' => $student->admission_number]));
     }
 
     /**

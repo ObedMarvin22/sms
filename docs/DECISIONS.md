@@ -2175,3 +2175,22 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   and note. Email goes when they gave one; it doesn't resend the private link. SMS for
   invitations and offers only goes if the school turns on the new optional SMS event "An
   applicant is invited or offered a place" (off by default, since each SMS costs credit).
+
+## 2026-12-01 — Acceptance and admission (Sprint 11, step 5)
+
+- **The parent answers on their tracking page:** accept or decline an offered place, or withdraw
+  the application at any point before admission. Declining an offer counts as withdrawing.
+  Each answer is logged, with no staff member as the one who did it.
+- **Admit** (`admissions.manage`, once the parent has accepted): makes the student through the
+  usual `AdmitStudent` (the school's admission number, enrolled in the chosen stream of the
+  class applied for, with the SHS programme), and adds the applying parent as a guardian with
+  full access and pickup. A parent already on file by phone (a brother or sister at the school)
+  is **linked, not added twice**. The application records the student and is closed. The
+  parent then signs up to the parent app with "Get started" on the same phone; the tracking
+  page tells them so.
+- **Only for the current school year.** `AdmitStudent` enrols into the current academic year,
+  and admitting adds the child to this year's registers and next billing run. So an
+  application for next September's entry year can be accepted now, but is admitted when that
+  year starts here; the screen says so. Alternative: let Admit create next year early.
+  Rejected: academic years are set up by the school's own process, and starting one early has
+  wide effects.
