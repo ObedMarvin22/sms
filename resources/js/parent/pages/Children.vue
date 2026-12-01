@@ -93,6 +93,16 @@ watch(() => session.refreshes, load);
 
         <p v-if="children?.length && owing > 0" class="mt-3 px-1 text-sm text-muted">Open a child to see their fees or pay online.</p>
 
+        <!-- Two or more children whose fees this parent pays: one payment for all of them. -->
+        <RouterLink v-if="(children ?? []).filter((c) => c.sees_fees).length > 1 && owing > 0" :to="{ name: 'family-pay' }" class="press mt-3 flex items-center gap-3 rounded-2xl bg-school p-4 text-school-text" data-test="family-pay-link">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15"><Icon name="card" /></span>
+            <span class="flex-1">
+                <span class="block font-bold">Pay for several children</span>
+                <span class="text-sm opacity-85">One payment, a receipt for each child</span>
+            </span>
+            <Icon name="chevron" size="size-4" class="opacity-70" />
+        </RouterLink>
+
         <RouterLink v-if="children?.length" :to="{ name: 'pickup' }" class="press mt-6 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line hover:bg-paper/60" data-test="pickup-link">
             <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-ink"><Icon name="user" /></span>
             <span class="flex-1">
