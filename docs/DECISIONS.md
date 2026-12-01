@@ -1824,3 +1824,16 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   Fees → Payments.
 - **Resolving records nothing in the ledger.** Any payment, or reversal of a receipt, is done
   on the Payments screen first, so the ledger stays the single record of money.
+
+## 2026-12-01 — Finance dashboard and exports (Sprint 9 steps 5 and 6)
+
+- **Dashboard → Fees** (shown to `finance.view` only, loaded after the page so it opens at
+  once): collected today, collected this term, owed to the school (and by how many students),
+  this term's collection rate with a bar, collections per week for 8 weeks, the five classes
+  owing most, and a warning with a link when Paystack checks are waiting. Each figure links
+  to its report.
+- The numbers come from the reports themselves (`CollectionsReport`, `DebtorsReport`,
+  `BillingSummaryReport`), so the dashboard and the reports always agree.
+- **Step 6 (exports)** came with steps 1 to 3: Collections, Debtors and Term billing each
+  download as Excel (a sheet per section) and PDF with the screen's filters. Paystack checks
+  is a working list, not a report, so it has no download.

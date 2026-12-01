@@ -1,6 +1,6 @@
 <x-layouts::app :title="__('Dashboard')">
     {{-- Placeholder until the real dashboard: who you are, here. --}}
-    <div class="flex max-w-2xl flex-col gap-4">
+    <div class="flex max-w-6xl flex-col gap-6">
         <flux:heading size="xl">{{ $currentSchool->name }}</flux:heading>
 
         <flux:text>{{ __('Welcome, :name.', ['name' => auth()->user()->name]) }}</flux:text>
@@ -25,5 +25,9 @@
                 <flux:text>{{ __('You have no role at this school yet. Ask an administrator.') }}</flux:text>
             @endforelse
         </div>
+
+        @can(\App\Enums\PermissionKey::FinanceView->value)
+            <livewire:reports.finance-summary />
+        @endcan
     </div>
 </x-layouts::app>
