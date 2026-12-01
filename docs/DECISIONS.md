@@ -1877,3 +1877,28 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   SMS costs credit.
 - **Head's view:** Today's attendance lists the day's reports. A push to the class teacher was
   considered, but the register already shows the report where the teacher needs it.
+
+## 2026-12-01 — School calendar (Parent app 2, step 2)
+
+- **School setup → School calendar** (`settings.manage`): this year's terms, plus dates of three
+  kinds. **Public holiday** and **School closed** (e.g. mid-term break) mean no school.
+  **School event** (sports day, PTA meeting) does not, and may have a start time. One entry
+  runs up to 31 days; the long vacation is the gap between terms. Changes go in the `calendar`
+  activity log.
+- **"Add public holidays"** fills in Ghana's statutory holidays that fall inside the academic
+  year, as amended by Act 1142 (2025): New Year's Day, Constitution Day (7 Jan), Independence
+  Day (6 Mar), Good Friday, Easter Monday, May Day, Republic Day (1 Jul), Founder's Day
+  (21 Sep), Farmers' Day (first Friday of December), Christmas and Boxing Day. 4 August is no
+  longer a holiday.
+  - Easter is calculated in code (the PHP calendar extension isn't needed).
+  - **Eid al-Fitr, Shaqq Day and Eid al-Adha** follow the moon and are announced each year, so
+    the school adds them.
+  - The President may move a midweek holiday to the Friday or Monday, so every date can be
+    edited. Pressing the button again adds nothing twice.
+- **Holidays and closures block registers** (Obed's choice E) and absence reports. The rule
+  lives in `AttendanceRules::dayProblem()` and `isSchoolDay()`.
+- **Parent app:** a Calendar page linked from the Children page. "Add to my calendar"
+  downloads an `.ics` file for one date or for the whole year (Obed's choice D). Terms appear
+  as "begins" and "ends" entries, so a whole term doesn't fill the phone's calendar. Holidays
+  are all-day entries; an event with a time runs two hours. A live calendar link was not built:
+  it would need a secret address that works without signing in.
