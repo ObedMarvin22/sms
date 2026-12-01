@@ -3,6 +3,7 @@
 namespace App\Actions\Reports;
 
 use App\Enums\PaymentMethod;
+use App\Models\AdmissionApplication;
 use App\Models\Enrolment;
 use App\Models\Payment;
 use App\Models\PaystackTransaction;
@@ -28,7 +29,7 @@ class CollectionsReport
     /**
      * @return array{
      *     from: CarbonImmutable, to: CarbonImmutable, method: PaymentMethod|null, class: SchoolClass|null,
-     *     total: Money, count: int,
+     *     total: Money, count: int, applications: array{count: int, total: Money},
      *     byMethod: list<array{method: PaymentMethod, count: int, total: Money}>,
      *     byDay: list<array{date: CarbonImmutable, count: int, total: Money}>,
      *     byClass: list<array{class: string, count: int, total: Money}>,
@@ -87,8 +88,17 @@ class CollectionsReport
             ->when($methodEnum !== null, fn ($q) => $q->where('method', $methodEnum?->value))
             ->selectRaw('COUNT(*) AS n, COALESCE(SUM(amount), 0) AS total')->toBase()->first();
 
+        // Application fees (Sprint 11): school income, but not on any student's fee account,
+        // so a line of their own and not part of the total above.
+        $applications = AdmissionApplication::query()->whereNotNull('fee_paid_at')
+            ->whereBetween('fee_paid_at', [$start->startOfDay(), $end->endOfDay()])
+            ->when($methodEnum !== null, fn ($q) => $q->where('fee_method', $methodEnum?->value))
+            ->when($class !== null, fn ($q) => $q->whereHas('intake', fn ($q) => $q->where('school_class_id', $class?->id)))
+            ->selectRaw('COUNT(*) AS n, COALESCE(SUM(fee), 0) AS total')->toBase()->first();
+
         return [
             'from' => $start, 'to' => $end, 'method' => $methodEnum, 'class' => $class,
+            'applications' => ['count' => (int) ($applications->n ?? 0), 'total' => Money::pesewas((int) ($applications->total ?? 0))],
             'total' => Money::pesewas((int) ($row->total ?? 0)), 'count' => (int) ($row->n ?? 0),
             'byMethod' => $byMethod, 'byDay' => $byDay, 'byClass' => $byClass, 'byRecorder' => $byRecorder,
             'charges' => Money::pesewas($charges),
@@ -132,7 +142,9 @@ class CollectionsReport
                 ['Total', $data['count'], $data['total']->plain()], [1, 2])
             ->section('Cash-up by recorder', ['Recorded by', 'Method', 'Payments', 'Amount (GH₵)'],
                 array_map(fn ($r) => [$r['recorder'], $r['method']->label(), $r['count'], $r['total']->plain()], $data['byRecorder']),
-                ['Total', '', $data['count'], $data['total']->plain()], [2, 3]);
+                ['Total', '', $data['count'], $data['total']->plain()], [2, 3])
+            ->section('Application fees (not on any student\'s account)', ['', 'Applications', 'Amount (GH₵)'],
+                [['Application fees', $data['applications']['count'], $data['applications']['total']->plain()]], null, [1, 2]);
 
         $rows = [];
         foreach ($this->payments($from, $to, $method, $classId)->limit(5000)->get() as $payment) {

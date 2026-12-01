@@ -2,8 +2,14 @@
 
 namespace App\Livewire\Admissions;
 
+use App\Actions\Admissions\ApplicationFee;
+use App\Actions\Paystack\SettlePaystackTransaction;
+use App\Enums\PaystackTransactionStatus;
 use App\Models\AdmissionApplication;
+use App\Models\PaystackTransaction;
+use App\Services\Paystack\PaystackException;
 use Illuminate\Contracts\View\View;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
@@ -29,12 +35,38 @@ class Track extends Component
     #[Locked]
     public int $applicationId = 0;
 
-    public function mount(string $reference): void
+    public function mount(string $reference, SettlePaystackTransaction $settle): void
     {
         $application = AdmissionApplication::where('reference', $reference)->first();
         abort_if($application === null || ! $application->hasTrackingKey($this->key), 404);
         $this->reference = $reference;
         $this->applicationId = $application->id;
+
+        // Back from Paystack (it adds ?trxref=…): check it now rather than wait for the webhook.
+        $trxref = (string) request()->query('trxref', '');
+        $transaction = $trxref === '' ? null : PaystackTransaction::where(['reference' => $trxref, 'admission_application_id' => $application->id])->first();
+        if ($transaction !== null && $transaction->status === PaystackTransactionStatus::Pending) {
+            try {
+                $settle->handle($transaction);
+            } catch (PaystackException) {
+                // Paystack unreachable: the webhook or tonight's check will record it.
+            }
+        }
+    }
+
+    /**
+     * Starts paying the application fee on Paystack, which sends the parent back here.
+     */
+    public function pay(ApplicationFee $fee): void
+    {
+        try {
+            $result = $fee->startOnline($this->application(), route('admissions.track', ['reference' => $this->reference, 'key' => $this->key]));
+        } catch (ValidationException $e) {
+            $this->addError('fee', (string) collect($e->errors())->flatten()->first());
+
+            return;
+        }
+        $this->redirect($result['authorization_url']);
     }
 
     public function application(): AdmissionApplication

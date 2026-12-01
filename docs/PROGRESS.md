@@ -442,7 +442,7 @@ documents removed after 12 months.
       fee, documents and a note; new `admissions.manage` permission.
 - [x] 2. The public application form on the school's address: child, parent, documents, SMS
       code, reference and tracking link.
-- [ ] 3. The application fee: Paystack to the school, or paid at the office; its own line in
+- [x] 3. The application fee: Paystack to the school, or paid at the office; its own line in
       the collections report.
 - [ ] 4. Reviewing applications: list, details and documents, statuses (invited with a date,
       offered, waiting list, declined), places counted.
@@ -452,7 +452,7 @@ documents removed after 12 months.
 Done when:
 - [x] an application cannot be sent without the phone's SMS code (tested)
 - [ ] an admitted applicant becomes a student with a guardian and an enrolment, once (tested)
-- [ ] application fees never reach a student's fee account (tested)
+- [x] application fees never reach a student's fee account (tested)
 - [ ] local suite green
 
 **STOP for review.**

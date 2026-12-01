@@ -4,6 +4,7 @@ namespace App\Actions\Paystack;
 
 use App\Actions\Fees\FeeRules;
 use App\Enums\PaystackTransactionStatus;
+use App\Models\AdmissionApplication;
 use App\Models\Guardian;
 use App\Models\GuardianStudent;
 use App\Models\PaystackTransaction;
@@ -89,6 +90,51 @@ class InitialisePaystackPayment
             $transaction->forceFill(['status' => PaystackTransactionStatus::Failed, 'attention' => mb_substr($e->getMessage(), 0, 255)])->save();
 
             throw ValidationException::withMessages(['amount' => 'Paystack: '.$e->getMessage()]);
+        }
+
+        return ['transaction' => $transaction, 'authorization_url' => $page['authorization_url']];
+    }
+
+    /**
+     * The application fee for an online application (Sprint 11): one transaction pointing at the
+     * application, with no lines, so settling it never touches a student's fee account. The
+     * charge, when the school passes it on, is added the same way.
+     *
+     * @return array{transaction: PaystackTransaction, authorization_url: string}
+     */
+    public function forApplication(AdmissionApplication $application, string $callbackUrl): array
+    {
+        $school = $this->currentSchool->require();
+        if ($school->paystack_subaccount_code === null) {
+            throw ValidationException::withMessages(['fee' => 'This school cannot take online payments yet. Please pay at the school office.']);
+        }
+
+        $amount = $application->fee;
+        $total = PaystackCharge::payer() === PaystackCharge::PARENT ? PaystackCharge::grossUp($amount, PaystackCharge::basisPoints()) : $amount;
+        $email = $application->email !== null && filter_var($application->email, FILTER_VALIDATE_EMAIL)
+            ? $application->email
+            : ltrim($application->phone, '+')."@{$school->subdomain}.".config('app.base_domain');
+
+        $transaction = new PaystackTransaction([
+            'reference' => "OT{$school->id}-".Str::ulid(),
+            'amount' => $amount,
+            'charge' => $total->minus($amount),
+            'total' => $total,
+            'email' => $email,
+        ]);
+        $transaction->forceFill(['admission_application_id' => $application->id])->save();
+
+        try {
+            $page = $this->paystack->initialize($email, $total->pesewas, $transaction->reference, $school->paystack_subaccount_code, $callbackUrl, [
+                'school_id' => $school->id,
+                'transaction_id' => $transaction->id,
+                'application' => $application->reference,
+                'student' => $application->child_name,
+            ]);
+        } catch (PaystackException $e) {
+            $transaction->forceFill(['status' => PaystackTransactionStatus::Failed, 'attention' => mb_substr($e->getMessage(), 0, 255)])->save();
+
+            throw ValidationException::withMessages(['fee' => 'Paystack: '.$e->getMessage()]);
         }
 
         return ['transaction' => $transaction, 'authorization_url' => $page['authorization_url']];

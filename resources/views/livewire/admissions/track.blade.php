@@ -26,6 +26,31 @@
         @endif
     </section>
 
+    @unless ($application->fee->isZero())
+        <section class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6" data-test="fee">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <p class="text-sm text-zinc-500">{{ __('Application fee') }}</p>
+                    <p class="mt-0.5 text-lg font-semibold tabular-nums">{{ $application->fee->format() }}</p>
+                </div>
+                @if ($application->fee_paid_at)
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-700" data-test="fee-paid">
+                        <flux:icon.check-circle variant="mini" /> {{ __('Paid :date', ['date' => $application->fee_paid_at->format('j M Y')]) }}
+                    </span>
+                @elseif (! $application->status->isClosed())
+                    <button type="button" wire:click="pay" wire:loading.attr="disabled" class="rounded-xl px-5 py-2.5 font-semibold text-white transition hover:opacity-90 disabled:opacity-60" style="background: var(--school)" data-test="pay-fee">
+                        <span wire:loading.remove wire:target="pay">{{ __('Pay by card or mobile money') }}</span>
+                        <span wire:loading wire:target="pay">{{ __('Opening Paystack…') }}</span>
+                    </button>
+                @endif
+            </div>
+            @error('fee')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
+            @if (! $application->fee_paid_at && ! $application->status->isClosed())
+                <p class="mt-2 text-sm text-zinc-500">{{ __('You can also pay at the school office. Give your reference.') }}</p>
+            @endif
+        </section>
+    @endunless
+
     <section class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
         <dl class="grid gap-3 text-sm sm:grid-cols-2">
             <div><dt class="text-zinc-500">{{ __('Sent') }}</dt><dd class="font-medium">{{ $application->submitted_at->format('j M Y, H:i') }}</dd></div>

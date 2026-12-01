@@ -38,6 +38,10 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $email
  * @property string|null $address
  * @property Money $fee
+ * @property CarbonImmutable|null $fee_paid_at
+ * @property string|null $fee_method a PaymentMethod value
+ * @property string|null $fee_reference
+ * @property int|null $fee_recorded_by
  * @property CarbonImmutable $phone_verified_at
  * @property CarbonImmutable $submitted_at
  * @property CarbonImmutable $created_at
@@ -85,6 +89,14 @@ class AdmissionApplication extends Model
         return $this->hasMany(AdmissionDocument::class);
     }
 
+    /**
+     * A fee is asked for and not yet paid.
+     */
+    public function feeDue(): bool
+    {
+        return ! $this->fee->isZero() && $this->fee_paid_at === null;
+    }
+
     public function getChildNameAttribute(): string
     {
         return trim("{$this->first_name} {$this->last_name}");
@@ -106,6 +118,7 @@ class AdmissionApplication extends Model
             'relationship' => GuardianRelationship::class,
             'date_of_birth' => 'immutable_date',
             'fee' => MoneyCast::class,
+            'fee_paid_at' => 'immutable_datetime',
             'phone_verified_at' => 'immutable_datetime',
             'submitted_at' => 'immutable_datetime',
         ];
