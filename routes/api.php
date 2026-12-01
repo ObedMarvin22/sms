@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\ChildrenController;
 use App\Http\Controllers\Api\V1\ChildReportCardsController;
 use App\Http\Controllers\Api\V1\DetailsController;
 use App\Http\Controllers\Api\V1\ExeatsController;
+use App\Http\Controllers\Api\V1\FamilyPaymentController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationsController;
 use App\Http\Controllers\Api\V1\OneTimePickupsController;
@@ -61,6 +62,8 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('children/{student}/report-cards/{reportCard}.pdf', [ChildReportCardsController::class, 'pdf'])->whereNumber(['student', 'reportCard'])->name('children.report-card.pdf');
                 Route::post('children/{student}/payments', ChildPaymentController::class)->whereNumber('student')
                     ->middleware('throttle:parent-payment')->name('children.payments');
+                // One payment for several children (Parent app 2).
+                Route::post('payments', FamilyPaymentController::class)->middleware('throttle:parent-payment')->name('payments.family');
 
                 // Chat with the child's teachers (Sprint 7). Threads are found through the guardian.
                 Route::get('children/{student}/teachers', [ChatController::class, 'teachers'])->whereNumber('student')->name('children.teachers');

@@ -53,7 +53,7 @@ class Paystack extends Component
     #[Computed]
     public function open(): Collection
     {
-        return ResolvePaystackAttention::open()->with(['student', 'payment'])->latest('id')->get();
+        return ResolvePaystackAttention::open()->with(['student', 'payment', 'lines.student'])->latest('id')->get();
     }
 
     /**
@@ -62,7 +62,7 @@ class Paystack extends Component
     #[Computed]
     public function resolved(): Collection
     {
-        return PaystackTransaction::with(['student'])->whereNotNull('resolved_at')->latest('resolved_at')->limit(20)->get();
+        return PaystackTransaction::with(['student', 'lines.student'])->whereNotNull('resolved_at')->latest('resolved_at')->limit(20)->get();
     }
 
     /**
@@ -71,7 +71,7 @@ class Paystack extends Component
     #[Computed]
     public function abandoned(): Collection
     {
-        return PaystackTransaction::with('student')->where('status', PaystackTransactionStatus::Pending->value)
+        return PaystackTransaction::with(['student', 'lines.student'])->where('status', PaystackTransactionStatus::Pending->value)
             ->where('created_at', '<', now()->subDay())->where('created_at', '>=', now()->subDays(30))->latest('id')->limit(30)->get();
     }
 

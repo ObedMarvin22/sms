@@ -366,13 +366,13 @@ by SMS only if the school turns on the fee-reminder SMS event; every online paym
       holidays block registers and absence reports; parent Calendar page with `.ics`.
 - [x] 3. Fee due-date reminders: daily job, 3 days before and 1 day after; push and in-app,
       "Pay now" with the amount due; next due date on the child's card.
-- [ ] 4. One payment for several children: transaction lines, a receipt per child.
+- [x] 4. One payment for several children: transaction lines, a receipt per child.
 - [ ] 5. Demo data and a browser check of the parent app.
 
 Done when:
 - [ ] a reported absence shows as excused and sends no absence SMS (tested)
 - [ ] no register can be taken on a holiday (tested)
-- [ ] a payment for several children gives each child their own receipt and ledger entry (tested)
+- [x] a payment for several children gives each child their own receipt and ledger entry (tested)
 - [ ] local suite green
 
 **STOP for review.**

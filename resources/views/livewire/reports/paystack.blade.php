@@ -13,7 +13,7 @@
             <article wire:key="open-{{ $t->id }}" class="rounded-xl border border-amber-300 bg-amber-50/50 p-4 dark:border-amber-900 dark:bg-amber-950/20" data-test="attention">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                        <div class="font-medium">{{ $t->student->full_name }} · {{ $t->total->format() }}</div>
+                        <div class="font-medium">{{ $t->childNames() }} · {{ $t->total->format() }}</div>
                         <flux:text size="sm" class="font-mono">{{ $t->reference }} · {{ $t->created_at->format('j M Y H:i') }}@if ($t->payment) · {{ __('receipt :no', ['no' => $t->payment->receipt_number]) }}@endif</flux:text>
                     </div>
                     <flux:badge size="sm" color="amber">{{ ucfirst($t->status->value) }}</flux:badge>
@@ -42,7 +42,7 @@
                     @foreach ($this->resolved as $t)
                         <flux:table.row :key="'r-'.$t->id">
                             <flux:table.cell class="whitespace-normal">
-                                <div>{{ $t->student->full_name }} · {{ $t->total->format() }} <span class="font-mono text-xs text-zinc-500">{{ $t->reference }}</span></div>
+                                <div>{{ $t->childNames() }} · {{ $t->total->format() }} <span class="font-mono text-xs text-zinc-500">{{ $t->reference }}</span></div>
                                 <flux:text size="sm">{{ $t->attention }}</flux:text>
                             </flux:table.cell>
                             <flux:table.cell class="whitespace-normal"><span class="text-sm">{{ $t->resolution }}</span><flux:text size="sm">{{ $t->resolved_at?->format('j M Y') }}</flux:text></flux:table.cell>
@@ -57,7 +57,7 @@
         <flux:heading size="lg" class="mb-1">{{ __('Started but not finished') }}</flux:heading>
         <flux:text size="sm" class="mb-2">{{ __('Payments parents started over a day ago but did not complete at Paystack. Nothing was charged; this is for information.') }}</flux:text>
         @forelse ($this->abandoned as $t)
-            <div wire:key="a-{{ $t->id }}" class="text-sm">{{ $t->created_at->format('j M H:i') }} · {{ $t->student->full_name }} · {{ $t->total->format() }}</div>
+            <div wire:key="a-{{ $t->id }}" class="text-sm">{{ $t->created_at->format('j M H:i') }} · {{ $t->childNames() }} · {{ $t->total->format() }}</div>
         @empty
             <flux:text size="sm">{{ __('None in the last 30 days.') }}</flux:text>
         @endforelse

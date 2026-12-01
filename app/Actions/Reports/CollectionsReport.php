@@ -6,6 +6,7 @@ use App\Enums\PaymentMethod;
 use App\Models\Enrolment;
 use App\Models\Payment;
 use App\Models\PaystackTransaction;
+use App\Models\PaystackTransactionLine;
 use App\Models\SchoolClass;
 use App\Models\User;
 use App\Support\Money\Money;
@@ -79,7 +80,8 @@ class CollectionsReport
             ];
         }
 
-        $charges = (int) PaystackTransaction::whereIn('payment_id', $base()->select('payments.id'))->sum('charge');
+        // Each online payment's charge once, also when it paid for several children (Parent app 2).
+        $charges = (int) PaystackTransaction::whereIn('id', PaystackTransactionLine::whereIn('payment_id', $base()->select('payments.id'))->select('paystack_transaction_id'))->sum('charge');
 
         $reversed = Payment::query()->whereBetween('paid_on', [$start->toDateString(), $end->toDateString()])->whereNotNull('reversed_at')
             ->when($methodEnum !== null, fn ($q) => $q->where('method', $methodEnum?->value))

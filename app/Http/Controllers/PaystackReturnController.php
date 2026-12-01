@@ -18,12 +18,12 @@ class PaystackReturnController extends Controller
 {
     public function __invoke(Request $request, CurrentSchool $currentSchool, SettlePaystackTransaction $settle): View
     {
-        $transaction = PaystackTransaction::with(['student', 'payment'])->where('reference', (string) $request->query('reference', ''))->first();
+        $transaction = PaystackTransaction::with(['student', 'payment', 'lines.student', 'lines.payment'])->where('reference', (string) $request->query('reference', ''))->first();
         abort_if($transaction === null, 404);
 
         if ($transaction->status === PaystackTransactionStatus::Pending) {
             try {
-                $transaction = $settle->handle($transaction)->load(['student', 'payment']);
+                $transaction = $settle->handle($transaction)->load(['student', 'payment', 'lines.student', 'lines.payment']);
             } catch (PaystackException) {
                 // Paystack unreachable: the webhook or tonight's check will record it.
             }

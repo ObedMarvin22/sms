@@ -6,13 +6,22 @@
             @case(\App\Enums\PaystackTransactionStatus::Success)
                 <flux:callout variant="success" icon="check-circle">
                     <flux:callout.heading>{{ __('Payment received') }}</flux:callout.heading>
-                    <flux:callout.text>
-                        {{ __(':amount for :name. Receipt :number.', [
-                            'amount' => $transaction->amount->format(),
-                            'name' => $transaction->student->full_name,
-                            'number' => $transaction->payment?->receipt_number,
-                        ]) }}
-                    </flux:callout.text>
+                    @if ($transaction->lines->count() > 1)
+                        <flux:callout.text>{{ __(':amount for :names.', ['amount' => $transaction->amount->format(), 'names' => $transaction->childNames()]) }}</flux:callout.text>
+                        <ul class="mt-1 text-sm" data-test="receipts">
+                            @foreach ($transaction->lines as $line)
+                                <li>{{ __(':name: :amount, receipt :number', ['name' => $line->student->first_name, 'amount' => $line->amount->format(), 'number' => $line->payment?->receipt_number]) }}</li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <flux:callout.text>
+                            {{ __(':amount for :name. Receipt :number.', [
+                                'amount' => $transaction->amount->format(),
+                                'name' => $transaction->childNames(),
+                                'number' => $transaction->payment?->receipt_number,
+                            ]) }}
+                        </flux:callout.text>
+                    @endif
                 </flux:callout>
                 @break
             @case(\App\Enums\PaystackTransactionStatus::Failed)
@@ -30,7 +39,7 @@
 
         <flux:text size="sm">{{ __('Reference') }}: <span class="font-mono">{{ $transaction->reference }}</span></flux:text>
 
-        <flux:button variant="primary" :href="route('parent.app').'#/children/'.$transaction->student_id" data-test="back-to-parent-app">
+        <flux:button variant="primary" :href="route('parent.app').($transaction->student_id ? '#/children/'.$transaction->student_id : '#/')" data-test="back-to-parent-app">
             {{ __('Back to the parent app') }}
         </flux:button>
     </div>

@@ -9,9 +9,11 @@ use App\Support\Money\Money;
 use Carbon\CarbonImmutable;
 use Database\Factories\PaystackTransactionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
@@ -19,7 +21,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * One online payment attempt through Paystack.
  *
  * @property int $id
- * @property int $student_id
+ * @property int|null $student_id The child, for a payment for one child; null for several (see lines).
  * @property string $reference
  * @property Money $amount credited to the student
  * @property Money $charge Paystack's fee, when the school passes it on
@@ -35,7 +37,8 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property array<string, mixed>|null $gateway_response
  * @property CarbonImmutable|null $verified_at
  * @property CarbonImmutable $created_at
- * @property-read Student $student
+ * @property-read Student|null $student
+ * @property-read Collection<int, PaystackTransactionLine> $lines One per child (Parent app 2).
  * @property-read Payment|null $payment
  */
 #[Fillable(['student_id', 'reference', 'amount', 'charge', 'total', 'email', 'initiated_by'])]
@@ -57,6 +60,44 @@ class PaystackTransaction extends Model
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class)->withTrashed();
+    }
+
+    /**
+     * @return HasMany<PaystackTransactionLine, $this>
+     */
+    public function lines(): HasMany
+    {
+        return $this->hasMany(PaystackTransactionLine::class)->orderBy('id');
+    }
+
+    /**
+     * The lines, creating the one line of a transaction made before lines existed (or by a
+     * factory), so every payment settles the same way.
+     *
+     * @return Collection<int, PaystackTransactionLine>
+     */
+    public function linesOrSingle(): Collection
+    {
+        $lines = $this->lines()->with('student')->get();
+        if ($lines->isEmpty() && $this->student_id !== null) {
+            $this->lines()->create(['student_id' => $this->student_id, 'amount' => $this->amount, 'payment_id' => $this->payment_id]);
+            $lines = $this->lines()->with('student')->get();
+        }
+
+        return $lines;
+    }
+
+    /**
+     * "Ama Mensah", or "Ama Mensah and Kofi Mensah" for a payment for several children.
+     */
+    public function childNames(): string
+    {
+        $names = $this->lines->map(fn (PaystackTransactionLine $line) => $line->student->full_name);
+        if ($names->isEmpty() && $this->student !== null) {
+            return $this->student->full_name;
+        }
+
+        return $names->count() > 1 ? $names->slice(0, -1)->join(', ').' and '.$names->last() : (string) $names->first();
     }
 
     /**

@@ -13,13 +13,15 @@ use App\Services\Paystack\PaystackClient;
 use App\Services\Paystack\PaystackException;
 use App\Support\Money\Money;
 use App\Support\Tenancy\CurrentSchool;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Starts an online payment for a student: stores the attempt under a unique reference and asks
- * Paystack for a payment page, with the school's subaccount so the money settles to the school.
- * Used by the parent app (step 6) and by staff sending a payment link.
+ * Starts an online payment for one child or several (Parent app 2): stores the attempt under a
+ * unique reference, with a line per child, and asks Paystack for one payment page, with the
+ * school's subaccount so the money settles to the school. Paystack's charge, when the school
+ * passes it on, is worked out once on the total. Used by the parent app and by staff.
  */
 class InitialisePaystackPayment
 {
@@ -30,33 +32,58 @@ class InitialisePaystackPayment
      */
     public function handle(Student $student, string $amount, string $callbackUrl, ?Guardian $payer = null, ?User $initiatedBy = null): array
     {
+        return $this->forChildren([[$student, $amount]], $callbackUrl, $payer, $initiatedBy);
+    }
+
+    /**
+     * @param  list<array{0: Student, 1: string}>  $children  each child with the amount for them
+     * @return array{transaction: PaystackTransaction, authorization_url: string}
+     */
+    public function forChildren(array $children, string $callbackUrl, ?Guardian $payer = null, ?User $initiatedBy = null): array
+    {
         $school = $this->currentSchool->require();
         if ($school->paystack_subaccount_code === null) {
             throw ValidationException::withMessages(['amount' => 'This school cannot take online payments yet. Orange Tree sets it up in the console.']);
         }
+        if ($children === []) {
+            throw ValidationException::withMessages(['amount' => 'Choose a child to pay for.']);
+        }
 
-        $amount = FeeRules::amount($amount, 'amount');
+        $lines = [];
+        foreach ($children as $i => [$student, $amount]) {
+            $lines[] = [$student, FeeRules::amount($amount, count($children) === 1 ? 'amount' : "lines.{$i}.amount")];
+        }
+        $amount = array_reduce($lines, fn (Money $sum, array $line) => $sum->plus($line[1]), Money::zero());
         $total = PaystackCharge::payer() === PaystackCharge::PARENT ? PaystackCharge::grossUp($amount, PaystackCharge::basisPoints()) : $amount;
+        $first = $lines[0][0];
 
-        $transaction = new PaystackTransaction([
-            'student_id' => $student->id,
-            'reference' => "OT{$school->id}-".Str::ulid(),
-            'amount' => $amount,
-            'charge' => $total->minus($amount),
-            'total' => $total,
-            'email' => $this->email($student, $payer),
-            'initiated_by' => $initiatedBy?->id,
-        ]);
-        $transaction->save();
+        $transaction = DB::transaction(function () use ($school, $lines, $amount, $total, $first, $payer, $initiatedBy): PaystackTransaction {
+            $transaction = new PaystackTransaction([
+                // The child, for a payment for one child; the lines say who, for several.
+                'student_id' => count($lines) === 1 ? $first->id : null,
+                'reference' => "OT{$school->id}-".Str::ulid(),
+                'amount' => $amount,
+                'charge' => $total->minus($amount),
+                'total' => $total,
+                'email' => $this->email($first, $payer),
+                'initiated_by' => $initiatedBy?->id,
+            ]);
+            $transaction->save();
+            foreach ($lines as [$student, $share]) {
+                $transaction->lines()->create(['student_id' => $student->id, 'amount' => $share]);
+            }
+
+            return $transaction;
+        });
 
         try {
             $page = $this->paystack->initialize($transaction->email, $total->pesewas, $transaction->reference,
                 $school->paystack_subaccount_code, $callbackUrl, [
                     'school_id' => $school->id,
-                    'student_id' => $student->id,
                     'transaction_id' => $transaction->id,
-                    'student' => $student->full_name,
-                    'admission_number' => $student->admission_number,
+                    'student_id' => count($lines) === 1 ? $first->id : null,
+                    'student' => implode(', ', array_map(fn (array $line) => $line[0]->full_name, $lines)),
+                    'admission_number' => implode(', ', array_map(fn (array $line) => $line[0]->admission_number, $lines)),
                 ]);
         } catch (PaystackException $e) {
             $transaction->forceFill(['status' => PaystackTransactionStatus::Failed, 'attention' => mb_substr($e->getMessage(), 0, 255)])->save();
