@@ -2309,3 +2309,27 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - Browser check (parent app, phone size): the next meeting shows on the Children page; booking
   marks the time the parent is already with another teacher as "with another teacher"; book,
   change time (topic kept) and cancel all work.
+
+## 2026-12-01 — Analytics foundation and overview (Sprint 13, steps 1–2)
+
+- **`analytics.view`** for the proprietor, headteacher and administrator (default roles, and
+  granted once to existing schools by migration). Fee cards also need `finance.view`, so the
+  administrator sees the school without its money. The bursar keeps the Sprint 9 finance summary.
+- **Cache:** ten minutes per school, with a version number in the keys; saving a payment, bill,
+  ledger entry, register mark, absence report, enrolment, student, term result, application or
+  PTA booking bumps the version once per request (no cache tags on the database store). The page
+  says "Updated 09:03 · Refresh".
+- **Charts without a package** (choice B): line charts are an SVG path that stretches to its
+  box (non-scaling strokes) with HTML axis labels, so text never shrinks on a phone; bars and
+  stacked shares are plain HTML. Every chart has "Show as table". Colours are the validated
+  reference palette (fixed order, separate dark steps, status colours kept apart). Hover and
+  keyboard focus show the figures for a week.
+- **Attendance** is counted as the registers count it: present or late, over every mark made.
+  A week with no register is blank, never zero. Rate axes start just below the data (never
+  closer than 10% of the top), so a dip from 96% to 92% is visible but noise is not a swing.
+- **Pupils "joined"** are those admitted after the term's first day; first-day pupils were
+  there from the start.
+- Step 1 merged with step 2, because PHPStan only analyses the filters trait once a page uses it.
+- Staff screens need two-factor in the browser, so the visual check renders the overview with
+  the demo data into a temporary local page (deleted afterwards) at desktop, dark and phone widths.
+
