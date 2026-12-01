@@ -59,6 +59,9 @@
                             <div>
                                 {{ $enrolment->student->full_name }}
                                 <flux:text size="sm" class="inline font-mono">{{ $enrolment->student->admission_number }}</flux:text>
+                                @isset ($reported[$enrolment->student_id])
+                                    <flux:badge size="sm" color="sky" icon="chat-bubble-left-ellipsis" data-test="parent-reported">{{ $reported[$enrolment->student_id] }}</flux:badge>
+                                @endisset
                                 @isset ($notifiedAt[$enrolment->student_id])
                                     <flux:badge size="sm" color="amber" icon="bell" data-test="absence-notified">
                                         {{ __('Guardians notified :time', ['time' => $notifiedAt[$enrolment->student_id]]) }}

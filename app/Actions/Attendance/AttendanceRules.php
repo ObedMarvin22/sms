@@ -91,6 +91,15 @@ final class AttendanceRules
         };
     }
 
+    /**
+     * A weekday inside a term: a day the school is open.
+     */
+    public static function isSchoolDay(CarbonImmutable $date): bool
+    {
+        return ! $date->isWeekend()
+            && Term::whereDate('starts_on', '<=', $date)->whereDate('ends_on', '>=', $date)->exists();
+    }
+
     public static function currentTerm(): ?Term
     {
         return Term::current()->first();

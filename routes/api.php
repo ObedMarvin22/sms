@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\PermissionKey;
+use App\Http\Controllers\Api\V1\AbsenceReportsController;
 use App\Http\Controllers\Api\V1\AnnouncementsController;
 use App\Http\Controllers\Api\V1\ChatController;
 use App\Http\Controllers\Api\V1\ChildAttendanceController;
@@ -70,6 +71,11 @@ Route::domain('{school}.'.config('app.base_domain'))
                     ->middleware('throttle:parent-chat')->name('messages.report');
                 Route::post('messages/{thread}', [ChatController::class, 'send'])->whereNumber('thread')
                     ->middleware('throttle:parent-chat')->name('messages.send');
+
+                // Telling the school a child will be away (Parent app 2).
+                Route::get('absence-reports', [AbsenceReportsController::class, 'index'])->name('absence-reports.index');
+                Route::post('absence-reports', [AbsenceReportsController::class, 'store'])->middleware('throttle:parent-chat')->name('absence-reports.store');
+                Route::delete('absence-reports/{report}', [AbsenceReportsController::class, 'destroy'])->whereNumber('report')->name('absence-reports.destroy');
 
                 Route::get('announcements', [AnnouncementsController::class, 'index'])->name('announcements.index');
                 Route::get('announcements/{announcement}', [AnnouncementsController::class, 'show'])->whereNumber('announcement')->name('announcements.show');
