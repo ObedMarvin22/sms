@@ -157,7 +157,7 @@ class DemoTimetableSeeder extends Seeder
         // well over a thousand teachers.
         $n = $this->nextName++;
         $first = self::FIRST_NAMES[$n % count(self::FIRST_NAMES)];
-        $last = self::SURNAMES[($n * 7 + intdiv($n, count(self::FIRST_NAMES))) % count(self::SURNAMES)];
+        $last = self::SURNAMES[($n * 11 + intdiv($n, count(self::FIRST_NAMES))) % count(self::SURNAMES)];
 
         return app(CreateStaff::class)->handle(['first_name' => $first, 'last_name' => $last, 'job_title' => $title], [], $admin);
     }
