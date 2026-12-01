@@ -338,7 +338,7 @@ sprint after Sprint 9.
       filters; guardian phones; a link to the fee-reminder SMS.
 - [x] 3. Term billing summary: billed against collected per class and fee item, collection
       rates, discounts and scholarships.
-- [ ] 4. Paystack reconciliation: flagged transactions, marked resolved with a logged note.
+- [x] 4. Paystack reconciliation: flagged transactions, marked resolved with a logged note.
 - [ ] 5. Finance dashboard: collected this term and today, outstanding, collection rate, weekly
       chart, top debtors by class.
 - [ ] 6. Exports: Excel and PDF for every report.

@@ -1810,3 +1810,17 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   therefore not counted as more than the bill, and payments for older arrears are not counted
   against this term.
 - Excel and PDF downloads.
+
+## 2026-12-01 — Paystack reconciliation (Sprint 9 step 4)
+
+- **Reports → Paystack checks** (`finance.view`): online payments that the webhook or the
+  nightly check flagged (amount mismatches, payments Paystack later reversed, failed starts),
+  the last nightly check's result, and, for information only, checkouts started over a day ago
+  and never finished (nothing was charged).
+- **Resolving:** finance staff (`fees.manage` or `payments.record`) mark a flagged transaction
+  resolved with a note on what was done (new columns `resolved_at`, `resolved_by`,
+  `resolution`). The flag's text stays, so the history is kept. The resolution is logged
+  (`payments` log, event `paystack_resolved`), and the transaction drops off the warning on
+  Fees → Payments.
+- **Resolving records nothing in the ledger.** Any payment, or reversal of a receipt, is done
+  on the Payments screen first, so the ledger stays the single record of money.
