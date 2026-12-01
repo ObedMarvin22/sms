@@ -3,6 +3,7 @@
     'series' => [],          // list<array{name: string, values: list<int|float|null>}>; up to 3, colour by slot
     'format' => 'number',    // App\Support\Analytics\Figure format
     'max' => null,           // top of the axis (100 for percentages); a round number above the data when null
+    'min' => 0,              // bottom of the axis; 'auto' starts just below the lowest value (rates that sit near 100%)
     'height' => 'h-48',
     'caption' => '',         // what the chart shows, for screen readers and the table
 ])
@@ -10,10 +11,19 @@
     use App\Support\Analytics\Figure;
     $all = collect($series)->flatMap(fn ($s) => $s['values'])->filter(fn ($v) => $v !== null);
     $top = $max ?? Figure::niceCeiling((float) ($all->max() ?? 0));
+    $lo = 0;
+    if ($min === 'auto' && $all->isNotEmpty()) {
+        $low = (float) $all->min();
+        $unit = 10 ** ceil(log10(max(1, $top - $low))); // 92–100 steps by 10: the axis starts at 90
+        $lo = max(0, floor(($low - ($top - $low) * 0.25) / $unit) * $unit);
+        $lo = min($lo, floor($top * 0.9)); // never so close that noise looks like a swing
+    } elseif (is_numeric($min)) {
+        $lo = (float) $min;
+    }
     $n = count($labels);
     $x = fn (int $i) => $n <= 1 ? 50 : $i * 100 / ($n - 1);
-    $y = fn ($v) => 100 - max(0, min(100, $v * 100 / $top));
-    $ticks = [0, $top / 2, $top];
+    $y = fn ($v) => 100 - max(0, min(100, ($v - $lo) * 100 / max(1e-9, $top - $lo)));
+    $ticks = [$lo, ($lo + $top) / 2, $top];
     // Points with a gap where a value is missing (a week with no register is not a zero).
     $paths = collect($series)->map(function ($s) use ($x, $y) {
         $d = '';
@@ -41,9 +51,9 @@
     @endif
     <div class="flex gap-2">
         {{-- y axis labels --}}
-        <div class="relative {{ $height }} w-14 shrink-0 text-right text-[11px] tabular-nums text-zinc-500" aria-hidden="true">
+        <div class="relative {{ $height }} w-12 shrink-0 text-right text-[11px] tabular-nums text-zinc-500" aria-hidden="true">
             @foreach ($ticks as $t)
-                <span class="absolute right-0 -translate-y-1/2" style="top: {{ $y($t) }}%">{{ Figure::format($t, $format === 'money' ? 'money' : ($format === 'percent' ? 'percent' : 'number')) }}</span>
+                <span class="absolute right-0 -translate-y-1/2" style="top: {{ $y($t) }}%">{{ Figure::axis($t, $format) }}</span>
             @endforeach
         </div>
         <div class="relative {{ $height }} min-w-0 flex-1">
@@ -86,7 +96,7 @@
             </template>
         </div>
     </div>
-    <div class="ml-16 mt-1 flex text-[11px] text-zinc-500" aria-hidden="true">
+    <div class="ml-14 mt-1 flex text-[11px] text-zinc-500" aria-hidden="true">
         @foreach ($labels as $i => $label)
             <span class="flex-1 truncate {{ $i === $n - 1 && $n > 1 ? 'text-right' : '' }}">{{ $i % $step === 0 || $i === $n - 1 ? $label : '' }}</span>
         @endforeach

@@ -34,6 +34,29 @@ final class Figure
     }
 
     /**
+     * A short form for chart axes: "GH₵450k", "GH₵1.2m", "50%", "1.5k".
+     */
+    public static function axis(int|float $value, string $as = self::NUMBER): string
+    {
+        $short = function (float $n): string {
+            foreach ([1_000_000 => 'm', 1_000 => 'k'] as $size => $suffix) {
+                if (abs($n) >= $size) {
+                    return rtrim(rtrim(number_format($n / $size, 1), '0'), '.').$suffix;
+                }
+            }
+
+            return number_format($n);
+        };
+
+        return match ($as) {
+            self::PERCENT => number_format($value).'%',
+            self::MONEY => 'GH₵'.$short($value / 100),
+            self::SCORE => number_format($value),
+            default => $short((float) $value),
+        };
+    }
+
+    /**
      * A part of a whole as a percentage, or null when the whole is nothing.
      */
     public static function rate(int|float $part, int|float $whole): ?float

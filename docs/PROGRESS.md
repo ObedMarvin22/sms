@@ -480,3 +480,34 @@ Done when:
 - [x] local suite green (1,762 passed, 2 skipped, 2026-12-01)
 
 **STOP for review.**
+
+### Sprint 13 — analytics dashboards (started 2026-12-01, Obed's choice)
+
+Choices (Obed, "Go" with the recommendations): whole-school figures for the proprietor,
+headteacher and administrator (`analytics.view`), fee figures only with `finance.view`, class
+teachers see their own class; charts drawn as SVG/HTML on the server (no package); figures
+cached ten minutes per school and dropped at once when the data changes; subject averages per
+teacher for heads only; persistent absence below 90% (school setting); CSV for each panel and
+a one-page "Term at a glance" PDF.
+
+- [x] 1. Foundation: permission, per-school cache, chart components, term and class filters.
+- [x] 2. The overview on the dashboard: KPI cards with trends, attendance and fees by week,
+      needs attention; designed loading, empty and error states.
+- [ ] 3. Attendance: weekly trend, class-by-week heat map, late arrivals, missing registers,
+      persistent absence list.
+- [ ] 4. Fees: collected against billed through the term, by method and class, debtors by
+      age, instalments on track.
+- [ ] 5. Results: averages and pass rates by class and subject, grade spread, term on term,
+      falling averages, per-teacher averages for heads.
+- [ ] 6. Enrolment, admissions funnel, PTA turnout, the class teacher's panel, CSV and the
+      "Term at a glance" PDF.
+- [ ] 7. Speed, tenancy and screenshot checks; full suite; summary.
+
+Done when:
+- [ ] fee figures reconcile to the collections and debtors reports, attendance to the registers (tested)
+- [ ] no figure includes another school (tested)
+- [ ] the overview loads in under 1 s for a 600-pupil school (tested)
+- [ ] local suite green
+
+**STOP for review.**
+

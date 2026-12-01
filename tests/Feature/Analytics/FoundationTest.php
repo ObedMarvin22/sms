@@ -127,3 +127,16 @@ it('seeds the permission for new schools', function () {
 
     expect(app(CurrentSchool::class)->runFor($school, fn () => Role::findByName(RoleKey::Headteacher->value)->hasPermissionTo(PermissionKey::AnalyticsView->value)))->toBeTrue();
 });
+
+it('writes short figures on chart axes', function () {
+    expect(Figure::axis(45000000, Figure::MONEY))->toBe('GH₵450k')
+        ->and(Figure::axis(120000000, Figure::MONEY))->toBe('GH₵1.2m')
+        ->and(Figure::axis(50, Figure::PERCENT))->toBe('50%')
+        ->and(Figure::axis(1500))->toBe('1.5k');
+});
+
+it('starts a rate axis just below the lowest value when asked', function () {
+    $html = Blade::render('<x-chart.line format="percent" :max="100" min="auto" :labels="[\'a\', \'b\']" :series="[[\'name\' => \'x\', \'values\' => [92.0, 96.0]]]" />');
+
+    expect($html)->toContain('>90%<')->toContain('>95%<')->not->toContain('>0%<');
+});

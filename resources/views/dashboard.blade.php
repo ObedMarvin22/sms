@@ -1,5 +1,4 @@
 <x-layouts::app :title="__('Dashboard')">
-    {{-- Placeholder until the real dashboard: who you are, here. --}}
     <div class="flex max-w-6xl flex-col gap-6">
         <flux:heading size="xl">{{ $currentSchool->name }}</flux:heading>
 
@@ -30,7 +29,10 @@
             <livewire:timetable.now-next />
         @endif
 
-        @can(\App\Enums\PermissionKey::FinanceView->value)
+        {{-- Heads and proprietors: the whole school (Sprint 13). The bursar keeps the finance summary. --}}
+        @can(\App\Enums\PermissionKey::AnalyticsView->value)
+            <livewire:analytics.overview />
+        @elsecan(\App\Enums\PermissionKey::FinanceView->value)
             <livewire:reports.finance-summary />
         @endcan
     </div>
