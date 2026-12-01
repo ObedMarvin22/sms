@@ -115,6 +115,11 @@ class AppServiceProvider extends ServiceProvider
             || $user->can(PermissionKey::AttendanceEditLocked->value));
 
         // Marks: subject teachers (grades.enter) and heads (grades.approve).
+        // Applications (Sprint 11): admissions staff decide; staff who record payments open one
+        // to mark the application fee paid at the office.
+        Gate::define('view-applications', fn (User $user): bool => $user->can(PermissionKey::AdmissionsManage->value)
+            || $user->can(PermissionKey::PaymentsRecord->value));
+
         // The timetable (Sprint 10): every active member of staff sees their own; staff who
         // manage settings build it.
         Gate::define('view-timetable', fn (User $user): bool => $user->can(PermissionKey::SettingsManage->value)

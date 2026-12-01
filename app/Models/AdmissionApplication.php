@@ -25,6 +25,10 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string $reference e.g. "GA-APP-2027-0001"
  * @property string $tracking_hash
  * @property ApplicationStatus $status
+ * @property CarbonImmutable|null $interview_at
+ * @property string|null $status_note the school's note to the parent with the last decision
+ * @property CarbonImmutable|null $status_changed_at
+ * @property int|null $status_changed_by
  * @property string $first_name
  * @property string $last_name
  * @property string|null $other_names
@@ -119,6 +123,8 @@ class AdmissionApplication extends Model
             'date_of_birth' => 'immutable_date',
             'fee' => MoneyCast::class,
             'fee_paid_at' => 'immutable_datetime',
+            'interview_at' => 'immutable_datetime',
+            'status_changed_at' => 'immutable_datetime',
             'phone_verified_at' => 'immutable_datetime',
             'submitted_at' => 'immutable_datetime',
         ];
