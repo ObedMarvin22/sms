@@ -115,13 +115,15 @@ final class MeetingRules
         if ($meeting->teachers === PtaMeeting::ALL_TEACHERS) {
             $subjects = TeachingAssignment::with(['staff', 'subject'])->where(['academic_year_id' => $year->id, 'stream_id' => $stream->id])->get()
                 ->sortBy(fn (TeachingAssignment $a) => $a->subject->name);
+            $taught = [];
             foreach ($subjects as $a) {
-                if (isset($list[$a->staff_id])) {
-                    $list[$a->staff_id]['role'] .= ", {$a->subject->name}";
-
-                    continue;
-                }
-                $list[$a->staff_id] = ['staff' => $a->staff, 'role' => $a->subject->name];
+                $taught[$a->staff_id][] = $a->subject->name;
+                $list[$a->staff_id] ??= ['staff' => $a->staff, 'role' => ''];
+            }
+            foreach ($taught as $staffId => $names) {
+                // A primary class teacher teaches nearly everything: a count reads better than seven names.
+                $what = count($names) > 2 ? count($names).' subjects' : implode(', ', $names);
+                $list[$staffId]['role'] = $list[$staffId]['role'] === '' ? $what : "{$list[$staffId]['role']}, {$what}";
             }
         }
 

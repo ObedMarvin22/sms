@@ -472,7 +472,7 @@ settings; walk-ins and attendance on the day.
       cancel until booking closes.
 - [x] 4. On the day: each teacher's list and print-out, the head's view, walk-ins, who came.
 - [x] 5. Notices when booking opens; reminders the evening before and an hour before.
-- [ ] 6. Demo meetings and bookings; the parent booking flow checked in the browser.
+- [x] 6. Demo meetings and bookings; the parent booking flow checked in the browser.
 
 Done when:
 - [x] a slot can never be booked twice, nor a parent be in two places at once (tested)

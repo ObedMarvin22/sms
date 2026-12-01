@@ -99,6 +99,13 @@ describe('who meets whom', function () {
         expect(array_map(fn ($t) => $t['staff']->full_name, $classOnly))->toBe(['Abena Asante']);
     });
 
+    it('counts the subjects of a class teacher who teaches most of them', function () {
+        $p3 = chatStream('Primary 3');
+        chatTeacher('Esi Badu', classOf: $p3, subjects: ['English Language', 'Mathematics', 'Science']);
+
+        expect(MeetingRules::forStudent(meeting(), chatChild('Kwesi', $p3))[0]['role'])->toBe('Class teacher, 3 subjects');
+    });
+
     it('lists the meeting\'s teachers, for the classes chosen only', function () {
         $p4Only = meeting(['school_class_ids' => [SchoolClass::where('name', 'Primary 4')->sole()->id]]);
 
