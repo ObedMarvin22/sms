@@ -4,20 +4,25 @@ namespace Database\Seeders;
 
 use App\Actions\Announcements\SendAnnouncement;
 use App\Actions\Attendance\AttendanceRules;
+use App\Actions\Attendance\ReportAbsence;
 use App\Actions\Attendance\TakeAttendance;
 use App\Actions\Billing\IssueBill;
 use App\Actions\Fees\CreateFeeItem;
 use App\Actions\Fees\SaveFeeStructure;
+use App\Actions\Fees\SaveInstalmentPlan;
+use App\Actions\Fees\SetInstalmentPlan;
 use App\Actions\Payments\RecordPayment;
 use App\Enums\CreditEntryType;
 use App\Enums\GuardianAccess;
 use App\Enums\Residence;
 use App\Enums\RoleKey;
+use App\Models\AbsenceReport;
 use App\Models\Announcement;
 use App\Models\Bill;
 use App\Models\FeeItem;
 use App\Models\Guardian;
 use App\Models\GuardianStudent;
+use App\Models\InstalmentPlan;
 use App\Models\MessageCreditEntry;
 use App\Models\Payment;
 use App\Models\School;
@@ -37,6 +42,8 @@ use RuntimeException;
  *   parent-app login (phone + DemoSchoolsSeeder::PASSWORD);
  * - this term's fees billed to those children, and a cash payment with a receipt;
  * - two weeks of register marks (one absence, one late) and a whole-school announcement;
+ * - Parent app 2: the last child on a three-instalment plan (one instalment just missed, one due
+ *   in a few days), and the first child reported away on the next school day;
  * - SMS credit, so sign-in codes and "forgot password" work with the log driver.
  *
  * Run after the demo schools: php artisan db:seed --class=DemoParentSeeder
@@ -62,6 +69,7 @@ class DemoParentSeeder extends Seeder
             $this->login($school, $guardian);
             $this->fees($term, array_values($children->all()), $admin);
             $this->attendance(array_values($children->all()), $admin);
+            $this->absenceReport($guardian, array_values($children->all()));
             $this->announcement($admin);
 
             if (MessageCreditEntry::balance() < 50) {
@@ -115,6 +123,13 @@ class DemoParentSeeder extends Seeder
         $tuition = FeeItem::where('name', 'Tuition')->first() ?? app(CreateFeeItem::class)->handle(['name' => 'Tuition', 'category' => 'tuition']);
         $pta = FeeItem::where('name', 'PTA dues')->first() ?? app(CreateFeeItem::class)->handle(['name' => 'PTA dues', 'category' => 'levy']);
 
+        // The last child pays in instalments (Parent app 2), set before their bill is made.
+        $plan = $this->plan($term);
+        $last = $children[count($children) - 1] ?? null;
+        if ($plan !== null && $last !== null && ! Bill::where('student_id', $last->id)->where('term_id', $term->id)->exists()) {
+            app(SetInstalmentPlan::class)->handle($last, $term, $plan);
+        }
+
         foreach ($children as $child) {
             $class = $child->currentEnrolment?->stream->schoolClass;
             if ($class === null || Bill::where('student_id', $child->id)->where('term_id', $term->id)->exists()) {
@@ -129,6 +144,54 @@ class DemoParentSeeder extends Seeder
             app(RecordPayment::class)->handle($admin, $first, [
                 'amount' => '500', 'method' => 'cash', 'paid_on' => today()->toDateString(), 'note' => 'Demo payment',
             ]);
+        }
+    }
+
+    /**
+     * "Three instalments": 40% at the start of term, 30% a few days ago, 30% in a few days, so
+     * the parent app shows an instalment overdue and the due-date reminder has work to do. None
+     * when the term is too far gone for those dates.
+     */
+    private function plan(Term $term): ?InstalmentPlan
+    {
+        $existing = InstalmentPlan::where('term_id', $term->id)->where('name', 'Three instalments')->first();
+        if ($existing !== null) {
+            return $existing;
+        }
+
+        $today = CarbonImmutable::today();
+        $dates = [$term->starts_on, $today->subDays(3), $today->addDays(2)];
+        if ($dates[1]->lte($dates[0]) || $dates[2]->gt($term->ends_on)) {
+            return null;
+        }
+
+        return app(SaveInstalmentPlan::class)->handle($term, null, 'Three instalments', [
+            ['due_on' => $dates[0]->toDateString(), 'percent' => '40'],
+            ['due_on' => $dates[1]->toDateString(), 'percent' => '30'],
+            ['due_on' => $dates[2]->toDateString(), 'percent' => '30'],
+        ], false);
+    }
+
+    /**
+     * The first child reported away on the next school day (Parent app 2), by the demo parent.
+     *
+     * @param  list<Student>  $children
+     */
+    private function absenceReport(Guardian $guardian, array $children): void
+    {
+        $first = $children[0] ?? null;
+        if ($first === null || AbsenceReport::where('student_id', $first->id)->exists()) {
+            return;
+        }
+
+        for ($day = CarbonImmutable::today()->addDay(), $i = 0; $i < 10; $day = $day->addDay(), $i++) {
+            if (AttendanceRules::isSchoolDay($day)) {
+                app(ReportAbsence::class)->handle($guardian, [
+                    'student_id' => $first->id, 'starts_on' => $day->toDateString(), 'reason' => 'appointment', 'note' => 'Dental check-up in the morning',
+                ]);
+
+                return;
+            }
         }
     }
 
