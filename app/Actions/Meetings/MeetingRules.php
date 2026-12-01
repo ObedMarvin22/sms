@@ -59,6 +59,31 @@ final class MeetingRules
     }
 
     /**
+     * The pupils whose parents a teacher meets at this meeting (for adding a walk-in), by class
+     * and name.
+     *
+     * @return Collection<int, Student>
+     */
+    public static function pupilsOf(PtaMeeting $meeting, Staff $teacher): Collection
+    {
+        $year = AcademicYear::current()->first();
+        if ($year === null) {
+            return collect();
+        }
+        $streamIds = ClassTeacherAssignment::where(['academic_year_id' => $year->id, 'staff_id' => $teacher->id])->pluck('stream_id');
+        if ($meeting->teachers === PtaMeeting::ALL_TEACHERS) {
+            $streamIds = $streamIds->merge(TeachingAssignment::where(['academic_year_id' => $year->id, 'staff_id' => $teacher->id])->pluck('stream_id'));
+        }
+        $streamIds = $streamIds->intersect(self::streams($meeting)->pluck('id'))->unique();
+
+        return Student::with('currentEnrolment.stream.schoolClass')
+            ->whereHas('currentEnrolment', fn ($q) => $q->whereIn('stream_id', $streamIds))
+            ->get()->toBase()
+            ->sortBy(fn (Student $s) => sprintf('%05d %s %s', $s->currentEnrolment->stream->schoolClass->sequence ?? 0, $s->currentEnrolment->stream->full_name ?? '', $s->full_name))
+            ->values();
+    }
+
+    /**
      * The slot starts already booked with a teacher ("HH:MM").
      *
      * @return list<string>

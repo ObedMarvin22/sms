@@ -470,7 +470,7 @@ settings; walk-ins and attendance on the day.
 - [x] 2. Teachers' times: blocked slots and where to find them.
 - [x] 3. Booking in the parent app: one slot per teacher per child, no two at once, change or
       cancel until booking closes.
-- [ ] 4. On the day: each teacher's list and print-out, the head's view, walk-ins, who came.
+- [x] 4. On the day: each teacher's list and print-out, the head's view, walk-ins, who came.
 - [ ] 5. Notices when booking opens; reminders the evening before and an hour before.
 - [ ] 6. Demo meetings and bookings; the parent booking flow checked in the browser.
 
