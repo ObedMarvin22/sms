@@ -323,7 +323,7 @@ boarders, so as not to disturb the fee demo). All are covered by tests. Deferred
 boarding data; photos of guardians for the handover screen; SMS for "child collected"
 (built, off until a school turns it on).
 
-### Sprint 9 — finance reports and dry run
+### Sprint 9 — finance reports and dry run (done 2026-12-01)
 
 Obed (2026-11-30): build Sprint 9 with the recommended choices: reports for everyone with
 `finance.view` (bursar, proprietor, head); Excel and PDF exports; "overdue" means overdue
@@ -347,10 +347,10 @@ sprint after Sprint 9.
 - [x] 8. Fixes from the dry run, and report speed at full-school size.
 
 Done when:
-- [ ] collections, debtors and billing totals match the ledger exactly (tested)
-- [ ] every flagged Paystack transaction can be resolved, and the resolution is logged (tested)
-- [ ] the dry run is written up and its fixes are in (both schools, all levels)
-- [ ] local suite green
+- [x] collections, debtors and billing totals match the ledger exactly (tested)
+- [x] every flagged Paystack transaction can be resolved, and the resolution is logged (tested)
+- [x] the dry run is written up and its fixes are in (both schools, all levels)
+- [x] local suite green (1,535 passed, 2 skipped)
 
 - [ ] Parent app 2 (after Sprint 9): report an absence, one payment for several children, fee
       due dates with reminders, school calendar. **STOP for review.**
