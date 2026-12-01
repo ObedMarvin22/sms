@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Actions\Meetings;
+
+use App\Models\AcademicYear;
+use App\Models\ClassTeacherAssignment;
+use App\Models\PtaMeeting;
+use App\Models\Staff;
+use App\Models\Stream;
+use App\Models\Student;
+use App\Models\TeachingAssignment;
+use Illuminate\Support\Collection;
+
+/**
+ * Who meets whom at a PTA meeting (Obed's choice A, set per meeting): a child's class teacher,
+ * and with "all teachers" also each teacher of their subjects, from this year's assignments.
+ */
+final class MeetingRules
+{
+    /**
+     * The streams the meeting is for.
+     *
+     * @return Collection<int, Stream>
+     */
+    public static function streams(PtaMeeting $meeting): Collection
+    {
+        return Stream::with('schoolClass')
+            ->when($meeting->school_class_ids !== null, fn ($q) => $q->whereIn('school_class_id', $meeting->school_class_ids ?? []))
+            ->get()->toBase();
+    }
+
+    /**
+     * Every teacher parents can book at this meeting, with what they teach there.
+     *
+     * @return Collection<int, array{staff: Staff, roles: non-empty-list<string>}> keyed by staff id
+     */
+    public static function teachers(PtaMeeting $meeting): Collection
+    {
+        $year = AcademicYear::current()->first();
+        $streams = self::streams($meeting)->keyBy('id');
+        if ($year === null || $streams->isEmpty()) {
+            return collect();
+        }
+
+        $teachers = [];
+        foreach (ClassTeacherAssignment::with('staff')->where('academic_year_id', $year->id)->whereIn('stream_id', $streams->keys())->get() as $a) {
+            $teachers[$a->staff_id] ??= ['staff' => $a->staff, 'roles' => []];
+            $teachers[$a->staff_id]['roles'][] = 'Class teacher, '.$streams[$a->stream_id]->full_name;
+        }
+        if ($meeting->teachers === PtaMeeting::ALL_TEACHERS) {
+            foreach (TeachingAssignment::with(['staff', 'subject'])->where('academic_year_id', $year->id)->whereIn('stream_id', $streams->keys())->get() as $a) {
+                $teachers[$a->staff_id] ??= ['staff' => $a->staff, 'roles' => []];
+                $teachers[$a->staff_id]['roles'][] = "{$a->subject->name}, {$streams[$a->stream_id]->full_name}";
+            }
+        }
+
+        return collect($teachers)->sortBy(fn (array $t) => $t['staff']->full_name);
+    }
+
+    /**
+     * The teachers a child's parent can book: their class teacher first, then subject teachers.
+     *
+     * @return list<array{staff: Staff, role: string}>
+     */
+    public static function forStudent(PtaMeeting $meeting, Student $student): array
+    {
+        $year = AcademicYear::current()->first();
+        $stream = $student->currentEnrolment?->stream;
+        if ($year === null || $stream === null || ! self::streams($meeting)->contains('id', $stream->id)) {
+            return [];
+        }
+
+        $list = [];
+        $class = ClassTeacherAssignment::with('staff')->where(['academic_year_id' => $year->id, 'stream_id' => $stream->id])->first();
+        if ($class !== null) {
+            $list[$class->staff_id] = ['staff' => $class->staff, 'role' => 'Class teacher'];
+        }
+        if ($meeting->teachers === PtaMeeting::ALL_TEACHERS) {
+            $subjects = TeachingAssignment::with(['staff', 'subject'])->where(['academic_year_id' => $year->id, 'stream_id' => $stream->id])->get()
+                ->sortBy(fn (TeachingAssignment $a) => $a->subject->name);
+            foreach ($subjects as $a) {
+                if (isset($list[$a->staff_id])) {
+                    $list[$a->staff_id]['role'] .= ", {$a->subject->name}";
+
+                    continue;
+                }
+                $list[$a->staff_id] = ['staff' => $a->staff, 'role' => $a->subject->name];
+            }
+        }
+
+        return array_values($list);
+    }
+}

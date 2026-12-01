@@ -67,6 +67,7 @@ use App\Livewire\Guardians\ChangeRequests as GuardianChangeRequests;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
+use App\Livewire\Meetings\Index as MeetingsIndex;
 use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Reports\Billing as ReportsBilling;
@@ -308,6 +309,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('settings/academic-years', AcademicYears::class)->name('academic-years.index');
                 Route::livewire('settings/academic-years/create', CreateAcademicYear::class)->name('academic-years.create');
                 Route::livewire('settings/calendar', CalendarIndex::class)->name('calendar.index');
+                Route::livewire('pta-meetings', MeetingsIndex::class)->name('meetings.index');
                 Route::livewire('settings/bell-schedules', BellSchedules::class)->name('timetable.bell-schedules');
                 Route::livewire('settings/periods-a-week', PeriodTargets::class)->name('timetable.targets');
                 Route::livewire('timetable/build', TimetableBuilder::class)->name('timetable.build');

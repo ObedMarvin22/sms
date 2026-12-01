@@ -456,3 +456,27 @@ Done when:
 - [x] local suite green (1,701 passed, 2 skipped)
 
 **STOP for review.**
+
+### Sprint 12 — PTA meetings and slot booking (started 2026-12-01, Obed's choice)
+
+Choices (Obed, "Go" with the recommendations): who parents meet is set per meeting (default:
+class and subject teachers); one family per slot, the school sets the length and a break; a
+parent never holds two slots at the same time; reminders by push and in-app the evening before
+and an hour before, SMS only if the school turns it on; meetings set up by staff who manage
+settings; walk-ins and attendance on the day.
+
+- [x] 1. Meeting days: hours, slot length, break, booking window, who meets parents, classes;
+      on the school calendar.
+- [ ] 2. Teachers' times: blocked slots and where to find them.
+- [ ] 3. Booking in the parent app: one slot per teacher per child, no two at once, change or
+      cancel until booking closes.
+- [ ] 4. On the day: each teacher's list and print-out, the head's view, walk-ins, who came.
+- [ ] 5. Notices when booking opens; reminders the evening before and an hour before.
+- [ ] 6. Demo meetings and bookings; the parent booking flow checked in the browser.
+
+Done when:
+- [ ] a slot can never be booked twice, nor a parent be in two places at once (tested)
+- [ ] booking is refused outside the booking window (tested)
+- [ ] local suite green
+
+**STOP for review.**
