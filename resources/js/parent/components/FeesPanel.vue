@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { api, ApiError, download } from '../api.js';
 import { session } from '../session.js';
 import { longDate, shortDate } from '../format.js';
@@ -17,7 +18,9 @@ const balance = ref(null);
 const error = ref(null);
 const view = ref('statement');
 
-const amount = ref('');
+// A due-date reminder opens Fees with ?pay=600.00: that is the amount to pay now.
+const route = useRoute();
+const amount = ref(/^\d+(\.\d{1,2})?$/.test(route.query.pay ?? '') ? String(route.query.pay) : '');
 const paying = ref(false);
 const payError = ref(null);
 const checkout = ref(null); // the started payment, waiting for the parent to continue to Paystack

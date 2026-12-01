@@ -56,7 +56,7 @@ async function open(notice) {
     }
     if (notice.kind === 'fee_reminder' && notice.student_id) {
         markRead(notice);
-        router.push({ name: 'child', params: { id: notice.student_id }, query: { tab: 'fees' } });
+        router.push({ name: 'child', params: { id: notice.student_id }, query: { tab: 'fees', ...(notice.pay ? { pay: notice.pay } : {}) } });
 
         return;
     }

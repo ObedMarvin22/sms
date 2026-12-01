@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { api } from '../api.js';
 import { session } from '../session.js';
-import { greeting, marks } from '../format.js';
+import { greeting, marks, shortDate } from '../format.js';
 import Crest from '../components/Crest.vue';
 import EmptyState from '../components/EmptyState.vue';
 import ErrorState from '../components/ErrorState.vue';
@@ -77,7 +77,7 @@ watch(() => session.refreshes, load);
                         <p class="text-[17px] leading-snug font-bold break-words">{{ child.name }}</p>
                         <p class="text-sm text-muted">{{ child.class ?? 'Not in a class yet' }}</p>
                         <p v-if="child.balance" class="mt-1 text-sm">
-                            <span v-if="child.balance.pesewas > 0">Owes <strong>{{ child.balance.display }}</strong></span>
+                            <span v-if="child.balance.pesewas > 0">Owes <strong>{{ child.balance.display }}</strong><template v-if="child.next_due"><span :class="child.next_due.overdue ? 'font-bold text-absent' : 'text-muted'"> · {{ child.next_due.overdue ? `${child.next_due.amount.display} overdue` : `${child.next_due.amount.display} due ${shortDate(child.next_due.due_on)}` }}</span></template></span>
                             <span v-else-if="child.balance.pesewas < 0" class="text-present">In credit</span>
                             <span v-else class="text-present">Fees paid</span>
                         </p>
