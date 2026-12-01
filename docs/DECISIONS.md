@@ -2259,3 +2259,19 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Editing a meeting once parents have booked:** the day can't change, and every booked time
   must still be a slot. Alternative considered: moving bookings automatically, rejected because
   parents would not know their time had changed.
+
+## 2026-12-01 — PTA meeting on the day (Sprint 12, step 4)
+
+- **PTA meetings → On the day** (and "My list for the day" from My PTA meetings): a teacher's
+  slots in order, each with the pupil, the family and what they want to talk about, a
+  **Mark as came** button, and **Walk-in** on every free time. Staff who manage settings start
+  on **every teacher at a glance** (booked, walk-ins, seen) and can open any teacher's list.
+- **Walk-ins** go to a free time with one of the teacher's own pupils and the name of whoever
+  came; no parent account is needed. They can be added up to the end of the meeting day, also
+  for a family who phones before the day.
+- **Who came** can be ticked only from the meeting day. Ticking and unticking are both logged.
+- **The school can take a booking off the list** (the teacher, or settings staff), except for a
+  family marked as came. Parents change their own only while booking is open.
+- **Print-out:** one A4 page per teacher (dompdf), with a tick box per slot and free rows for
+  writing in walk-ins. A teacher always gets their own list; settings staff can print one
+  teacher or every teacher.

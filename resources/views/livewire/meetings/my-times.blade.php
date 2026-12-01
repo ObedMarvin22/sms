@@ -24,7 +24,10 @@
 
         @if ($this->meeting && $this->teacher)
             <form wire:submit="save" class="flex flex-col gap-4">
-                <flux:text>{{ $this->meeting->when() }} · {{ $this->teacher->full_name }}</flux:text>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <flux:text>{{ $this->meeting->when() }} · {{ $this->teacher->full_name }}</flux:text>
+                    <flux:button size="sm" variant="ghost" icon="clipboard-document-list" :href="route('meetings.day', ['meeting' => $this->meeting->id, 'teacher' => $this->canManage() ? $this->teacher->id : null])" wire:navigate>{{ __('My list for the day') }}</flux:button>
+                </div>
                 <div>
                     <flux:input wire:model="location" :label="__('Where parents find you')" maxlength="80" :placeholder="__('e.g. Primary 4A classroom')" />
                     <flux:error name="location" />

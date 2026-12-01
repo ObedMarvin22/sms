@@ -30,7 +30,10 @@
                         @endif
                     </flux:text>
                 </div>
-                <flux:button size="sm" variant="ghost" wire:click="startEdit({{ $meeting->id }})">{{ __('Edit') }}</flux:button>
+                <div class="flex shrink-0 gap-1">
+                    <flux:button size="sm" variant="ghost" :href="route('meetings.day', $meeting->id)" wire:navigate>{{ __('On the day') }}</flux:button>
+                    <flux:button size="sm" variant="ghost" wire:click="startEdit({{ $meeting->id }})">{{ __('Edit') }}</flux:button>
+                </div>
             </section>
         @empty
             <flux:text>{{ __('No meetings yet. Set one up and parents can book their slots in the app.') }}</flux:text>

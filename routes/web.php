@@ -6,6 +6,7 @@ use App\Http\Controllers\ChatAttachmentController;
 use App\Http\Controllers\ChatReviewAttachmentController;
 use App\Http\Controllers\ClassListPdfController;
 use App\Http\Controllers\HomeworkFileController;
+use App\Http\Controllers\MeetingDayPdfController;
 use App\Http\Controllers\ParentAppController;
 use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\PaystackReturnController;
@@ -67,6 +68,7 @@ use App\Livewire\Guardians\ChangeRequests as GuardianChangeRequests;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
+use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
 use App\Livewire\Meetings\MyTimes as MeetingsMyTimes;
 use App\Livewire\Pickup\Handover as PickupHandover;
@@ -185,6 +187,8 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:view-timetable', 'school.ready'])->group(function () {
                 Route::livewire('timetable', TimetableView::class)->name('timetable.view');
                 Route::livewire('pta-meetings/mine', MeetingsMyTimes::class)->name('meetings.mine');
+                Route::livewire('pta-meetings/{meeting}/day', MeetingsDay::class)->whereNumber('meeting')->name('meetings.day');
+                Route::get('pta-meetings/{meeting}/day.pdf', MeetingDayPdfController::class)->whereNumber('meeting')->name('meetings.day.pdf');
                 Route::get('timetable/class/{stream}.pdf', [TimetablePdfController::class, 'stream'])->whereNumber('stream')->name('timetable.pdf.class');
                 Route::get('timetable/teacher/{staff}.pdf', [TimetablePdfController::class, 'teacher'])->whereNumber('staff')->name('timetable.pdf.teacher');
                 Route::get('timetable/school.pdf', [TimetablePdfController::class, 'school'])->name('timetable.pdf.school');
