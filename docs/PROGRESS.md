@@ -336,7 +336,7 @@ sprint after Sprint 9.
       per recorder; Paystack charges; reversals.
 - [x] 2. Debtors report: who owes, earlier-term arrears and this term, overdue instalments;
       filters; guardian phones; a link to the fee-reminder SMS.
-- [ ] 3. Term billing summary: billed against collected per class and fee item, collection
+- [x] 3. Term billing summary: billed against collected per class and fee item, collection
       rates, discounts and scholarships.
 - [ ] 4. Paystack reconciliation: flagged transactions, marked resolved with a logged note.
 - [ ] 5. Finance dashboard: collected this term and today, outstanding, collection rate, weekly

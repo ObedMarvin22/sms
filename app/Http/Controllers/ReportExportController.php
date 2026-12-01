@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Fees\FeeRules;
+use App\Actions\Reports\BillingSummaryReport;
 use App\Actions\Reports\CollectionsReport;
 use App\Actions\Reports\DebtorsReport;
+use App\Models\Term;
 use App\Support\Reports\ReportExport;
 use App\Support\Reports\ReportTable;
 use App\Support\Tenancy\CurrentSchool;
@@ -42,6 +44,9 @@ class ReportExportController extends Controller
                 'min' => $request->filled('min') ? FeeRules::amount((string) $request->query('min'), 'min')->pesewas : null,
                 'overdue_only' => $request->boolean('overdue'),
             ]),
+            'billing' => app(BillingSummaryReport::class)->table(
+                Term::with('academicYear')->whereKey($request->integer('term') ?: (int) Term::current()->value('id'))->firstOrFail(),
+            ),
             default => abort(404),
         };
     }

@@ -1798,3 +1798,15 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   using credit). Students owing nothing, or reminded in the last 3 days, are skipped; at most
   500 at a time; logged. In the parent app the notice opens the child's Fees tab.
 - Excel and PDF downloads with the same filters.
+
+## 2026-12-01 — Term billing summary (Sprint 9 step 3)
+
+- **Reports → Term billing** (`finance.view`, any of the last 12 terms; the current term by
+  default): per class, students billed, gross fees, discounts and scholarships, net billed,
+  paid, still owed, and the collection rate (paid ÷ net). Also totals per fee item and per
+  discount or scholarship.
+- **Paid of a term's bill** = net − what the student still owes of it, using the debtors rule
+  (what is owed now is counted against the newest charges first). An overpayment (credit) is
+  therefore not counted as more than the bill, and payments for older arrears are not counted
+  against this term.
+- Excel and PDF downloads.
