@@ -53,6 +53,7 @@ final class StaffNavigation
 
             // Sprint 9: finance reports.
             new NavItem('Collections', 'banknotes', 'reports.collections', PermissionKey::FinanceView, 'Reports'),
+            new NavItem('Debtors', 'exclamation-circle', 'reports.debtors', PermissionKey::FinanceView, 'Reports'),
 
             // Sprint 4: fees.
             new NavItem('Payments', 'banknotes', 'fees.payments', 'view-payments', 'Fees'),

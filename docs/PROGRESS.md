@@ -334,7 +334,7 @@ sprint after Sprint 9.
 
 - [x] 1. Collections report: payments by date range, method, day and class; the daily cash-up
       per recorder; Paystack charges; reversals.
-- [ ] 2. Debtors report: who owes, earlier-term arrears and this term, overdue instalments;
+- [x] 2. Debtors report: who owes, earlier-term arrears and this term, overdue instalments;
       filters; guardian phones; a link to the fee-reminder SMS.
 - [ ] 3. Term billing summary: billed against collected per class and fee item, collection
       rates, discounts and scholarships.

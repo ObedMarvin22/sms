@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Fees\FeeRules;
 use App\Actions\Reports\CollectionsReport;
+use App\Actions\Reports\DebtorsReport;
 use App\Support\Reports\ReportExport;
 use App\Support\Reports\ReportTable;
 use App\Support\Tenancy\CurrentSchool;
@@ -33,6 +35,13 @@ class ReportExportController extends Controller
                 (string) $request->query('method', ''),
                 $class,
             ),
+            'debtors' => app(DebtorsReport::class)->table([
+                'class_id' => $class,
+                'level' => (string) $request->query('level', ''),
+                'residence' => (string) $request->query('residence', ''),
+                'min' => $request->filled('min') ? FeeRules::amount((string) $request->query('min'), 'min')->pesewas : null,
+                'overdue_only' => $request->boolean('overdue'),
+            ]),
             default => abort(404),
         };
     }
