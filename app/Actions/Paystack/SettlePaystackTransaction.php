@@ -2,9 +2,11 @@
 
 namespace App\Actions\Paystack;
 
+use App\Actions\Admissions\ApplicationFee;
 use App\Actions\Payments\RecordPayment;
 use App\Enums\PaymentMethod;
 use App\Enums\PaystackTransactionStatus;
+use App\Models\AdmissionApplication;
 use App\Models\PaystackTransaction;
 use App\Services\Paystack\PaystackClient;
 use App\Support\Money\Money;
@@ -39,10 +41,12 @@ class SettlePaystackTransaction
             $amount = (int) ($data['amount'] ?? -1);
             $currency = (string) ($data['currency'] ?? '');
 
-            if ($transaction->payment_id !== null) {
+            if ($transaction->payment_id !== null || ($transaction->admission_application_id !== null && $transaction->status === PaystackTransactionStatus::Success)) {
                 if ($status !== 'success') {
                     $transaction->forceFill(['status' => PaystackTransactionStatus::Attention,
-                        'attention' => "Paystack now reports \"{$status}\" but {$this->receipts($transaction)} issued. Check with Paystack before reversing."]);
+                        'attention' => $transaction->admission_application_id !== null
+                            ? "Paystack now reports \"{$status}\" but the application fee was marked paid. Check with Paystack, then correct the application."
+                            : "Paystack now reports \"{$status}\" but {$this->receipts($transaction)} issued. Check with Paystack before reversing."]);
                 }
                 $transaction->save();
 
@@ -62,6 +66,17 @@ class SettlePaystackTransaction
                 $paid = $currency === 'GHS' ? Money::pesewas(max(0, $amount))->format() : "{$amount} {$currency}";
                 $transaction->forceFill(['status' => PaystackTransactionStatus::Attention,
                     'attention' => "Paystack received {$paid} but {$transaction->total->format()} was expected. Nothing was recorded."])->save();
+
+                return $transaction;
+            }
+
+            // An application fee (Sprint 11): kept on the application; no student, no ledger.
+            if ($transaction->admission_application_id !== null) {
+                $application = AdmissionApplication::whereKey($transaction->admission_application_id)->lockForUpdate()->first();
+                if ($application !== null) {
+                    app(ApplicationFee::class)->paidOnline($application, $transaction);
+                }
+                $transaction->forceFill(['status' => PaystackTransactionStatus::Success, 'attention' => null])->save();
 
                 return $transaction;
             }

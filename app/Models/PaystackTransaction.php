@@ -21,6 +21,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * One online payment attempt through Paystack.
  *
  * @property int $id
+ * @property int|null $admission_application_id An application fee (Sprint 11): no student, no lines.
  * @property int|null $student_id The child, for a payment for one child; null for several (see lines).
  * @property string $reference
  * @property Money $amount credited to the student
@@ -88,10 +89,25 @@ class PaystackTransaction extends Model
     }
 
     /**
-     * "Ama Mensah", or "Ama Mensah and Kofi Mensah" for a payment for several children.
+     * @return BelongsTo<AdmissionApplication, $this>
+     */
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(AdmissionApplication::class, 'admission_application_id');
+    }
+
+    /**
+     * "Ama Mensah", or "Ama Mensah and Kofi Mensah" for a payment for several children, or
+     * "Abena Mensah (application GA-APP-2027-0001)" for an application fee.
      */
     public function childNames(): string
     {
+        if ($this->admission_application_id !== null) {
+            $application = $this->application;
+
+            return $application === null ? 'Application fee' : "{$application->child_name} (application {$application->reference})";
+        }
+
         $names = $this->lines->map(fn (PaystackTransactionLine $line) => $line->student->full_name);
         if ($names->isEmpty() && $this->student !== null) {
             return $this->student->full_name;

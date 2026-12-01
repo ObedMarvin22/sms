@@ -2130,3 +2130,24 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **The fee** is recorded on the application as the class's fee when the parent applied, so a
   later change of fee doesn't change what earlier applicants owe. Paying it is step 3.
 - MySQL's 64-character limit on index names struck again; the two long ones have short names.
+
+## 2026-12-01 — The application fee (Sprint 11, step 3)
+
+- **Online** (Obed's choice A): "Pay by card or mobile money" on the parent's tracking page
+  starts a Paystack payment to the school's subaccount, as fee payments do, with the same
+  charge rule. The transaction points at the application (`admission_application_id`) and has
+  **no lines and no student**. When Paystack confirms the right amount, the application is
+  marked paid (method, Paystack reference, logged), and **nothing is written to payments or
+  the ledger**, because there is no student yet. Paystack sends the parent back to the
+  tracking page, which checks the payment at once. The webhook and the nightly check work as
+  for other payments.
+- **A different amount** flags the transaction on Paystack checks (shown as "Abena Mensah
+  (application GA-APP-2027-0001)") and marks nothing paid. If Paystack reverses a fee already
+  marked paid, the flag says to correct the application.
+- **At the office:** staff with `payments.record` mark it paid by cash, mobile money or bank
+  (the last two need their reference). There's no printed receipt in this step; the
+  application's reference serves. Refused when already paid, when there is no fee, or when
+  the application is closed.
+- **Reports:** the collections report shows application fees on a line of their own, "not on
+  any student's fee account", outside the students' total. They are filtered by dates,
+  method and class (the class applied for), and appear as their own section in the export.

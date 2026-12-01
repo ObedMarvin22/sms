@@ -56,6 +56,11 @@
                 </div>
             @endforeach
         </div>
+        @if ($r['applications']['count'] > 0)
+            <flux:text size="sm" data-test="application-fees">
+                {{ trans_choice(':count application fee collected (:amount), not counted above: it is not on any student\'s fee account.|:count application fees collected (:amount), not counted above: they are not on any student\'s fee account.', $r['applications']['count'], ['amount' => $r['applications']['total']->format()]) }}
+            </flux:text>
+        @endif
         @if ($r['charges']->isPositive() || $r['reversed']['count'] > 0)
             <flux:text size="sm">
                 @if ($r['charges']->isPositive()){{ __('Paystack charges paid by parents: :amount (not school income).', ['amount' => $r['charges']->format()]) }} @endif
