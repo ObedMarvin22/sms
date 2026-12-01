@@ -342,7 +342,7 @@ sprint after Sprint 9.
 - [x] 5. Finance dashboard: collected this term and today, outstanding, collection rate, weekly
       chart, top debtors by class.
 - [x] 6. Exports: Excel and PDF for every report.
-- [ ] 7. Report-card dry run on both demo schools, all four templates, findings in
+- [x] 7. Report-card dry run on both demo schools, all four templates, findings in
       `docs/DRY-RUN.md`.
 - [ ] 8. Fixes from the dry run, and report speed at full-school size.
 
