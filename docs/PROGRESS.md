@@ -477,6 +477,6 @@ settings; walk-ins and attendance on the day.
 Done when:
 - [x] a slot can never be booked twice, nor a parent be in two places at once (tested)
 - [x] booking is refused outside the booking window (tested)
-- [ ] local suite green
+- [x] local suite green (1,762 passed, 2 skipped, 2026-12-01)
 
 **STOP for review.**
