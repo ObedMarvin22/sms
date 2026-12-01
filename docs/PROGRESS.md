@@ -352,7 +352,7 @@ Done when:
 - [x] the dry run is written up and its fixes are in (both schools, all levels)
 - [x] local suite green (1,535 passed, 2 skipped)
 
-### Parent app 2 — the parent backlog (started 2026-12-01)
+### Parent app 2 — the parent backlog (done 2026-12-01)
 
 The four parent features agreed on 2026-11-24. Choices (Obed, "Go" with the recommendations):
 any guardian with app access may report an absence; due-date reminders go by push and in-app,
@@ -367,13 +367,13 @@ by SMS only if the school turns on the fee-reminder SMS event; every online paym
 - [x] 3. Fee due-date reminders: daily job, 3 days before and 1 day after; push and in-app,
       "Pay now" with the amount due; next due date on the child's card.
 - [x] 4. One payment for several children: transaction lines, a receipt per child.
-- [ ] 5. Demo data and a browser check of the parent app.
+- [x] 5. Demo data and a browser check of the parent app.
 
 Done when:
-- [ ] a reported absence shows as excused and sends no absence SMS (tested)
-- [ ] no register can be taken on a holiday (tested)
+- [x] a reported absence shows as excused and sends no absence SMS (tested)
+- [x] no register can be taken on a holiday (tested)
 - [x] a payment for several children gives each child their own receipt and ledger entry (tested)
-- [ ] local suite green
+- [x] local suite green (1,585 passed, 2 skipped)
 
 **STOP for review.**
 
@@ -386,11 +386,11 @@ Obed: keep the roadmap order as it is, but make sure every feature is delivered.
 features came up while reviewing the parent app; each gets a slot when its sprint is planned
 (or a short "Parent app 2" sprint after Sprint 9, if Obed prefers).
 
-- [ ] Parent reports an absence before the register ("Kofi is sick today"); shows on the
+- [x] Parent reports an absence before the register ("Kofi is sick today"); shows on the
       register as excused, reported by parent, and no absence SMS is sent.
-- [ ] One payment for several children (one Paystack checkout, a receipt per child).
-- [ ] Fee due dates from instalment plans, with push reminders and "Pay now".
-- [ ] School calendar: term dates, holidays and school events, "add to my calendar".
+- [x] One payment for several children (one Paystack checkout, a receipt per child).
+- [x] Fee due dates from instalment plans, with push reminders and "Pay now".
+- [x] School calendar: term dates, holidays and school events, "add to my calendar".
 - [x] Permission slips (excursions) with agree and optional payment. Fits Sprint 8. Done in Sprint 8.
 - [x] Parent asks to update contact details, emergency contacts and medical notes; the school
       approves each change. Fits Sprint 8. Done in Sprint 8.
