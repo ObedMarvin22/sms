@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\DetailsController;
 use App\Http\Controllers\Api\V1\ExeatsController;
 use App\Http\Controllers\Api\V1\FamilyPaymentController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\MeetingsController;
 use App\Http\Controllers\Api\V1\NotificationsController;
 use App\Http\Controllers\Api\V1\OneTimePickupsController;
 use App\Http\Controllers\Api\V1\ParentAuthController;
@@ -87,6 +88,12 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('absence-reports', [AbsenceReportsController::class, 'index'])->name('absence-reports.index');
                 Route::post('absence-reports', [AbsenceReportsController::class, 'store'])->middleware('throttle:parent-chat')->name('absence-reports.store');
                 Route::delete('absence-reports/{report}', [AbsenceReportsController::class, 'destroy'])->whereNumber('report')->name('absence-reports.destroy');
+
+                // PTA meetings: booking a time with each child's teachers (Sprint 12).
+                Route::get('meetings', [MeetingsController::class, 'index'])->name('meetings.index');
+                Route::post('meetings/{meeting}/bookings', [MeetingsController::class, 'store'])->whereNumber('meeting')->middleware('throttle:parent-chat')->name('meetings.book');
+                Route::patch('meeting-bookings/{booking}', [MeetingsController::class, 'update'])->whereNumber('booking')->middleware('throttle:parent-chat')->name('meetings.move');
+                Route::delete('meeting-bookings/{booking}', [MeetingsController::class, 'destroy'])->whereNumber('booking')->name('meetings.cancel');
 
                 Route::get('announcements', [AnnouncementsController::class, 'index'])->name('announcements.index');
                 Route::get('announcements/{announcement}', [AnnouncementsController::class, 'show'])->whereNumber('announcement')->name('announcements.show');

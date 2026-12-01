@@ -11,12 +11,14 @@ import RegisterMark from '../components/RegisterMark.vue';
 
 const children = ref(null);
 const error = ref(null);
+const meetings = ref([]);
 
 async function load() {
     error.value = null;
     try {
         const [list, me] = await Promise.all([api('children'), session.me ? null : api('me')]);
         children.value = list.data;
+        api('meetings').then((r) => (meetings.value = r.data)).catch(() => (meetings.value = []));
         if (me) {
             session.me = me.data;
         }
@@ -101,6 +103,20 @@ watch(() => session.refreshes, load);
                 <span class="text-sm opacity-85">One payment, a receipt for each child</span>
             </span>
             <Icon name="chevron" size="size-4" class="opacity-70" />
+        </RouterLink>
+
+        <!-- The next PTA meeting: highlighted while booking is open. -->
+        <RouterLink v-for="m in meetings.slice(0, 1)" :key="m.id" :to="{ name: 'meetings' }" class="press mt-3 flex items-center gap-3 rounded-2xl p-4 ring-1" :class="m.booking === 'open' ? 'bg-school text-school-text ring-school' : 'bg-surface ring-line hover:bg-paper/60'" data-test="meetings-link">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl" :class="m.booking === 'open' ? 'bg-white/15' : 'bg-paper text-ink'"><Icon name="clock" /></span>
+            <span class="flex-1">
+                <span class="block font-bold">{{ m.title }}, {{ m.when }}</span>
+                <span class="text-sm" :class="m.booking === 'open' ? 'opacity-90' : 'text-muted'">
+                    <template v-if="m.booking === 'open'">Book a time with your children's teachers by {{ m.closes }}</template>
+                    <template v-else-if="m.booking === 'soon'">Booking opens {{ m.opens }}</template>
+                    <template v-else>See your times</template>
+                </span>
+            </span>
+            <Icon name="chevron" size="size-4" :class="m.booking === 'open' ? '' : 'text-faint'" />
         </RouterLink>
 
         <RouterLink v-if="children?.length" :to="{ name: 'pickup' }" class="press mt-6 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line hover:bg-paper/60" data-test="pickup-link">
