@@ -71,7 +71,7 @@
             @if ($f)
                 <x-analytics.kpi icon="banknotes" :label="__('Fees collected this term')" :value="Figure::format($f['collected'], 'money')"
                     :sub="$f['rate'] === null ? __('Nothing billed yet this term') : __(':rate of this term\'s bills paid', ['rate' => Figure::format($f['rate'], 'percent')])"
-                    :spark="array_column($f['weeks'], 'total')" :spark-label="__('Collected by week')" :href="route('reports.collections')" />
+                    :spark="array_column($f['weeks'], 'total')" :spark-label="__('Collected by week')" :href="route('analytics.fees')" />
                 <x-analytics.kpi icon="exclamation-circle" :label="__('Owed now')" :value="Figure::format($f['owing'], 'money')"
                     :sub="trans_choice(':count pupil owes|:count pupils owe', $f['debtors'])" :href="route('reports.debtors')" />
             @endif

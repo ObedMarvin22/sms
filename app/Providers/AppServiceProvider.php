@@ -153,6 +153,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-applications', fn (User $user): bool => $user->can(PermissionKey::AdmissionsManage->value)
             || $user->can(PermissionKey::PaymentsRecord->value));
 
+        // Fee analytics (Sprint 13): whole-school figures and money, so both permissions.
+        Gate::define('view-fee-analytics', fn (User $user): bool => $user->can(PermissionKey::AnalyticsView->value)
+            && $user->can(PermissionKey::FinanceView->value));
+
         // The timetable (Sprint 10): every active member of staff sees their own; staff who
         // manage settings build it.
         Gate::define('view-timetable', fn (User $user): bool => $user->can(PermissionKey::SettingsManage->value)
