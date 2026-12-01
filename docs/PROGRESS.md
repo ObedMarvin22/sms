@@ -457,7 +457,7 @@ Done when:
 
 **STOP for review.**
 
-### Sprint 12 — PTA meetings and slot booking (started 2026-12-01, Obed's choice)
+### Sprint 12 — PTA meetings and slot booking (done 2026-12-01, Obed's choice)
 
 Choices (Obed, "Go" with the recommendations): who parents meet is set per meeting (default:
 class and subject teachers); one family per slot, the school sets the length and a break; a
