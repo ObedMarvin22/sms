@@ -1,11 +1,14 @@
 <?php
 
+use App\Models\AbsenceReport;
 use App\Models\Announcement;
 use App\Models\Bill;
 use App\Models\Guardian;
+use App\Models\LedgerEntry;
 use App\Models\Payment;
 use App\Models\School;
 use App\Models\User;
+use App\Support\Fees\InstalmentSchedule;
 use App\Support\Tenancy\CurrentSchool;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DemoParentSeeder;
@@ -43,8 +46,20 @@ it('lets that parent sign in and download a statement', function () {
     $this->withToken($token)->get("http://greenhill.localhost/api/v1/children/{$childId}/statement.pdf")->assertOk();
 });
 
+it('puts the last child on an instalment plan and reports the first away on the next school day', function () {
+    app(CurrentSchool::class)->runFor($this->greenhill, function () {
+        $guardian = Guardian::whereNotNull('user_id')->sole();
+        $children = $guardian->links()->with('student')->get()->map->student->sortBy('first_name')->values();
+        $planned = Bill::with('instalments')->where('student_id', $children->last()->id)->sole();
+
+        expect($planned->instalments)->toHaveCount(3)
+            ->and(InstalmentSchedule::next($planned, LedgerEntry::balanceFor($children->last()->id)->pesewas)['overdue'])->toBeTrue()
+            ->and(AbsenceReport::where('student_id', $children->first()->id)->sole()->starts_on->toDateString())->toBe('2026-10-29');
+    });
+});
+
 it('changes nothing when run again', function () {
-    $count = fn () => app(CurrentSchool::class)->runFor($this->greenhill, fn () => [Bill::count(), Payment::count(), Announcement::count(), User::count()]);
+    $count = fn () => app(CurrentSchool::class)->runFor($this->greenhill, fn () => [Bill::count(), Payment::count(), Announcement::count(), User::count(), AbsenceReport::count()]);
     $before = $count();
 
     $this->seed(DemoParentSeeder::class);

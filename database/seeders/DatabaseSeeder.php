@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(DemoSchoolsSeeder::class);
+        $this->call(DemoCalendarSeeder::class); // public holidays, a mid-term break and school events
         $this->call(DemoParentSeeder::class); // a ready parent-app login with fees, attendance and news
         $this->call(DemoChatSeeder::class); // parent–teacher conversations and a class notice
         $this->call(DemoPickupSeeder::class); // homework, a pickup person, a restriction, a slip, a document
