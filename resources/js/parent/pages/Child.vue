@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { api } from '../api.js';
 import { session } from '../session.js';
-import { marks, thisMonth } from '../format.js';
+import { marks, shortDate, thisMonth } from '../format.js';
 import AbsenceReports from '../components/AbsenceReports.vue';
 import AttendanceMonth from '../components/AttendanceMonth.vue';
 import Crest from '../components/Crest.vue';
@@ -94,7 +94,10 @@ watch(() => session.refreshes, load);
                             <dd class="mt-1 text-[15px] leading-tight font-bold whitespace-nowrap" :class="child.balance.pesewas > 0 ? 'text-ink' : 'text-present'">
                                 {{ child.balance.pesewas > 0 ? child.balance.display : child.balance.pesewas < 0 ? 'In credit' : 'Paid' }}
                             </dd>
-                            <dd class="text-xs text-muted">{{ child.balance.pesewas > 0 ? 'to pay' : 'nothing owed' }}</dd>
+                            <dd v-if="child.next_due" class="text-xs" :class="child.next_due.overdue ? 'font-bold text-absent' : 'text-muted'" data-test="next-due">
+                                {{ child.next_due.overdue ? `${child.next_due.amount.display} overdue` : `${child.next_due.amount.display} due ${shortDate(child.next_due.due_on)}` }}
+                            </dd>
+                            <dd v-else class="text-xs text-muted">{{ child.balance.pesewas > 0 ? 'to pay' : 'nothing owed' }}</dd>
                         </template>
                         <dd v-else class="mt-1.5 text-xs text-faint">Ask the school</dd>
                     </button>

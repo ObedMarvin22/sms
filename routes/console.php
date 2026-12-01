@@ -52,3 +52,8 @@ Schedule::command('homework:summary')
     ->weekdays()
     ->dailyAt('17:00')
     ->withoutOverlapping();
+
+// Fee instalments due in the next three days or just missed (SendDueReminders), every morning.
+Schedule::command('fees:due-reminders')
+    ->dailyAt('07:00')
+    ->withoutOverlapping();
