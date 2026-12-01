@@ -2,17 +2,13 @@
 
 require_once __DIR__.'/helpers.php';
 
-use App\Actions\Payments\RecordPayment;
 use App\Actions\Payments\ReversePayment;
 use App\Actions\Reports\CollectionsReport;
 use App\Actions\Students\MoveStudent;
 use App\Enums\PaymentMethod;
 use App\Enums\RoleKey;
 use App\Livewire\Reports\Collections;
-use App\Models\Payment;
-use App\Models\Student;
 use App\Models\User;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -34,21 +30,14 @@ beforeEach(function () {
     $this->kofi = feeStudent('Kofi');
 });
 
-function pay(User $by, Student $student, string $amount, string $method = 'cash', string $date = '2026-10-28'): Payment
-{
-    return app(RecordPayment::class)->handle($by, $student, ['amount' => $amount, 'method' => $method, 'paid_on' => $date,
-        'reference' => $method === 'cash' ? null : 'REF'.random_int(1000, 9999)],
-        $method === 'cash' ? null : UploadedFile::fake()->image('proof.jpg'));
-}
-
 it('totals payments by method, day and recorder, leaving out reversals and other dates', function () {
-    pay($this->bursar, $this->ama, '200.00');
-    pay($this->bursar, $this->kofi, '150.50', 'momo');
-    pay($this->cashier, $this->ama, '100.00', 'cash', '2026-10-27');
+    reportPay($this->bursar, $this->ama, '200.00');
+    reportPay($this->bursar, $this->kofi, '150.50', 'momo');
+    reportPay($this->cashier, $this->ama, '100.00', 'cash', '2026-10-27');
     $this->travelTo('2026-09-05 09:00:00'); // payments may only be dated within the last 30 days
-    pay($this->cashier, $this->kofi, '999.00', 'cash', '2026-09-01'); // before the period
+    reportPay($this->cashier, $this->kofi, '999.00', 'cash', '2026-09-01'); // before the period
     $this->travelTo('2026-10-28 09:00:00');
-    $reversed = pay($this->bursar, $this->kofi, '50.00');
+    $reversed = reportPay($this->bursar, $this->kofi, '50.00');
     app(ReversePayment::class)->handle($this->bursar, $reversed, 'Recorded twice');
 
     $r = app(CollectionsReport::class)->handle('2026-10-01', '2026-10-31');
@@ -66,8 +55,8 @@ it('totals payments by method, day and recorder, leaving out reversals and other
 it('totals by class, and filters by method and class', function () {
     $p2 = feeStudent('Esi');
     app(MoveStudent::class)->handle($p2, $this->p2->streams()->sole(), null, '2026-10-01', 'Moved up');
-    pay($this->bursar, $this->ama, '100.00');
-    pay($this->bursar, $p2, '300.00', 'bank');
+    reportPay($this->bursar, $this->ama, '100.00');
+    reportPay($this->bursar, $p2, '300.00', 'bank');
 
     $all = app(CollectionsReport::class)->handle('2026-10-01', '2026-10-31');
     $bank = app(CollectionsReport::class)->handle('2026-10-01', '2026-10-31', PaymentMethod::Bank->value);
@@ -83,7 +72,7 @@ it('refuses a period that ends before it starts', function () {
 })->throws(ValidationException::class);
 
 it('exports to Excel and PDF, for finance staff only', function () {
-    pay($this->bursar, $this->ama, '200.00');
+    reportPay($this->bursar, $this->ama, '200.00');
     $this->actingAs($this->bursar);
 
     $this->get('http://greenhill.localhost/reports/collections/export?format=xlsx&from=2026-10-01&to=2026-10-31')->assertOk()->assertDownload();
@@ -95,7 +84,7 @@ it('exports to Excel and PDF, for finance staff only', function () {
 });
 
 it('shows the report on screen with this term by default', function () {
-    pay($this->bursar, $this->ama, '200.00');
+    reportPay($this->bursar, $this->ama, '200.00');
     $this->actingAs($this->bursar);
 
     Livewire::test(Collections::class)
