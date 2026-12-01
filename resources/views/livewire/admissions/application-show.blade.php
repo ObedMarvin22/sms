@@ -20,6 +20,34 @@
         </div>
     @endif
 
+    @if ($application->status === \App\Enums\ApplicationStatus::Accepted && $this->canDecide())
+        @php($notYet = \App\Actions\Admissions\AdmitApplicant::notYet($application))
+        <section class="rounded-xl border border-green-300 bg-green-50/60 p-4 dark:border-green-800 dark:bg-green-950/30" data-test="admit">
+            <flux:heading size="sm">{{ __('The parent accepted the place') }}</flux:heading>
+            @if ($notYet)
+                <flux:text size="sm" class="mt-1">{{ $notYet }}</flux:text>
+            @else
+                <flux:text size="sm" class="mt-1">{{ __('Admitting makes the student with the school\'s admission number, adds the parent as a guardian, and enrols the child.') }}</flux:text>
+                <div class="mt-3 flex flex-wrap items-end gap-2">
+                    <flux:select wire:model="streamId" :label="__('Stream')" class="w-40">
+                        @foreach ($this->streams() as $stream)
+                            <flux:select.option :value="$stream->id">{{ $stream->full_name }}</flux:select.option>
+                        @endforeach
+                    </flux:select>
+                    <flux:button variant="primary" wire:click="admit" wire:confirm="{{ __('Admit :name now?', ['name' => $application->child_name]) }}" data-test="admit-button">{{ __('Admit') }}</flux:button>
+                </div>
+                <flux:error name="stream_id" />
+            @endif
+            <flux:error name="admit" />
+        </section>
+    @elseif ($application->status === \App\Enums\ApplicationStatus::Admitted && $application->student_id)
+        <flux:callout icon="check-circle" color="green">
+            <flux:callout.text>
+                {{ __('Admitted.') }} <flux:link :href="route('students.show', $application->student_id)" wire:navigate>{{ __('Open the student\'s record') }}</flux:link>
+            </flux:callout.text>
+        </flux:callout>
+    @endif
+
     <div class="grid gap-4 lg:grid-cols-2">
         <section class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
             <flux:heading size="sm" class="mb-3">{{ __('The child') }}</flux:heading>

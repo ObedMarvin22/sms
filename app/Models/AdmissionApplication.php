@@ -36,6 +36,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property Gender $gender
  * @property string|null $previous_school
  * @property int|null $programme_id
+ * @property int|null $student_id the student once admitted
  * @property string $guardian_name
  * @property GuardianRelationship $relationship
  * @property string $phone +233…
@@ -52,6 +53,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property-read string $child_name
  * @property-read AdmissionIntake $intake
  * @property-read Programme|null $programme
+ * @property-read Student|null $student
  * @property-read Collection<int, AdmissionDocument> $documents
  */
 class AdmissionApplication extends Model
@@ -83,6 +85,14 @@ class AdmissionApplication extends Model
     public function programme(): BelongsTo
     {
         return $this->belongsTo(Programme::class);
+    }
+
+    /**
+     * @return BelongsTo<Student, $this>
+     */
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(Student::class)->withTrashed();
     }
 
     /**

@@ -446,12 +446,12 @@ documents removed after 12 months.
       the collections report.
 - [x] 4. Reviewing applications: list, details and documents, statuses (invited with a date,
       offered, waiting list, declined), places counted.
-- [ ] 5. Offer, acceptance on the tracking page, and Admit: student, guardian, enrolment.
+- [x] 5. Offer, acceptance on the tracking page, and Admit: student, guardian, enrolment.
 - [ ] 6. Admissions summary, demo applications, the 12-month clean-up, a browser check.
 
 Done when:
 - [x] an application cannot be sent without the phone's SMS code (tested)
-- [ ] an admitted applicant becomes a student with a guardian and an enrolment, once (tested)
+- [x] an admitted applicant becomes a student with a guardian and an enrolment, once (tested)
 - [x] application fees never reach a student's fee account (tested)
 - [ ] local suite green
 

@@ -24,6 +24,19 @@
         @if ($application->status_note)
             <p class="mt-2 text-zinc-700">{{ $application->status_note }}</p>
         @endif
+        @if ($status === \App\Enums\ApplicationStatus::Offered)
+            <div class="mt-4 flex flex-wrap gap-2" data-test="answer-offer">
+                <button type="button" wire:click="accept" wire:confirm="{{ __('Accept the place for :name?', ['name' => $application->first_name]) }}" class="rounded-xl px-5 py-2.5 font-semibold text-white transition hover:opacity-90" style="background: var(--school)">{{ __('Accept the place') }}</button>
+                <button type="button" wire:click="decline" wire:confirm="{{ __('Decline the place? The school will offer it to another child.') }}" class="rounded-xl border border-zinc-300 px-5 py-2.5 font-semibold text-zinc-700 hover:bg-zinc-50">{{ __('Decline') }}</button>
+            </div>
+        @elseif ($status === \App\Enums\ApplicationStatus::Accepted)
+            <p class="mt-3 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-800">{{ __('You accepted the place. The school will admit :name and tell you when the parent app is ready to use.', ['name' => $application->first_name]) }}</p>
+        @elseif ($status === \App\Enums\ApplicationStatus::Admitted)
+            <p class="mt-3 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-800">{{ __(':name is admitted. Open the parent app and tap "Get started" with this phone number to follow attendance, fees and results.', ['name' => $application->first_name]) }}</p>
+            <a href="{{ route('parent.app') }}" class="mt-3 inline-flex rounded-xl px-5 py-2.5 font-semibold text-white" style="background: var(--school)">{{ __('Open the parent app') }}</a>
+        @endif
+        @error('status')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
+
         @if ($application->intake->note && ! $status->isClosed())
             <p class="mt-3 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-700">{{ $application->intake->note }}</p>
         @endif
@@ -64,4 +77,7 @@
     </section>
 
     <p class="text-center text-sm text-zinc-500">{{ __('Questions? Contact the school office and give your reference.') }}</p>
+    @unless ($status->isClosed())
+        <p class="text-center"><button type="button" wire:click="withdraw" wire:confirm="{{ __('Withdraw this application? This cannot be undone.') }}" class="text-sm text-zinc-500 underline hover:text-red-600" data-test="withdraw">{{ __('Withdraw the application') }}</button></p>
+    @endunless
 </div>
