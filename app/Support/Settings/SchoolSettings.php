@@ -38,6 +38,8 @@ final class SchoolSettings
         'chat_urgent_sms_minutes' => 30,
         // Same-day substitute pickups must be named before this time (RegisterSubstitute).
         'pickup_substitute_cutoff' => '13:00',
+        // Dashboards flag a pupil whose attendance this term is below this percentage (Sprint 13).
+        'persistent_absence_below' => 90,
     ];
 
     /**

@@ -2333,3 +2333,22 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - Staff screens need two-factor in the browser, so the visual check renders the overview with
   the demo data into a temporary local page (deleted afterwards) at desktop, dark and phone widths.
 
+## 2026-12-01 — Attendance analytics (Sprint 13, step 3)
+
+- **Analytics → Attendance:** the term's weekly rate (a class against the whole school when a
+  class is chosen), every class by week as a heat map, late arrivals, registers not taken, and
+  pupils below the line with search, sort and paging. Each figure agrees with the registers mark
+  for mark (tested).
+- **Persistent absence line:** a school setting, 90% by default (choice E). Staff who manage
+  settings change it on the page (50–99%); logged. Excused days count as days not attended.
+- **Registers not taken** counts school days (weekdays in a term, not a holiday or closure)
+  up to yesterday with no register for a class that has pupils on roll; today is left out
+  because its register may still be coming.
+- **Heat map colour:** one blue ramp, darker the further a week fell below full attendance;
+  steps at 97%, 94%, the school's line and 10 points under it. Each cell shows its figure, so
+  colour is never the only signal.
+- **Dark mode:** the app's body sets no text colour, so every chart sets its own; caught in
+  the dark-mode screenshots.
+- The demo has registers only for recent weeks, so the dashboards show many registers not
+  taken. Step 7 seeds a term of demo registers with realistic patterns.
+

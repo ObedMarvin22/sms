@@ -29,6 +29,7 @@ use App\Livewire\Admissions\ApplicationShow as AdmissionApplicationShow;
 use App\Livewire\Admissions\Apply as AdmissionApply;
 use App\Livewire\Admissions\Intakes as AdmissionIntakes;
 use App\Livewire\Admissions\Track as AdmissionTrack;
+use App\Livewire\Analytics\Attendance as AnalyticsAttendance;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
 use App\Livewire\Announcements\Slips as PermissionSlipsScreen;
@@ -251,6 +252,12 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('reports/billing', ReportsBilling::class)->name('reports.billing');
                 Route::livewire('reports/paystack', ReportsPaystack::class)->name('reports.paystack');
                 Route::get('reports/{report}/export', ReportExportController::class)->whereAlpha('report')->name('reports.export');
+            });
+
+            // Analytics (Sprint 13): whole-school figures for heads and proprietors. Fee pages also
+            // need finance.view (checked on the page).
+            Route::middleware(['can:'.PermissionKey::AnalyticsView->value, 'school.ready'])->group(function () {
+                Route::livewire('analytics/attendance', AnalyticsAttendance::class)->name('analytics.attendance');
             });
 
             // Announcements to parents. Who may send to whom: AnnouncementRules.

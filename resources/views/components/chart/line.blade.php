@@ -41,7 +41,7 @@
         'rows' => collect($series)->map(fn ($s) => ['name' => $s['name'], 'value' => Figure::format($s['values'][$i] ?? null, $format)])->all(),
     ])->all();
 @endphp
-<figure {{ $attributes->class(['viz']) }} x-data="{ i: null, tips: @js($tips) }">
+<figure {{ $attributes->class(['viz text-zinc-800 dark:text-zinc-200']) }} x-data="{ i: null, tips: @js($tips) }">
     @if (count($series) > 1)
         <div class="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400" aria-hidden="true">
             @foreach ($series as $k => $s)
