@@ -362,7 +362,7 @@ by SMS only if the school turns on the fee-reminder SMS event; every online paym
 - [x] 1. Parent reports an absence (today until the register locks, or up to 30 days ahead, up
       to 14 days long); the register opens with the child excused and labelled; no absence
       notice for a reported child; Today's attendance lists the reports.
-- [ ] 2. School calendar: holidays, closures and events; Ghana's public holidays pre-filled;
+- [x] 2. School calendar: holidays, closures and events; Ghana's public holidays pre-filled;
       holidays block registers and absence reports; parent Calendar page with `.ics`.
 - [ ] 3. Fee due-date reminders: daily job, 3 days before and 1 day after; push and in-app,
       "Pay now" with the amount due; next due date on the child's card.

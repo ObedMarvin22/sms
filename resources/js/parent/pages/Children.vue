@@ -102,6 +102,15 @@ watch(() => session.refreshes, load);
             <Icon name="chevron" size="size-4" class="text-faint" />
         </RouterLink>
 
+        <RouterLink v-if="children?.length" :to="{ name: 'calendar' }" class="press mt-3 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line hover:bg-paper/60" data-test="calendar-link">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-ink"><Icon name="calendar" /></span>
+            <span class="flex-1">
+                <span class="block font-bold">School calendar</span>
+                <span class="text-sm text-muted">Term dates, holidays and school events</span>
+            </span>
+            <Icon name="chevron" size="size-4" class="text-faint" />
+        </RouterLink>
+
         <RouterLink v-if="children?.some((c) => c.boarder)" :to="{ name: 'exeats' }" class="press mt-3 flex items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line hover:bg-paper/60" data-test="exeats-link">
             <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-ink"><Icon name="calendar" /></span>
             <span class="flex-1">

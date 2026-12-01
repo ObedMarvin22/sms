@@ -34,6 +34,7 @@ use App\Livewire\Attendance\Register as AttendanceRegister;
 use App\Livewire\Attendance\Today as AttendanceToday;
 use App\Livewire\Boarding\Exeats as BoardingExeats;
 use App\Livewire\Boarding\Houses as BoardingHouses;
+use App\Livewire\Calendar\Index as CalendarIndex;
 use App\Livewire\Chat\Inbox as ChatInbox;
 use App\Livewire\Chat\Review as ChatReview;
 use App\Livewire\Chat\Settings as ChatSettingsScreen;
@@ -269,6 +270,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('settings/school', SchoolProfile::class)->name('school.profile');
                 Route::livewire('settings/academic-years', AcademicYears::class)->name('academic-years.index');
                 Route::livewire('settings/academic-years/create', CreateAcademicYear::class)->name('academic-years.create');
+                Route::livewire('settings/calendar', CalendarIndex::class)->name('calendar.index');
                 Route::livewire('settings/classes', ClassesIndex::class)->name('classes.index');
                 Route::livewire('settings/class-subjects', ClassSubjects::class)->name('class-subjects.index');
                 Route::livewire('settings/subjects', SubjectsIndex::class)->name('subjects.index');
