@@ -22,6 +22,7 @@ use App\Http\Controllers\StudentImportTemplateController;
 use App\Http\Controllers\TimetablePdfController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
+use App\Livewire\Admissions\Intakes as AdmissionIntakes;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
 use App\Livewire\Announcements\Slips as PermissionSlipsScreen;
@@ -154,6 +155,11 @@ Route::domain('{school}.'.config('app.base_domain'))
         // saas.read-only: banner for an overdue Orange Tree invoice; no changes once locked.
         Route::middleware(['auth', 'verified', 'two-factor.required', 'saas.read-only'])->group(function () {
             Route::view('dashboard', 'dashboard')->name('dashboard');
+
+            // Online admissions (Sprint 11).
+            Route::middleware(['can:'.PermissionKey::AdmissionsManage->value, 'school.ready'])->group(function () {
+                Route::livewire('admissions/intakes', AdmissionIntakes::class)->name('admissions.intakes');
+            });
 
             // The timetable (Sprint 10): teachers see the published one; who may see which
             // class or teacher is checked inside (TimetableAccess).

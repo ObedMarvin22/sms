@@ -18,7 +18,7 @@ it('keeps the stored permission names', function () {
         'attendance.take', 'attendance.edit_locked', 'grades.enter', 'grades.approve',
         'fees.manage', 'payments.record', 'finance.view', 'messages.parents',
         'announcements.send', 'pickup.release', 'pickup.restrict', 'boarding.manage',
-        'exeat.approve', 'audit.view', 'portal.children',
+        'exeat.approve', 'admissions.manage', 'audit.view', 'portal.children',
     ]);
 });
 
