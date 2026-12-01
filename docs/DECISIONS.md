@@ -2228,3 +2228,15 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   start time), so parents see it with the other dates. Found while testing: on an edit, the
   meeting's cached (empty) calendar relation made a second entry. The event is now looked up
   by id.
+
+## 2026-12-01 — Teachers' times for a meeting (Sprint 12, step 2)
+
+- **Timetable → My PTA meetings** (any active member of staff): for each coming meeting they
+  meet parents at, a teacher says where parents find them and taps any slot they are not
+  available. A teacher with nothing set is free for every slot. Staff who manage settings can
+  choose any of the meeting's teachers and set it for them.
+- **A booked slot can't be blocked.** It shows as "booked", and blocking it is refused until the
+  parent is moved.
+- The bookings table (`pta_bookings`) came in this step rather than step 3, because blocking
+  needs to know what is booked. The unique index (meeting, teacher, slot) is the last guard
+  against booking a slot twice.

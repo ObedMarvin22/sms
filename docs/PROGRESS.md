@@ -467,7 +467,7 @@ settings; walk-ins and attendance on the day.
 
 - [x] 1. Meeting days: hours, slot length, break, booking window, who meets parents, classes;
       on the school calendar.
-- [ ] 2. Teachers' times: blocked slots and where to find them.
+- [x] 2. Teachers' times: blocked slots and where to find them.
 - [ ] 3. Booking in the parent app: one slot per teacher per child, no two at once, change or
       cancel until booking closes.
 - [ ] 4. On the day: each teacher's list and print-out, the head's view, walk-ins, who came.

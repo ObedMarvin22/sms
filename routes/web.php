@@ -68,6 +68,7 @@ use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Index as MeetingsIndex;
+use App\Livewire\Meetings\MyTimes as MeetingsMyTimes;
 use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Reports\Billing as ReportsBilling;
@@ -183,6 +184,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             // class or teacher is checked inside (TimetableAccess).
             Route::middleware(['can:view-timetable', 'school.ready'])->group(function () {
                 Route::livewire('timetable', TimetableView::class)->name('timetable.view');
+                Route::livewire('pta-meetings/mine', MeetingsMyTimes::class)->name('meetings.mine');
                 Route::get('timetable/class/{stream}.pdf', [TimetablePdfController::class, 'stream'])->whereNumber('stream')->name('timetable.pdf.class');
                 Route::get('timetable/teacher/{staff}.pdf', [TimetablePdfController::class, 'teacher'])->whereNumber('staff')->name('timetable.pdf.teacher');
                 Route::get('timetable/school.pdf', [TimetablePdfController::class, 'school'])->name('timetable.pdf.school');
