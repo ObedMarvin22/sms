@@ -16,7 +16,7 @@
                 <ul class="mt-1 list-disc ps-5">
                     @foreach ($attention as $transaction)
                         <li wire:key="attention-{{ $transaction->id }}">
-                            {{ $transaction->student->full_name }}, {{ $transaction->total->format() }}
+                            {{ $transaction->childNames() }}, {{ $transaction->total->format() }}
                             (<span class="font-mono">{{ $transaction->reference }}</span>): {{ $transaction->attention }}
                         </li>
                     @endforeach
