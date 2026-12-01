@@ -5,6 +5,7 @@ namespace App\Livewire\Timetable;
 use App\Actions\Timetable\CopyTimetable;
 use App\Actions\Timetable\FindClashes;
 use App\Actions\Timetable\PlaceLesson;
+use App\Actions\Timetable\PublishTimetable;
 use App\Actions\Timetable\TimetableRules;
 use App\Enums\PermissionKey;
 use App\Models\AcademicYear;
@@ -206,6 +207,22 @@ class Builder extends Component
         }
         $this->forgetWeek();
         Flux::toast(variant: 'success', text: trans_choice(':count lesson copied. Check the clashes list.|:count lessons copied. Check the clashes list.', $count));
+    }
+
+    public function publish(PublishTimetable $publish): void
+    {
+        if ($this->timetable === null) {
+            return;
+        }
+        try {
+            $publish->handle($this->user(), $this->timetable);
+        } catch (ValidationException $e) {
+            Flux::toast(variant: 'danger', text: (string) collect($e->errors())->flatten()->first());
+
+            return;
+        }
+        unset($this->timetable);
+        Flux::toast(variant: 'success', text: __('Published. Teachers and parents can see it now; every change from here is logged.'));
     }
 
     private function forgetWeek(): void

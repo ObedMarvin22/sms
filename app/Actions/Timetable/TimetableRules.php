@@ -72,6 +72,25 @@ final class TimetableRules
     }
 
     /**
+     * Every SHS elective's id, in one query (see isElective).
+     *
+     * @return list<int>
+     */
+    public static function electiveIds(): array
+    {
+        $types = ProgrammeSubject::query()->get(['subject_id', 'type'])->groupBy('subject_id');
+        $ids = [];
+        foreach ($types as $subjectId => $rows) {
+            $kinds = $rows->pluck('type');
+            if ($kinds->contains(SubjectType::Elective) && ! $kinds->contains(SubjectType::Core)) {
+                $ids[] = (int) $subjectId;
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
      * Who teaches each stream's subject in the year: "stream-subject" => staff.
      *
      * @param  iterable<int>  $streamIds

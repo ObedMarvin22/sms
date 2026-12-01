@@ -6,6 +6,7 @@ import Announcement from './pages/Announcement.vue';
 import Calendar from './pages/Calendar.vue';
 import Child from './pages/Child.vue';
 import Children from './pages/Children.vue';
+import ChildTimetable from './pages/ChildTimetable.vue';
 import Conversation from './pages/Conversation.vue';
 import Details from './pages/Details.vue';
 import Documents from './pages/Documents.vue';
@@ -27,6 +28,7 @@ export const router = createRouter({
         { path: '/set-password', name: 'set-password', component: SetPassword, meta: { guest: true } },
         { path: '/', name: 'children', component: Children },
         { path: '/children/:id(\\d+)', name: 'child', component: Child, props: (route) => ({ id: Number(route.params.id) }) },
+        { path: '/children/:id(\\d+)/timetable', name: 'child-timetable', component: ChildTimetable, props: (route) => ({ id: Number(route.params.id) }) },
         { path: '/messages', name: 'messages', component: Messages },
         { path: '/messages/:id(\\d+)', name: 'conversation', component: Conversation, props: (route) => ({ id: Number(route.params.id) }) },
         { path: '/news', name: 'news', component: News },

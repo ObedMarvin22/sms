@@ -57,8 +57,9 @@ class PlaceLesson
                 throw ValidationException::withMessages(['subject' => "{$subject->name} is already in this period."]);
             }
             if ($addToBlock && $cell->isNotEmpty()) {
+                $electives = TimetableRules::electiveIds();
                 $all = $cell->pluck('subject')->push($subject);
-                if ($class->level !== SchoolLevel::Shs || $all->contains(fn (Subject $s) => ! TimetableRules::isElective($s))) {
+                if ($class->level !== SchoolLevel::Shs || $all->contains(fn (Subject $s) => ! in_array($s->id, $electives, true))) {
                     throw ValidationException::withMessages(['subject' => 'Only SHS electives share a period. Core subjects are taught to the whole class.']);
                 }
             }

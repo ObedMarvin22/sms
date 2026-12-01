@@ -2042,3 +2042,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **PDFs** (dompdf, landscape A4, one page each): a class's week, a teacher's week, and the
   whole school (every class) for the staff room. The same rules decide who may print which; the
   whole school is for staff who build the timetable.
+
+## 2026-12-01 — Publishing the timetable, and the parent app (Sprint 10, step 5)
+
+- **Publish** (in the builder, for staff who manage settings): refused while the timetable is
+  empty or a teacher is in two places at once. Once published, teachers and parents see it and
+  every lesson placed or removed is logged with who did it. There is no "unpublish". A
+  correction is just an edit, and it is logged.
+- **No notice to parents on publishing.** That would be one in-app notice per family, which
+  could be added later if schools want it.
+- **Parent app:** a "Timetable" link under the child's card opens their week, one day at a time
+  (Mon–Fri, today first, the lesson going on now marked), with breaks between lessons and
+  each lesson's teacher and venue. Any guardian who can see the child may open it; while the
+  timetable is a draft it says so.
+- **SHS children** see every whole-class subject and only their own programme's electives. In
+  an elective block of Physics and Economics, a General Science pupil sees Physics only.
+  A child with no programme sees the whole block. Electives are found in one query
+  (`TimetableRules::electiveIds()`) rather than one per subject.

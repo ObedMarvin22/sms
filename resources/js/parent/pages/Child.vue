@@ -102,6 +102,11 @@ watch(() => session.refreshes, load);
                         <dd v-else class="mt-1.5 text-xs text-faint">Ask the school</dd>
                     </button>
                 </dl>
+                <RouterLink :to="{ name: 'child-timetable', params: { id: child.id } }" class="press flex items-center gap-3 border-t border-line px-4 py-3 hover:bg-paper/60" data-test="timetable-link">
+                    <Icon name="calendar" size="size-5" class="text-muted" />
+                    <span class="flex-1 text-sm font-bold">Timetable</span>
+                    <Icon name="chevron" size="size-4" class="text-faint" />
+                </RouterLink>
             </article>
 
             <div class="space-y-5">
