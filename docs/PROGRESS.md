@@ -412,7 +412,7 @@ venue note per lesson; SHS elective blocks included; cover for absent teachers l
       usual Primary day (35 minutes) and Secondary day (40 minutes) set up in one step.
 - [x] 2. Weekly period targets per class and subject, with level defaults; teachers from the
       teaching assignments, subjects with no teacher flagged.
-- [ ] 3. Timetable builder: a stream's week, clash checks (teacher double-booked refused; over
+- [x] 3. Timetable builder: a stream's week, clash checks (teacher double-booked refused; over
       target and overloaded day warned), periods still to place, SHS elective blocks, one
       timetable per term, copy last term's.
 - [ ] 4. My timetable for teachers, "now and next" on their dashboard, any class or teacher for
@@ -422,7 +422,7 @@ venue note per lesson; SHS elective blocks included; cover for absent teachers l
 - [ ] 6. Demo timetables for both schools, a speed check at full size, a browser check.
 
 Done when:
-- [ ] no teacher can be placed in two classes at the same time (tested)
+- [x] no teacher can be placed in two classes at the same time (tested)
 - [ ] a parent sees only their child's timetable, with their own electives (tested)
 - [ ] the builder stays quick at full-school size (tested)
 - [ ] local suite green
