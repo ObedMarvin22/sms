@@ -2,9 +2,11 @@
 
 namespace App\Livewire\Admissions;
 
+use App\Actions\Admissions\AdmissionsSummary;
 use App\Enums\ApplicationStatus;
 use App\Models\AdmissionApplication;
 use App\Models\AdmissionIntake;
+use App\Support\Money\Money;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -49,6 +51,17 @@ class Applications extends Component
     {
         return AdmissionIntake::with('schoolClass')->orderByDesc('entry_year')->get()
             ->sortBy(fn (AdmissionIntake $i) => [$i->entry_year, $i->schoolClass->sequence])->values();
+    }
+
+    /**
+     * Each open class's numbers, for the summary at the top.
+     *
+     * @return array{rows: list<array<string, mixed>>, totals: array{applied: int, admitted: int, fees: Money}}
+     */
+    #[Computed]
+    public function summary(): array
+    {
+        return app(AdmissionsSummary::class)->handle();
     }
 
     /**

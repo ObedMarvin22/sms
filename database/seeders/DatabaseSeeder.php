@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             $this->call(DemoAssessmentSeeder::class);
             $this->call(DemoResultsSeeder::class); // results, remarks and published report cards
             $this->call(DemoTimetableSeeder::class); // teachers for every subject and a published timetable
+            $this->call(DemoAdmissionsSeeder::class); // applications at every stage, and a place to admit
             $this->call(DemoFeesSeeder::class); // the whole school billed, eight weeks of payments
         }
     }

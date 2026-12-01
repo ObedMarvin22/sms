@@ -7,6 +7,50 @@
         </div>
     </div>
 
+    @php($summary = $this->summary)
+    @if ($summary['rows'] !== [])
+        <section class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700" data-test="summary">
+            <table class="w-full min-w-[40rem] text-sm">
+                <thead class="bg-zinc-50 text-left text-zinc-500 dark:bg-zinc-800/60">
+                    <tr>
+                        <th class="px-3 py-2 font-medium">{{ __('Class') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Applied') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Invited') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Offered') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Accepted') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Admitted') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Places left') }}</th>
+                        <th class="px-3 py-2 text-end font-medium">{{ __('Fees paid') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="tabular-nums">
+                    @foreach ($summary['rows'] as $row)
+                        <tr class="border-t border-zinc-100 dark:border-zinc-800" wire:key="sum-{{ $row['intake']->id }}">
+                            <td class="px-3 py-2">{{ $row['intake']->schoolClass->name }}, {{ $row['intake']->entry_year }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['applied'] }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['invited'] }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['offered'] }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['accepted'] }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['admitted'] }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['left'] ?? '—' }}</td>
+                            <td class="px-3 py-2 text-end">{{ $row['fees']->format() }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+                <tfoot class="border-t border-zinc-200 font-medium tabular-nums dark:border-zinc-700">
+                    <tr>
+                        <td class="px-3 py-2">{{ __('All classes') }}</td>
+                        <td class="px-3 py-2 text-end">{{ $summary['totals']['applied'] }}</td>
+                        <td colspan="3"></td>
+                        <td class="px-3 py-2 text-end">{{ $summary['totals']['admitted'] }}</td>
+                        <td></td>
+                        <td class="px-3 py-2 text-end">{{ $summary['totals']['fees']->format() }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    @endif
+
     {{-- Counts per status: click one to filter. --}}
     <div class="flex flex-wrap gap-2" data-test="status-counts">
         <button type="button" wire:click="$set('status', '')" @class(['rounded-full border px-3 py-1 text-sm', 'border-accent bg-accent/10 font-medium' => $status === '', 'border-zinc-200 dark:border-zinc-700' => $status !== ''])>

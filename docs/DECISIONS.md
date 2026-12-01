@@ -2194,3 +2194,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   year starts here; the screen says so. Alternative: let Admit create next year early.
   Rejected: academic years are set up by the school's own process, and starting one early has
   wide effects.
+
+## 2026-12-01 — Admissions summary, clean-up and demo (Sprint 11, step 6)
+
+- **Summary** at the top of Admissions → Applications: for each class open for applications,
+  applied, invited, offered, accepted, admitted, places left (offers, acceptances and
+  admissions count as taken) and fees paid, with totals. Two queries, however many
+  applications.
+- **`admissions:clean-up`**, every night at 02:30 (Obed's choice E): 12 months after an
+  application is declined or withdrawn, its uploaded files are deleted and the documents
+  marked "Removed". The application stays as a bare record of who applied, when and the
+  outcome. Admitted children's documents stay. Logged.
+- **`DemoAdmissionsSeeder`:** each demo school's entry classes (KG 1, Primary 1, JHS 1, SHS 1
+  where taught) are open for next year, with applications at every stage and half the fees
+  paid at the office. A mid-year Primary 3 place this year is already accepted, so Admit can be
+  tried. One application per school has the fixed key `DemoAdmissionsSeeder::DEMO_KEY`, and
+  the seeder prints its tracking link. The demo has no one who records payments, so those fees
+  are marked paid directly rather than through the action.
