@@ -2059,3 +2059,34 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   an elective block of Physics and Economics, a General Science pupil sees Physics only.
   A child with no programme sees the whole block. Electives are found in one query
   (`TimetableRules::electiveIds()`) rather than one per subject.
+
+## 2026-12-01 — Demo timetables and speed (Sprint 10, step 6)
+
+- **`DemoTimetableSeeder`** gives both demo schools a full, published timetable. It first gives
+  every subject a teacher (new staff records without logins):
+  - nursery to primary: the class teacher takes most subjects, with one teacher each for
+    French, Computing and PE;
+  - JHS and SHS: one teacher per subject.
+
+  It then fills each class's week, spreading each subject over the days and varying its time
+  of day. Teachers shared by many classes go first, because they are the hardest to fit.
+  It publishes through the real action, which refuses any clash.
+- **SHS elective blocks in the demo:** three electives per programme are timetabled. Each
+  elective goes in exactly one block, and no programme has two of its subjects in one block
+  (a greedy colouring). The test checks this, as well as no teacher clashes and every subject
+  getting its periods a week. Electives the demo doesn't timetable are set to 0 a week.
+  Two mistakes were caught by that test before they reached the demo:
+  - "the n-th elective of every programme" put shared electives (Elective Mathematics,
+    Chemistry, Economics) in two blocks, doubling their periods;
+  - an elective could share a block with another subject of a programme that lists it,
+    which would show that programme's students two lessons at once.
+- **Speed at full size** (Hillview, 609 lessons, 49 teachers):
+  - builder week about 40 ms, 9 queries (14 for SHS with a subject chosen);
+  - whole-school clash list about 90 ms, 6 queries;
+  - a teacher's week about 10 ms;
+  - whole-school PDF (12 pages) 2.5–4 s.
+
+  `TimetableSpeedTest` checks that the week, the clash list and the parent timetable use
+  the same number of queries however full the timetable is.
+- **PDF:** a big elective block shows two subjects to a row, using subject codes and teachers'
+  initials, with a key of the codes under the grid, so an SHS class fits on one landscape page.

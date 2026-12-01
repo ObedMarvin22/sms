@@ -17,12 +17,16 @@
         .title { font-size: 13pt; font-weight: bold; text-align: right; }
         table.grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
         table.grid th { background: #f4f4f5; font-size: 8pt; text-align: left; padding: 4px; border: 1px solid #d4d4d8; }
-        table.grid td { border: 1px solid #e4e4e7; padding: 3px 4px; vertical-align: top; height: 30px; }
+        table.grid td { border: 1px solid #e4e4e7; padding: 2px 4px; vertical-align: top; height: 26px; }
         td.time { width: 70px; color: #52525b; }
         tr.break td { height: auto; background: #fafafa; color: #71717a; text-align: center; font-size: 7pt; padding: 2px; }
         .subject { font-weight: bold; }
         .who { color: #52525b; font-size: 7pt; }
-        .lesson { margin-bottom: 2px; }
+        .lesson { margin-bottom: 1px; line-height: 1.2; }
+        .block .lesson { font-size: 6pt; line-height: 1.15; }
+        table.pairs { width: 100%; border-collapse: collapse; }
+        table.pairs td { border: none; padding: 0 2px 1px 0; height: auto; font-size: 6pt; line-height: 1.15; width: 50%; }
+        .key { margin-top: 4px; font-size: 6.5pt; color: #52525b; }
         .footer { margin-top: 6px; font-size: 7pt; color: #71717a; }
         td.day { width: 20%; }
     </style>
@@ -49,17 +53,41 @@
                             <tr>
                                 <td class="time"><b>{{ $row->label }}</b><br>{{ $row->times() }}</td>
                                 @foreach ($days as $day => $name)
-                                    <td>
-                                        @foreach ($week->cells[$day][$row->id] ?? [] as $lesson)
-                                            <div class="lesson"><span class="subject">{{ $lesson['subject']->name }}</span><br><span class="who">{{ $lesson['teacher']?->full_name ?? '' }}{{ $lesson['venue'] ? ' · '.$lesson['venue'] : '' }}</span></div>
-                                        @endforeach
-                                    </td>
+                                    @php($cell = $week->cells[$day][$row->id] ?? [])
+                                    @if (count($cell) > 2)
+                                        {{-- A big elective block: two to a row, so a class still fits one page. --}}
+                                        <td class="block">
+                                            <table class="pairs">
+                                                @foreach (array_chunk($cell, 2) as $pair)
+                                                    <tr>
+                                                        @foreach ($pair as $lesson)
+                                                            <td><span class="subject">{{ $lesson['subject']->code ?? $lesson['subject']->name }}</span> <span class="who">{{ $lesson['teacher'] ? mb_substr($lesson['teacher']->first_name, 0, 1).'. '.$lesson['teacher']->last_name : '' }}</span></td>
+                                                        @endforeach
+                                                    </tr>
+                                                @endforeach
+                                            </table>
+                                        </td>
+                                    @else
+                                        <td class="{{ count($cell) > 1 ? 'block' : '' }}">
+                                            @foreach ($cell as $lesson)
+                                                @if (count($cell) > 1)
+                                                    <div class="lesson"><span class="subject">{{ $lesson['subject']->name }}</span> <span class="who">{{ $lesson['teacher'] ? mb_substr($lesson['teacher']->first_name, 0, 1).'. '.$lesson['teacher']->last_name : '' }}</span></div>
+                                                @else
+                                                    <div class="lesson"><span class="subject">{{ $lesson['subject']->name }}</span><br><span class="who">{{ $lesson['teacher']?->full_name ?? '' }}{{ $lesson['venue'] ? ' · '.$lesson['venue'] : '' }}</span></div>
+                                                @endif
+                                            @endforeach
+                                        </td>
+                                    @endif
                                 @endforeach
                             </tr>
                         @endif
                     @endforeach
                 </tbody>
             </table>
+            @php($blocks = collect($week->cells)->flatMap(fn ($day) => collect($day)->filter(fn ($c) => count($c) > 2))->flatten(1)->map(fn ($l) => $l['subject'])->unique('id')->filter(fn ($s) => $s->code))
+            @if ($blocks->isNotEmpty())
+                <div class="key">Electives: {{ $blocks->sortBy('code')->map(fn ($s) => $s->code.' '.$s->name)->implode(' · ') }}</div>
+            @endif
         @endif
     </div>
 @endforeach
