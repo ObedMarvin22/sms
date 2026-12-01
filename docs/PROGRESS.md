@@ -495,7 +495,7 @@ a one-page "Term at a glance" PDF.
       needs attention; designed loading, empty and error states.
 - [x] 3. Attendance: weekly trend, class-by-week heat map, late arrivals, missing registers,
       persistent absence list.
-- [ ] 4. Fees: collected against billed through the term, by method and class, debtors by
+- [x] 4. Fees: collected against billed through the term, by method and class, debtors by
       age, instalments on track.
 - [ ] 5. Results: averages and pass rates by class and subject, grade spread, term on term,
       falling averages, per-teacher averages for heads.

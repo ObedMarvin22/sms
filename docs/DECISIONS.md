@@ -2352,3 +2352,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - The demo has registers only for recent weeks, so the dashboards show many registers not
   taken. Step 7 seeds a term of demo registers with realistic patterns.
 
+## 2026-12-01 — Fee analytics (Sprint 13, step 4)
+
+- **Analytics → Fees** needs both `analytics.view` and `finance.view` (gate
+  `view-fee-analytics`): heads and proprietors, not the administrator or the bursar (the
+  bursar has the finance reports themselves).
+- **Built from the reports:** billed and paid from Term billing, money in and methods from
+  Collections, owed from Debtors. A test checks each figure against its report to the pesewa,
+  and that the age buckets and methods add up to the totals.
+- **Age of debt:** payments clear the oldest charges first (FIFO over the ledger), and what is
+  left is bucketed 0–30, 31–60, 61–90 and over 90 days. The buckets add up to the debtors'
+  total exactly. (The plan said "0–30 / 31–60 / 61–90 / 90+": kept.)
+- **Instalment plans:** a family on a plan (two or more instalments this term) is behind when an
+  instalment's day has passed and part of it is unpaid, using the same schedule as the due-date
+  reminders.
+- **Collected through the term:** cumulative money in by week against a flat "billed this
+  term" line, one money axis. Money in includes old balances paid, so it can pass the line.
+
