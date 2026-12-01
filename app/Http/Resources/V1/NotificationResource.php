@@ -11,6 +11,7 @@ use App\Notifications\FeeReminder;
 use App\Notifications\PaymentReceived;
 use App\Notifications\PermissionSlipSent;
 use App\Notifications\PickupPersonChanged;
+use App\Notifications\PtaMeetingNotice;
 use App\Notifications\ReportCardPublished;
 use App\Notifications\StudentAbsent;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ class NotificationResource extends JsonResource
                 ExeatDecided::class => 'exeat',
                 PermissionSlipSent::class => 'slip',
                 FeeReminder::class, FeeDue::class => 'fee_reminder',
+                PtaMeetingNotice::class => 'meeting',
                 default => 'notice',
             },
             'message' => $data['message'] ?? '',
