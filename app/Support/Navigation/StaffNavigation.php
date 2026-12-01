@@ -36,6 +36,7 @@ final class StaffNavigation
             new NavItem('Announcements', 'megaphone', 'announcements.index', PermissionKey::AnnouncementsSend, 'Parents'),
             new NavItem('Documents', 'document-duplicate', 'documents.index', PermissionKey::AnnouncementsSend, 'Parents'),
             new NavItem('Permission slips', 'document-check', 'slips.index', PermissionKey::AnnouncementsSend, 'Parents'),
+            new NavItem('PTA meetings', 'user-group', 'meetings.index', PermissionKey::SettingsManage, 'Parents', ['meetings.*']),
 
             new NavItem('Houses', 'home-modern', 'boarding.houses', PermissionKey::BoardingManage, 'Boarding'),
             new NavItem('Exeats', 'arrow-right-start-on-rectangle', 'boarding.exeats', PermissionKey::ExeatApprove, 'Boarding'),

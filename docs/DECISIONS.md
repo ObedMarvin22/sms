@@ -2211,3 +2211,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   tried. One application per school has the fixed key `DemoAdmissionsSeeder::DEMO_KEY`, and
   the seeder prints its tracking link. The demo has no one who records payments, so those fees
   are marked paid directly rather than through the action.
+
+## 2026-12-01 — PTA meeting days (Sprint 12, step 1)
+
+- **Parents → PTA meetings** (`settings.manage`, Obed's choice E): a meeting has a name, a day,
+  hours, a slot length (5–30 minutes, 10 by default) and an optional break, a booking window
+  (closing before the meeting starts), who meets parents, and which classes (all by default).
+  Changes go in the `meetings` log.
+- **Slots** are the same for every teacher: from the start in steps of the slot length, leaving
+  out any slot that would run into the break (`MeetingSlots`). Teachers block their own in
+  step 2.
+- **Who meets whom** (choice A, per meeting): a child's class teacher, plus (with "all teachers")
+  each teacher of their subjects, from this year's assignments. A teacher of several subjects is
+  listed once ("Kojo Addo: Mathematics, Science").
+- **On the school calendar:** saving a meeting adds or moves its calendar event (an event at its
+  start time), so parents see it with the other dates. Found while testing: on an edit, the
+  meeting's cached (empty) calendar relation made a second entry. The event is now looked up
+  by id.
