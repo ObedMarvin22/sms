@@ -402,7 +402,7 @@ features came up while reviewing the parent app; each gets a slot when its sprin
 
 ## Phase 3
 
-### Sprint 10 — timetable (started 2026-12-01, Obed's go-ahead)
+### Sprint 10 — timetable (done 2026-12-01, Obed's go-ahead)
 
 Choices (Obed, "Go" with the recommendations): lessons placed by hand with clash and target
 checks (no automatic generator yet); named bell schedules, one per class; no rooms, an optional
@@ -425,6 +425,6 @@ Done when:
 - [x] no teacher can be placed in two classes at the same time (tested)
 - [x] a parent sees only their child's timetable, with their own electives (tested)
 - [x] the builder stays quick at full-school size (tested)
-- [ ] local suite green
+- [x] local suite green (1,636 passed, 2 skipped)
 
 **STOP for review.**
