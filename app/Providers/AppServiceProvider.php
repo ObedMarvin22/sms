@@ -10,11 +10,23 @@ use App\Http\Middleware\EnsureTwoFactorEnabled;
 use App\Http\Middleware\EnsureUserBelongsToSchool;
 use App\Http\Middleware\IdentifySchool;
 use App\Listeners\LogRoleChanges;
+use App\Models\AbsenceReport;
+use App\Models\AdmissionApplication;
+use App\Models\AttendanceRecord;
+use App\Models\Bill;
+use App\Models\Enrolment;
+use App\Models\LedgerEntry;
+use App\Models\Payment;
+use App\Models\PtaBooking;
+use App\Models\PtaMeeting;
+use App\Models\Student;
+use App\Models\TermResult;
 use App\Models\User;
 use App\Services\Paystack\PaystackClient;
 use App\Services\Sms\ArkeselSmsGateway;
 use App\Services\Sms\LogSmsGateway;
 use App\Services\Sms\SmsGateway;
+use App\Support\Analytics\AnalyticsCache;
 use App\Support\Navigation\StaffNavigation;
 use App\Support\Phone;
 use App\Support\Saas\ReadOnlyGuard;
@@ -26,6 +38,7 @@ use Closure;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Hashing\Hasher;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Auth;
@@ -57,6 +70,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(CurrentSchool::class);
         // Off at the start of every request and job; EnforceSaasReadOnly switches it on.
         $this->app->scoped(ReadOnlyGuard::class);
+        // Remembers which schools' dashboard figures were dropped in this request (once each).
+        $this->app->scoped(AnalyticsCache::class);
 
         $this->app->bind(StaffNavigation::class, fn () => StaffNavigation::default());
 
@@ -77,10 +92,28 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
+    /**
+     * Dashboard figures (Sprint 13) are cached for ten minutes; a change to the data they are
+     * built from drops that school's figures at once, so a head never sees a stale total.
+     */
+    private function flushAnalyticsOnChange(): void
+    {
+        $models = [
+            Payment::class, Bill::class, LedgerEntry::class, AttendanceRecord::class, AbsenceReport::class, Enrolment::class, Student::class,
+            TermResult::class, AdmissionApplication::class, PtaBooking::class, PtaMeeting::class,
+        ];
+        foreach ($models as $model) {
+            $flush = fn (Model $row) => AnalyticsCache::flush($row->getAttribute('school_id'));
+            $model::saved($flush);
+            $model::deleted($flush);
+        }
+    }
+
     public function boot(): void
     {
         $this->configureDefaults();
         $this->configureRateLimiting();
+        $this->flushAnalyticsOnChange();
 
         // Livewire updates post to its own endpoint; re-run these there using the
         // original page's route, so components always have the current school and user.

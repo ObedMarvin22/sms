@@ -64,3 +64,39 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/*
+| Dashboard charts (Sprint 13). The validated reference palette: categorical slots in a fixed
+| order (never cycled), a one-hue blue ramp for magnitude, and status colours kept apart from the
+| series. Dark mode has its own steps for the dark surface, not an automatic flip.
+*/
+.viz {
+    --series-1: #2a78d6;
+    --series-2: #eb6834;
+    --series-3: #1baf7a;
+    --series-4: #eda100;
+    --seq-100: #cde2fb;
+    --seq-200: #9ec5f4;
+    --seq-300: #6da7ec;
+    --seq-400: #3987e5;
+    --seq-500: #256abf;
+    --seq-600: #184f95;
+    --seq-700: #0d366b;
+    --good: #0ca30c;
+    --warning: #fab219;
+    --serious: #ec835a;
+    --critical: #d03b3b;
+    --viz-grid: #e7e5e4;
+    --viz-track: #f4f4f5;
+    --viz-surface: #ffffff;
+}
+
+.dark .viz {
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --viz-grid: #3f3f46;
+    --viz-track: #27272a;
+    --viz-surface: #18181b;
+}
