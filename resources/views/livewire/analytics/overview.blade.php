@@ -66,7 +66,7 @@
                 :sub="__('Present or late, of every mark made')"
                 :delta="$wdiff === null ? null : sprintf('%+.1f %s', $wdiff, __('pts last week on the week before'))"
                 :trend="$wdiff === null ? null : ($wdiff > 0 ? 'up' : ($wdiff < 0 ? 'down' : 'flat'))" :good="$wdiff === null || $wdiff == 0 ? null : $wdiff > 0"
-                :spark="array_column($weeks, 'rate')" :spark-label="__('Attendance by week')" />
+                :spark="array_column($weeks, 'rate')" :spark-label="__('Attendance by week')" :href="route('analytics.attendance')" />
 
             @if ($f)
                 <x-analytics.kpi icon="banknotes" :label="__('Fees collected this term')" :value="Figure::format($f['collected'], 'money')"
@@ -131,7 +131,7 @@
                         @foreach ($attention as $item)
                             <li class="flex items-center gap-3 py-2.5 text-sm">
                                 <flux:icon :name="$item['icon']" variant="mini" class="size-4 text-amber-600" />
-                                <span class="flex-1">{{ $item['text'] }}</span>
+                                <span class="flex-1 text-zinc-800 dark:text-zinc-200">{{ $item['text'] }}</span>
                                 @if ($item['href'])<flux:link :href="$item['href']" wire:navigate class="text-sm">{{ __('Open') }}</flux:link>@endif
                             </li>
                         @endforeach

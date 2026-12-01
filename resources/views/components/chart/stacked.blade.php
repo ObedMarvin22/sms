@@ -9,7 +9,7 @@
     use App\Support\Analytics\Figure;
     $largest = max(1, (float) collect($rows)->map(fn ($r) => array_sum($r['parts']))->max());
 @endphp
-<figure {{ $attributes->class(['viz']) }}>
+<figure {{ $attributes->class(['viz text-zinc-800 dark:text-zinc-200']) }}>
     <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
         @foreach ($keys as $key)
             <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm" style="background: var(--{{ $key['tone'] }})"></span>{{ $key['name'] }}</span>

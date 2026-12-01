@@ -10,7 +10,7 @@
     $top = $max ?? max(1, (float) collect($rows)->max('value'));
 @endphp
 {{-- Horizontal bars: one hue (the measure), status colour only where a row says so (tone). --}}
-<figure {{ $attributes->class(['viz']) }}>
+<figure {{ $attributes->class(['viz text-zinc-800 dark:text-zinc-200']) }}>
     <ul class="flex flex-col gap-2.5">
         @foreach ($rows as $row)
             @php($width = $row['value'] === null ? 0 : max(0, min(100, $row['value'] * 100 / $top)))

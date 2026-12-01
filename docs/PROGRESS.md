@@ -493,7 +493,7 @@ a one-page "Term at a glance" PDF.
 - [x] 1. Foundation: permission, per-school cache, chart components, term and class filters.
 - [x] 2. The overview on the dashboard: KPI cards with trends, attendance and fees by week,
       needs attention; designed loading, empty and error states.
-- [ ] 3. Attendance: weekly trend, class-by-week heat map, late arrivals, missing registers,
+- [x] 3. Attendance: weekly trend, class-by-week heat map, late arrivals, missing registers,
       persistent absence list.
 - [ ] 4. Fees: collected against billed through the term, by method and class, debtors by
       age, instalments on track.
