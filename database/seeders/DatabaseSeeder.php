@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         if (! app()->runningUnitTests()) {
             $this->call(DemoAssessmentSeeder::class);
             $this->call(DemoResultsSeeder::class); // results, remarks and published report cards
+            $this->call(DemoFeesSeeder::class); // the whole school billed, eight weeks of payments
         }
     }
 }
