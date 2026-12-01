@@ -440,7 +440,7 @@ documents removed after 12 months.
 
 - [x] 1. Open admissions: classes taking applications for an entry year, with dates, places,
       fee, documents and a note; new `admissions.manage` permission.
-- [ ] 2. The public application form on the school's address: child, parent, documents, SMS
+- [x] 2. The public application form on the school's address: child, parent, documents, SMS
       code, reference and tracking link.
 - [ ] 3. The application fee: Paystack to the school, or paid at the office; its own line in
       the collections report.
@@ -450,7 +450,7 @@ documents removed after 12 months.
 - [ ] 6. Admissions summary, demo applications, the 12-month clean-up, a browser check.
 
 Done when:
-- [ ] an application cannot be sent without the phone's SMS code (tested)
+- [x] an application cannot be sent without the phone's SMS code (tested)
 - [ ] an admitted applicant becomes a student with a guardian and an enrolment, once (tested)
 - [ ] application fees never reach a student's fee account (tested)
 - [ ] local suite green

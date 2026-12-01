@@ -2106,3 +2106,27 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   take applications for next September before that year is set up here. The year and stream
   are chosen when a child is admitted (step 5). Alternative: make schools create next year
   first. Rejected: it would block admissions on an unrelated set-up step.
+
+## 2026-12-01 — The public application form (Sprint 11, step 2)
+
+- **`/apply` on the school's own address** (Obed's choice C): no account. A light page with the
+  school's name, logo and colour (its own layout, not the staff app's), marked `noindex`.
+  Four numbered parts: which class (only open ones), the child, the parent, documents. An SHS
+  class also asks for the programme.
+- **Phone confirmed by SMS code** (choice B): a six-digit code, good for 10 minutes, five tries.
+  A confirmed number may send applications for the next hour. Limits: one code a minute and
+  five an hour per number, twenty codes and five applications an hour per visitor (IP). A
+  hidden field that only robots fill in refuses the form. Codes live in the cache, stored
+  hashed, not in the database. Each code costs the school one SMS of credit; with no credit
+  the parent is told to contact the office.
+- **Documents:** each one the class asks for must be attached (photo or PDF, up to 5 MB),
+  typed by its contents and stored on the private disk. If saving fails, the stored files are
+  removed again.
+- **Reference and tracking:** "GA-APP-2027-0001" (school prefix, entry year, a counter locked
+  per class). A 40-character tracking key goes in the parent's link (`/apply/GA-APP-…?key=…`);
+  only its hash is stored, it is compared in constant time, and a wrong key gives the same 404
+  as no application. The parent sees the link once on screen, and by email if they gave an
+  address (queued). No SMS with the link, to save credit.
+- **The fee** is recorded on the application as the class's fee when the parent applied, so a
+  later change of fee doesn't change what earlier applicants owe. Paying it is step 3.
+- MySQL's 64-character limit on index names struck again; the two long ones have short names.

@@ -22,7 +22,9 @@ use App\Http\Controllers\StudentImportTemplateController;
 use App\Http\Controllers\TimetablePdfController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
+use App\Livewire\Admissions\Apply as AdmissionApply;
 use App\Livewire\Admissions\Intakes as AdmissionIntakes;
+use App\Livewire\Admissions\Track as AdmissionTrack;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
 use App\Livewire\Announcements\Slips as PermissionSlipsScreen;
@@ -144,6 +146,11 @@ Route::domain('{school}.'.config('app.base_domain'))
 
         // Where Paystack sends a parent back after paying (public: parents may not be signed in).
         Route::get('pay/return', PaystackReturnController::class)->name('paystack.return');
+
+        // Online admissions (Sprint 11): applying needs no account; the tracking page needs the
+        // private key from the parent's link.
+        Route::livewire('apply', AdmissionApply::class)->name('admissions.apply');
+        Route::livewire('apply/{reference}', AdmissionTrack::class)->where('reference', '[A-Za-z0-9-]{5,30}')->name('admissions.track');
 
         // Signed, single-use link from SchoolInvitation (App\Support\Invitations\InvitationLink).
         Route::livewire('invitation/{user}/{fingerprint}', AcceptInvitation::class)
