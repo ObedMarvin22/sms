@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Actions\Timetable\TimetableAccess;
 use App\Enums\PermissionKey;
 use App\Exceptions\SchoolIsReadOnly;
 use App\Http\Middleware\EnforceSaasReadOnly;
@@ -114,6 +115,11 @@ class AppServiceProvider extends ServiceProvider
             || $user->can(PermissionKey::AttendanceEditLocked->value));
 
         // Marks: subject teachers (grades.enter) and heads (grades.approve).
+        // The timetable (Sprint 10): every active member of staff sees their own; staff who
+        // manage settings build it.
+        Gate::define('view-timetable', fn (User $user): bool => $user->can(PermissionKey::SettingsManage->value)
+            || TimetableAccess::staffFor($user) !== null);
+
         Gate::define('enter-grades', fn (User $user): bool => $user->can(PermissionKey::GradesEnter->value)
             || $user->can(PermissionKey::GradesApprove->value));
 

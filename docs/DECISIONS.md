@@ -2024,3 +2024,21 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   into breaks, and a class with lessons can't change school day.
 - Found by PHPStan while building: a computed property called `stream()` overrode Livewire's
   own `Component::stream()` method. It is named `currentStream` instead.
+
+## 2026-12-01 — Teachers' timetables and printing (Sprint 10, step 4)
+
+- **Timetable → Timetable** (new `view-timetable` gate: anyone with an active staff record, or
+  who manages settings), in three views:
+  - **My timetable:** a teacher's week as a list per day in time order, not a grid, because a
+    teacher's classes can follow different school days.
+  - **A class:** the class's week as a grid. Teachers can open only the classes they teach or
+    are class teacher of.
+  - **A teacher:** for staff who build the timetable.
+- **Teachers see only a published timetable.** Staff who build it see the draft too, marked
+  "draft: teachers and parents cannot see it yet".
+- **Dashboard:** "Your lessons today" with the lesson going on now and the next one, for any
+  teacher with lessons on the published timetable. It loads after the page, like the finance
+  summary.
+- **PDFs** (dompdf, landscape A4, one page each): a class's week, a teacher's week, and the
+  whole school (every class) for the staff room. The same rules decide who may print which; the
+  whole school is for staff who build the timetable.

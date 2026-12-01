@@ -26,6 +26,10 @@
             @endforelse
         </div>
 
+        @if (\App\Actions\Timetable\TimetableAccess::staffFor(auth()->user()))
+            <livewire:timetable.now-next />
+        @endif
+
         @can(\App\Enums\PermissionKey::FinanceView->value)
             <livewire:reports.finance-summary />
         @endcan

@@ -415,7 +415,7 @@ venue note per lesson; SHS elective blocks included; cover for absent teachers l
 - [x] 3. Timetable builder: a stream's week, clash checks (teacher double-booked refused; over
       target and overloaded day warned), periods still to place, SHS elective blocks, one
       timetable per term, copy last term's.
-- [ ] 4. My timetable for teachers, "now and next" on their dashboard, any class or teacher for
+- [x] 4. My timetable for teachers, "now and next" on their dashboard, any class or teacher for
       heads, PDFs per class, per teacher and the whole school.
 - [ ] 5. Publishing (draft until the head publishes; changes after that logged); the child's
       timetable in the parent app, SHS children seeing their own electives.
