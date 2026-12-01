@@ -64,6 +64,7 @@ use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Reports\Billing as ReportsBilling;
 use App\Livewire\Reports\Collections as ReportsCollections;
 use App\Livewire\Reports\Debtors as ReportsDebtors;
+use App\Livewire\Reports\Paystack as ReportsPaystack;
 use App\Livewire\Results\ClassResults as ResultsClassResults;
 use App\Livewire\Results\Remarks as ResultsRemarks;
 use App\Livewire\Results\ReportCards as ResultsReportCards;
@@ -203,6 +204,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('reports/collections', ReportsCollections::class)->name('reports.collections');
                 Route::livewire('reports/debtors', ReportsDebtors::class)->name('reports.debtors');
                 Route::livewire('reports/billing', ReportsBilling::class)->name('reports.billing');
+                Route::livewire('reports/paystack', ReportsPaystack::class)->name('reports.paystack');
                 Route::get('reports/{report}/export', ReportExportController::class)->whereAlpha('report')->name('reports.export');
             });
 

@@ -124,7 +124,7 @@ class Payments extends Component
      */
     public function attention(): Collection
     {
-        return PaystackTransaction::with('student')->where('status', PaystackTransactionStatus::Attention->value)->latest('id')->get();
+        return PaystackTransaction::with('student')->where('status', PaystackTransactionStatus::Attention->value)->whereNull('resolved_at')->latest('id')->get();
     }
 
     /**

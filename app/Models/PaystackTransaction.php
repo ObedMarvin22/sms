@@ -27,6 +27,9 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string $email
  * @property PaystackTransactionStatus $status
  * @property string|null $attention
+ * @property CarbonImmutable|null $resolved_at A bursar resolved the attention (ResolvePaystackAttention).
+ * @property int|null $resolved_by
+ * @property string|null $resolution
  * @property int|null $payment_id
  * @property int|null $initiated_by
  * @property array<string, mixed>|null $gateway_response
@@ -83,6 +86,7 @@ class PaystackTransaction extends Model
             'status' => PaystackTransactionStatus::class,
             'gateway_response' => 'array',
             'verified_at' => 'immutable_datetime',
+            'resolved_at' => 'immutable_datetime',
             'created_at' => 'immutable_datetime',
         ];
     }
