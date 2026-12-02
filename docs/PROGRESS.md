@@ -481,7 +481,7 @@ Done when:
 
 **STOP for review.**
 
-### Sprint 13 — analytics dashboards (started 2026-12-01, Obed's choice)
+### Sprint 13 — analytics dashboards (done 2026-12-02, Obed's choice)
 
 Choices (Obed, "Go" with the recommendations): whole-school figures for the proprietor,
 headteacher and administrator (`analytics.view`), fee figures only with `finance.view`, class
@@ -501,13 +501,13 @@ a one-page "Term at a glance" PDF.
       falling averages, per-teacher averages for heads.
 - [x] 6. Enrolment, admissions funnel, PTA turnout, the class teacher's panel, CSV and the
       "Term at a glance" PDF.
-- [ ] 7. Speed, tenancy and screenshot checks; full suite; summary.
+- [x] 7. Speed, tenancy and screenshot checks; full suite; summary.
 
 Done when:
-- [ ] fee figures reconcile to the collections and debtors reports, attendance to the registers (tested)
-- [ ] no figure includes another school (tested)
-- [ ] the overview loads in under 1 s for a 600-pupil school (tested)
-- [ ] local suite green
+- [x] fee figures reconcile to the collections and debtors reports, attendance to the registers (tested)
+- [x] no figure includes another school (tested)
+- [x] the overview loads in under 1 s for a 600-pupil school (tested)
+- [x] local suite green (1,817 passed, 2 skipped, 2026-12-02)
 
 **STOP for review.**
 
