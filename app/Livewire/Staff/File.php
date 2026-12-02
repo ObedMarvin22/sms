@@ -6,6 +6,7 @@ use App\Actions\Hr\LeaveBalances;
 use App\Actions\Hr\SaveStaffFile;
 use App\Actions\Hr\StaffDocuments;
 use App\Actions\Hr\StaffFileAccess;
+use App\Actions\Payroll\PayDetails;
 use App\Actions\Timetable\TimetableAccess;
 use App\Enums\PayMethod;
 use App\Enums\StaffDocumentKind;
@@ -15,6 +16,7 @@ use App\Models\LeaveType;
 use App\Models\Staff;
 use App\Models\StaffDocument;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -127,6 +129,18 @@ class File extends Component
         $this->editing = null;
         Flux::modal('staff-file')->close();
         Flux::toast(variant: 'success', text: __('Staff file saved.'));
+    }
+
+    /**
+     * This month's pay, for payroll staff and the person themself (Sprint 15); null for others.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function pay(): ?array
+    {
+        $staff = $this->staff();
+
+        return PayDetails::canSee($this->user(), $staff) ? PayDetails::for($staff, CarbonImmutable::today()->startOfMonth()) : null;
     }
 
     /**

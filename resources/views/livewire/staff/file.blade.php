@@ -99,6 +99,29 @@
                     @endforeach
                 </dl>
             </section>
+            @php $pay = $this->pay(); @endphp
+            @if ($pay !== null)
+                <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700/80 dark:bg-zinc-900 lg:col-span-2" data-test="salary">
+                    <div class="mb-3 flex items-center justify-between gap-3">
+                        <flux:heading class="flex items-center gap-2"><flux:icon.lock-closed variant="micro" class="text-zinc-400" />{{ __('Pay this month') }}</flux:heading>
+                        @can('view-payroll')<flux:link :href="route('payroll.pay', ['q' => $s->first_name])" wire:navigate class="text-sm">{{ __('Pay details') }}</flux:link>@endcan
+                    </div>
+                    @if ($pay['basic'] === 0)
+                        <flux:text size="sm">{{ __('No basic salary set yet.') }}</flux:text>
+                    @else
+                        @php $money = fn (int $p) => \App\Support\Analytics\Figure::format($p, 'money'); $e = $pay['estimate']; @endphp
+                        <dl class="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
+                            <div><dt class="text-xs text-zinc-500">{{ __('Basic') }}</dt><dd class="tabular-nums text-zinc-900 dark:text-zinc-100">{{ $money($pay['basic']) }}</dd></div>
+                            <div><dt class="text-xs text-zinc-500">{{ __('Allowances') }}</dt><dd class="tabular-nums text-zinc-900 dark:text-zinc-100">{{ $money((int) collect($pay['allowances'])->sum('amount')) }}</dd></div>
+                            @if ($e)
+                                <div><dt class="text-xs text-zinc-500">{{ __('SSNIT and PAYE') }}</dt><dd class="tabular-nums text-zinc-900 dark:text-zinc-100">{{ $money($e['ssnit'] + $e['paye']) }}</dd></div>
+                                <div><dt class="text-xs text-zinc-500">{{ __('Other deductions') }}</dt><dd class="tabular-nums text-zinc-900 dark:text-zinc-100">{{ $money($e['deductions']) }}</dd></div>
+                                <div><dt class="text-xs text-zinc-500">{{ __('Take-home (est.)') }}</dt><dd class="font-medium tabular-nums text-zinc-900 dark:text-zinc-100">{{ $money($e['net']) }}</dd></div>
+                            @endif
+                        </dl>
+                    @endif
+                </section>
+            @endif
             @php $balances = $this->balances(); @endphp
             <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700/80 dark:bg-zinc-900 lg:col-span-2" data-test="leave">
                 <div class="mb-3 flex items-center justify-between gap-3">
