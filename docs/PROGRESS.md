@@ -536,7 +536,7 @@ Done when:
 
 **STOP for review.**
 
-### Sprint 15 — payroll (started 2026-12-02, Obed's choice)
+### Sprint 15 — payroll (done 2026-12-02, Obed's choice)
 
 Choices (Obed, "Go" with the recommendations and the rates as listed): `payroll.manage` for the
 bursar and proprietor, `payroll.approve` for the proprietor (both sensitive; nobody approves a
@@ -552,14 +552,14 @@ for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 S
 - [x] 4. Payslips and My payslips.
 - [x] 5. Payment lists, SSNIT and GRA files, deadline reminders.
 - [x] 6. Corrections and payroll analytics.
-- [ ] 7. Demo payroll; full suite; summary.
+- [x] 7. Demo payroll; full suite; summary.
 
 Done when:
 - [x] PAYE and SSNIT match worked examples to the pesewa, including band edges and the SSNIT limits (tested)
 - [x] an approved or paid month never changes (tested)
-- [ ] salaries are seen only by payroll staff and the person themself (tested)
-- [ ] every change to pay details, runs and corrections is in the activity log
-- [ ] local suite green
+- [x] salaries are seen only by payroll staff and the person themself (tested)
+- [x] every change to pay details, runs and corrections is in the activity log
+- [x] local suite green (1,919 passed, 2 skipped, 2026-12-02)
 
 **STOP for review.**
 
