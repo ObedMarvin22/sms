@@ -497,7 +497,7 @@ a one-page "Term at a glance" PDF.
       persistent absence list.
 - [x] 4. Fees: collected against billed through the term, by method and class, debtors by
       age, instalments on track.
-- [ ] 5. Results: averages and pass rates by class and subject, grade spread, term on term,
+- [x] 5. Results: averages and pass rates by class and subject, grade spread, term on term,
       falling averages, per-teacher averages for heads.
 - [ ] 6. Enrolment, admissions funnel, PTA turnout, the class teacher's panel, CSV and the
       "Term at a glance" PDF.

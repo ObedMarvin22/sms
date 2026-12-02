@@ -55,6 +55,7 @@ final class StaffNavigation
             // Sprint 9: finance reports.
             new NavItem('Attendance', 'chart-bar', 'analytics.attendance', PermissionKey::AnalyticsView, 'Analytics'),
             new NavItem('Fees', 'banknotes', 'analytics.fees', 'view-fee-analytics', 'Analytics'),
+            new NavItem('Results', 'trophy', 'analytics.results', PermissionKey::AnalyticsView, 'Analytics'),
             new NavItem('Collections', 'banknotes', 'reports.collections', PermissionKey::FinanceView, 'Reports'),
             new NavItem('Debtors', 'exclamation-circle', 'reports.debtors', PermissionKey::FinanceView, 'Reports'),
             new NavItem('Term billing', 'chart-pie', 'reports.billing', PermissionKey::FinanceView, 'Reports'),

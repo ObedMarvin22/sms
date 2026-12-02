@@ -2369,3 +2369,18 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Collected through the term:** cumulative money in by week against a flat "billed this
   term" line, one money axis. Money in includes old balances paid, so it can pass the line.
 
+## 2026-12-02 — Results analytics (Sprint 13, step 5)
+
+- **Analytics → Results** works from the compiled term results (each pupil's total out of 100
+  per subject, as on the report card), so it shows nothing until a class's results are compiled.
+- **A pass is 50 or more.** The system had no pass mark: grade scales differ by level (A–F,
+  1–9), so a score line is the one measure that compares across levels. Said on the page; easy
+  to make a school setting later if a school asks.
+- **Score bands** (80+, 70–79, 60–69, 50–59, below 50) rather than grades, for the same reason.
+- **Last term** is the term before this one (the previous term this year, else the last of the
+  year before). Pupils whose average across their subjects fell by 10 points or more are listed,
+  biggest fall first.
+- **By teacher** (choice D): the results of the subject and class pairs each teacher was given
+  this year (teaching assignments), on the same page heads see, marked "For internal use".
+  Teachers cannot open the page.
+

@@ -31,6 +31,7 @@ use App\Livewire\Admissions\Intakes as AdmissionIntakes;
 use App\Livewire\Admissions\Track as AdmissionTrack;
 use App\Livewire\Analytics\Attendance as AnalyticsAttendance;
 use App\Livewire\Analytics\Fees as AnalyticsFees;
+use App\Livewire\Analytics\Results as AnalyticsResults;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
 use App\Livewire\Announcements\Slips as PermissionSlipsScreen;
@@ -259,6 +260,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             // need finance.view (checked on the page).
             Route::middleware(['can:'.PermissionKey::AnalyticsView->value, 'school.ready'])->group(function () {
                 Route::livewire('analytics/attendance', AnalyticsAttendance::class)->name('analytics.attendance');
+                Route::livewire('analytics/results', AnalyticsResults::class)->name('analytics.results');
                 Route::livewire('analytics/fees', AnalyticsFees::class)->middleware('can:view-fee-analytics')->name('analytics.fees');
             });
 
