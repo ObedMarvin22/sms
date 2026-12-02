@@ -524,7 +524,7 @@ staff (permanent, contract, part-time, national service, volunteer). Sprint 15 i
 - [x] 2. Documents and expiry reminders.
 - [x] 3. Leave types and balances.
 - [x] 4. Asking for and approving leave; who is away.
-- [ ] 5. Staff sign-in and today's board.
+- [x] 5. Staff sign-in and today's board.
 - [ ] 6. HR overview and staff list download.
 - [ ] 7. Demo staff files, leave and sign-ins; full suite; summary.
 

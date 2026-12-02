@@ -76,6 +76,7 @@ use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Hr\Leave as HrLeave;
 use App\Livewire\Hr\LeaveTypes as HrLeaveTypes;
 use App\Livewire\Hr\MyLeave as HrMyLeave;
+use App\Livewire\Hr\StaffToday as HrStaffToday;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
@@ -191,6 +192,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             });
             Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
                 Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');
+                Route::livewire('hr/staff-today', HrStaffToday::class)->name('hr.staff-today');
             });
 
             // Online admissions (Sprint 11).

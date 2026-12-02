@@ -2485,3 +2485,16 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   to the person. Queued emails name the school in their links, since a queued job has no
   request to take it from. Every request, decision and cancellation is logged.
 
+## 2026-12-02 — Staff sign-in (Sprint 14, step 5)
+
+- **"I'm here" on the dashboard** (choice D): each member of staff signs in once a day and signs
+  out when leaving. After the school's late time (07:30 by default, a school setting HR staff
+  change on the board) they are marked late; "late" is fixed when they sign in.
+- **HR → Staff today** (`leave.approve` or `hr.manage`): counts and a list of everyone working
+  here, in, late, on approved leave or not in (yet), for today or an earlier day, with a filter
+  and search. HR staff record a sign-in for someone (forgot, or signed the book at the gate)
+  with a reason; logged, and shown as "recorded by HR".
+- No location or device checks: a sign-in is the person's own word, like the paper book it
+  replaces. A check against the school's location would need the phone's GPS and is easy to
+  add later if a school asks.
+

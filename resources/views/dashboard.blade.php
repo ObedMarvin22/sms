@@ -26,6 +26,8 @@
         </div>
 
         @if (\App\Actions\Timetable\TimetableAccess::staffFor(auth()->user()))
+            {{-- Staff sign in when they arrive (Sprint 14). --}}
+            <livewire:hr.sign-in />
             <livewire:timetable.now-next />
         @endif
 
