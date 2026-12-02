@@ -2522,3 +2522,21 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   screen, so the staff file routes need `view-staff-files` (an active staff record, or
   `staff.manage` or `hr.manage`); which file and which parts are still checked on the page.
 
+## 2026-12-02 — Payroll rates and the calculator (Sprint 15, step 1)
+
+- **Rates are a platform table** (`payroll_rates`), the same for every school, changed only by
+  Orange Tree staff who manage billing, in the console (Payroll rates). Each set applies from the
+  first of a month until the next; a month is paid with the set in force then. A set already in
+  force cannot be changed: a budget change is a new set. Seeded with the GRA monthly bands from
+  1 September 2026 and SSNIT's 2026 limits.
+- **Calculator:** SSNIT on basic salary held between the lowest and highest insurable earnings
+  (GH₵587.79 and GH₵69,000); employee 5.5%, employer 13%; 13.5% to Tier 1 and the rest to Tier 2,
+  so the tiers always add up. Chargeable income is taxable pay less the employee's SSNIT. PAYE is
+  kept exact across bands (pesewas × basis points) and rounded once, half up. Tested at every
+  band edge, both SSNIT limits and with worked examples.
+- **To check:** SSNIT's 2026 notice gives the lowest contribution as GH₵79.40, which is 13.5% of
+  about GH₵588.15; another source gives the lowest insurable earnings as GH₵587.79 (GH₵79.35). We
+  use GH₵587.79 as agreed; if SSNIT's figure is the one to use, Orange Tree changes it in the
+  console from the next month.
+- Staff who pay no SSNIT (national service, volunteers) pay PAYE on what the school pays them.
+

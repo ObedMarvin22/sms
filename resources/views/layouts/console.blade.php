@@ -18,6 +18,9 @@
                 <flux:navbar.item icon="tag" :href="route('console.plans')" :current="request()->routeIs('console.plans')" wire:navigate>
                     {{ __('Plans') }}
                 </flux:navbar.item>
+                <flux:navbar.item icon="calculator" :href="route('console.payroll-rates')" :current="request()->routeIs('console.payroll-rates')" wire:navigate>
+                    {{ __('Payroll rates') }}
+                </flux:navbar.item>
             </flux:navbar>
 
             <flux:spacer />

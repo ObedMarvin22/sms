@@ -57,6 +57,7 @@ use App\Livewire\Classes\Index as ClassesIndex;
 use App\Livewire\Classes\Subjects as ClassSubjects;
 use App\Livewire\Console\Invoices as ConsoleInvoices;
 use App\Livewire\Console\Login as ConsoleLogin;
+use App\Livewire\Console\PayrollRates as ConsolePayrollRates;
 use App\Livewire\Console\Plans as ConsolePlans;
 use App\Livewire\Console\Schools\Billing as ConsoleSchoolBilling;
 use App\Livewire\Console\Schools\Create as ConsoleSchoolsCreate;
@@ -131,6 +132,7 @@ Route::domain('admin.'.config('app.base_domain'))
             // Orange Tree's billing of schools: view-billing to look, manage-billing to change.
             Route::livewire('schools/{school}/billing', ConsoleSchoolBilling::class)->name('schools.billing');
             Route::livewire('plans', ConsolePlans::class)->name('plans');
+            Route::livewire('payroll-rates', ConsolePayrollRates::class)->name('payroll-rates');
             Route::livewire('invoices', ConsoleInvoices::class)->name('invoices');
             Route::get('invoices/{invoice}/pdf', SaasInvoicePdfController::class)->name('invoices.pdf');
 
