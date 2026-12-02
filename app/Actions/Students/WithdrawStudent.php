@@ -2,6 +2,7 @@
 
 namespace App\Actions\Students;
 
+use App\Actions\Transport\TransportRules;
 use App\Enums\EnrolmentStatus;
 use App\Enums\StudentStatus;
 use App\Models\Student;
@@ -36,6 +37,7 @@ class WithdrawStudent
 
             Enrolments::end($current, $enrolmentStatus, $date, $reason);
             $student->forceFill(['status' => $leaving])->save();
+            TransportRules::endRides($student, $date);
 
             return $student;
         });

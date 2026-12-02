@@ -44,7 +44,7 @@ class SaveTransport
             throw ValidationException::withMessages(['seats' => 'Give the number of seats for pupils, 1 to 120.']);
         }
         if ($bus !== null && $seats < ($riders = TransportRules::busRiders($bus))) {
-            throw ValidationException::withMessages(['seats' => "{$riders} pupils already ride this bus. Move some first."]);
+            throw ValidationException::withMessages(['seats' => "{$riders} pupils ride one trip of this bus. Move some first."]);
         }
         $bus ??= new Bus;
         $bus->fill(['name' => $name, 'registration' => $reg, 'seats' => $seats, 'active' => (bool) ($data['active'] ?? true)])->save();
@@ -107,8 +107,9 @@ class SaveTransport
             $route ??= new BusRoute;
             $route->fill(['name' => $name, 'bus_id' => $busId, 'driver_staff_id' => $id('driver_staff_id'), 'attendant_staff_id' => $id('attendant_staff_id'),
                 'fee_item_id' => $feeItemId, 'active' => (bool) ($data['active'] ?? true)])->save();
-            if ($busId !== null && TransportRules::busRiders($route->bus) > (int) $route->bus?->seats) {
-                throw ValidationException::withMessages(['bus_id' => "That bus has {$route->bus?->seats} seats; more pupils ride the routes it serves."]);
+            $bus = $busId === null ? null : Bus::find($busId);
+            if ($bus !== null && TransportRules::busRiders($bus) > $bus->seats) {
+                throw ValidationException::withMessages(['bus_id' => "That bus has {$bus->seats} seats; more pupils ride one of its routes."]);
             }
 
             $kept = array_values(array_filter(array_column($stops, 'id')));

@@ -2,6 +2,7 @@
 
 namespace App\Actions\Students;
 
+use App\Actions\Transport\TransportRules;
 use App\Enums\EnrolmentStatus;
 use App\Enums\StudentStatus;
 use App\Models\AcademicYear;
@@ -81,6 +82,7 @@ class PromoteStudents
     {
         Enrolments::end($current, EnrolmentStatus::Graduated, $current->academicYear->ends_on);
         $student->forceFill(['status' => StudentStatus::Graduated])->save();
+        TransportRules::endRides($student, $current->academicYear->ends_on);
     }
 
     /**

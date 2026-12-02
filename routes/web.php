@@ -115,6 +115,7 @@ use App\Livewire\Timetable\BellSchedules;
 use App\Livewire\Timetable\Builder as TimetableBuilder;
 use App\Livewire\Timetable\PeriodTargets;
 use App\Livewire\Timetable\View as TimetableView;
+use App\Livewire\Transport\Riders as TransportRiders;
 use App\Livewire\Transport\Routes as TransportRoutes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -210,6 +211,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             // Transport (Sprint 16).
             Route::middleware(['can:'.PermissionKey::TransportManage->value, 'school.ready'])->group(function () {
                 Route::livewire('transport/routes', TransportRoutes::class)->name('transport.routes');
+                Route::livewire('transport/riders', TransportRiders::class)->name('transport.riders');
             });
             Route::middleware(['can:view-payroll', 'school.ready'])->group(function () {
                 Route::livewire('payroll/pay', PayrollPayDetails::class)->name('payroll.pay');
