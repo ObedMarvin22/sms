@@ -10,6 +10,7 @@ use App\Http\Controllers\HomeworkFileController;
 use App\Http\Controllers\MeetingDayPdfController;
 use App\Http\Controllers\ParentAppController;
 use App\Http\Controllers\PaymentProofController;
+use App\Http\Controllers\PayslipPdfController;
 use App\Http\Controllers\PaystackReturnController;
 use App\Http\Controllers\PaystackWebhookController;
 use App\Http\Controllers\PickupPhotoController;
@@ -84,6 +85,7 @@ use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
 use App\Livewire\Meetings\MyTimes as MeetingsMyTimes;
+use App\Livewire\Payroll\MyPayslips as PayrollMyPayslips;
 use App\Livewire\Payroll\PayDetailsPage as PayrollPayDetails;
 use App\Livewire\Payroll\Runs as PayrollRuns;
 use App\Livewire\Payroll\RunShow as PayrollRunShow;
@@ -198,10 +200,16 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('hr/leave-types', HrLeaveTypes::class)->name('hr.leave-types');
                 Route::get('hr/staff.xlsx', StaffListController::class)->name('hr.staff-list');
             });
+            // Payslips (Sprint 15): a person's own once approved, or payroll staff; checked in the controller.
+            Route::middleware(['can:view-payslips', 'school.ready'])->group(function () {
+                Route::livewire('my-payslips', PayrollMyPayslips::class)->name('payroll.mine');
+                Route::get('payslips/{payslip}.pdf', [PayslipPdfController::class, 'one'])->whereNumber('payslip')->name('payroll.payslip');
+            });
             Route::middleware(['can:view-payroll', 'school.ready'])->group(function () {
                 Route::livewire('payroll/pay', PayrollPayDetails::class)->name('payroll.pay');
                 Route::livewire('payroll', PayrollRuns::class)->name('payroll.runs');
                 Route::livewire('payroll/{run}', PayrollRunShow::class)->whereNumber('run')->name('payroll.run');
+                Route::get('payroll/{run}/payslips.pdf', [PayslipPdfController::class, 'all'])->whereNumber('run')->name('payroll.payslips');
             });
             Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
                 Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');
