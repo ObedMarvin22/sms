@@ -32,39 +32,39 @@ beforeEach(function () {
     [$this->last, $this->now] = Term::orderBy('starts_on')->take(2)->get()->all();
 });
 
-function result(Term $term, $student, $stream, string $subject, float $total): void
+function analyticsResult(Term $term, $student, $stream, string $subject, float $total): void
 {
     TermResult::create(['term_id' => $term->id, 'stream_id' => $stream->id, 'subject_id' => Subject::where('name', $subject)->sole()->id,
         'student_id' => $student->id, 'total' => number_format($total, 2, '.', ''), 'parts' => []]);
 }
 
-function seedResults(): void
+function analyticsSeedResults(): void
 {
     $t = test();
     // This term: Ama 82 / 64, Kofi 45 / 51, Esi 70 / 38.
-    result($t->now, $t->ama, $t->p4, 'Mathematics', 82);
-    result($t->now, $t->ama, $t->p4, 'English Language', 64);
-    result($t->now, $t->kofi, $t->p4, 'Mathematics', 45);
-    result($t->now, $t->kofi, $t->p4, 'English Language', 51);
-    result($t->now, $t->esi, $t->p6, 'Mathematics', 70);
-    result($t->now, $t->esi, $t->p6, 'English Language', 38);
+    analyticsResult($t->now, $t->ama, $t->p4, 'Mathematics', 82);
+    analyticsResult($t->now, $t->ama, $t->p4, 'English Language', 64);
+    analyticsResult($t->now, $t->kofi, $t->p4, 'Mathematics', 45);
+    analyticsResult($t->now, $t->kofi, $t->p4, 'English Language', 51);
+    analyticsResult($t->now, $t->esi, $t->p6, 'Mathematics', 70);
+    analyticsResult($t->now, $t->esi, $t->p6, 'English Language', 38);
     // Last term: Ama 70 / 60, Kofi 66 / 64 (his average falls 17), Esi 60 / 50.
-    result($t->last, $t->ama, $t->p4, 'Mathematics', 70);
-    result($t->last, $t->ama, $t->p4, 'English Language', 60);
-    result($t->last, $t->kofi, $t->p4, 'Mathematics', 66);
-    result($t->last, $t->kofi, $t->p4, 'English Language', 64);
-    result($t->last, $t->esi, $t->p6, 'Mathematics', 60);
-    result($t->last, $t->esi, $t->p6, 'English Language', 50);
+    analyticsResult($t->last, $t->ama, $t->p4, 'Mathematics', 70);
+    analyticsResult($t->last, $t->ama, $t->p4, 'English Language', 60);
+    analyticsResult($t->last, $t->kofi, $t->p4, 'Mathematics', 66);
+    analyticsResult($t->last, $t->kofi, $t->p4, 'English Language', 64);
+    analyticsResult($t->last, $t->esi, $t->p6, 'Mathematics', 60);
+    analyticsResult($t->last, $t->esi, $t->p6, 'English Language', 50);
 }
 
-function figures(?int $classId = null): array
+function analyticsResultFigures(?int $classId = null): array
 {
     return app(ResultFigures::class)->handle(test()->now, $classId);
 }
 
 it('gives the average, pass rate and pupils, against last term', function () {
-    seedResults();
-    $f = figures();
+    analyticsSeedResults();
+    $f = analyticsResultFigures();
 
     expect($f['count'])->toBe(6)
         ->and($f['average'])->toBe(58.3) // 350 / 6
@@ -74,8 +74,8 @@ it('gives the average, pass rate and pupils, against last term', function () {
 });
 
 it('breaks results down by class and by subject, strongest subject first, with score bands', function () {
-    seedResults();
-    $f = figures();
+    analyticsSeedResults();
+    $f = analyticsResultFigures();
 
     expect(array_map(fn ($c) => [$c['label'], $c['average'], $c['pass'], $c['before']], $f['classes']))->toBe([
         ['Primary 4', 60.5, 75.0, 65.0],
@@ -87,16 +87,16 @@ it('breaks results down by class and by subject, strongest subject first, with s
 });
 
 it('lists pupils whose average fell by ten points or more', function () {
-    seedResults();
+    analyticsSeedResults();
 
-    expect(figures()['falling'])->toBe([
+    expect(analyticsResultFigures()['falling'])->toBe([
         ['student_id' => $this->kofi->id, 'name' => 'Kofi Owusu', 'stream' => $this->p4->full_name, 'before' => 65.0, 'now' => 48.0, 'change' => -17.0],
     ]);
 });
 
 it('gives each teacher the results of what they taught', function () {
-    seedResults();
-    $teachers = collect(figures()['teachers'])->keyBy('name');
+    analyticsSeedResults();
+    $teachers = collect(analyticsResultFigures()['teachers'])->keyBy('name');
 
     expect($teachers['Kojo Addo'])->toMatchArray(['average' => 63.5, 'pass' => 50.0, 'count' => 2, 'teaches' => 'Mathematics'])
         ->and($teachers['Abena Asante'])->toMatchArray(['average' => 57.5, 'count' => 2])
@@ -104,14 +104,14 @@ it('gives each teacher the results of what they taught', function () {
 });
 
 it('narrows to one class', function () {
-    seedResults();
+    analyticsSeedResults();
 
-    expect(figures($this->p6->school_class_id))->toMatchArray(['count' => 2, 'average' => 54.0, 'pupils' => 1]);
+    expect(analyticsResultFigures($this->p6->school_class_id))->toMatchArray(['count' => 2, 'average' => 54.0, 'pupils' => 1]);
 });
 
 describe('the page', function () {
     it('shows heads the figures, teacher results marked for internal use', function () {
-        seedResults();
+        analyticsSeedResults();
 
         Livewire::actingAs($this->head)->withQueryParams(['term' => $this->now->id])->test(Results::class)
             ->assertSee('Average score')->assertSee('58.3')->assertSee('By subject')->assertSee('How results spread')

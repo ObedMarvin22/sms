@@ -34,14 +34,14 @@ beforeEach(function () {
     $this->term = Term::current()->sole();
 });
 
-function pastRegister(array $statuses, string $date): void
+function analyticsPastRegister(array $statuses, string $date): void
 {
     register(test()->head, test()->stream, $statuses, $date, 'Entered from the paper register');
 }
 
 it('agrees with the registers, mark for mark', function () {
-    pastRegister([$this->kofi->id => 'absent'], '2026-10-26');
-    pastRegister([$this->kofi->id => 'absent', $this->esi->id => 'late'], '2026-10-27');
+    analyticsPastRegister([$this->kofi->id => 'absent'], '2026-10-26');
+    analyticsPastRegister([$this->kofi->id => 'absent', $this->esi->id => 'late'], '2026-10-27');
 
     $totals = app(AttendanceFigures::class)->totals($this->term->starts_on, CarbonImmutable::today());
     $inRegisters = AttendanceRecord::whereIn('status', ['present', 'late'])->count();
@@ -52,7 +52,7 @@ it('agrees with the registers, mark for mark', function () {
 
 it('counts school days without a register, skipping weekends and closures, up to yesterday', function () {
     app(SaveCalendarEvent::class)->handle($this->head, ['title' => 'Staff training', 'kind' => 'closure', 'starts_on' => '2026-10-23']);
-    pastRegister([], '2026-10-26');
+    analyticsPastRegister([], '2026-10-26');
 
     $f = app(AttendanceFigures::class);
     $days = $f->schoolDays(CarbonImmutable::parse('2026-10-19'), CarbonImmutable::parse('2026-10-27'));
@@ -65,8 +65,8 @@ it('counts school days without a register, skipping weekends and closures, up to
 });
 
 it('gives each class its week by week rate, blank where no register', function () {
-    pastRegister([$this->kofi->id => 'absent'], '2026-10-26');
-    pastRegister([], '2026-10-14');
+    analyticsPastRegister([$this->kofi->id => 'absent'], '2026-10-26');
+    analyticsPastRegister([], '2026-10-14');
 
     $row = app(AttendanceFigures::class)->byStream($this->term)[0];
 
@@ -78,8 +78,8 @@ it('gives each class its week by week rate, blank where no register', function (
 });
 
 it('lists pupils by their attendance, with absences, lates and excused days', function () {
-    pastRegister([$this->kofi->id => 'absent'], '2026-10-26');
-    pastRegister([$this->kofi->id => 'excused', $this->esi->id => 'late'], '2026-10-27');
+    analyticsPastRegister([$this->kofi->id => 'absent'], '2026-10-26');
+    analyticsPastRegister([$this->kofi->id => 'excused', $this->esi->id => 'late'], '2026-10-27');
 
     $kofi = collect(app(AttendanceFigures::class)->byPupil($this->term))->firstWhere('student_id', $this->kofi->id);
 
@@ -88,8 +88,8 @@ it('lists pupils by their attendance, with absences, lates and excused days', fu
 
 describe('the page', function () {
     beforeEach(function () {
-        pastRegister([$this->kofi->id => 'absent'], '2026-10-26');
-        pastRegister([$this->kofi->id => 'absent', $this->esi->id => 'absent'], '2026-10-27');
+        analyticsPastRegister([$this->kofi->id => 'absent'], '2026-10-26');
+        analyticsPastRegister([$this->kofi->id => 'absent', $this->esi->id => 'absent'], '2026-10-27');
     });
 
     it('flags pupils below the line, and can show everyone, search and sort', function () {
@@ -105,7 +105,7 @@ describe('the page', function () {
         foreach (range(1, 16) as $i) {
             feeStudent("Pupil{$i}");
         }
-        pastRegister([], '2026-10-23');
+        analyticsPastRegister([], '2026-10-23');
 
         Livewire::actingAs($this->head)->test(Attendance::class)->set('everyone', true)
             ->assertSee('1–15 of 19')->call('goTo', 2)->assertSee('16–19 of 19');

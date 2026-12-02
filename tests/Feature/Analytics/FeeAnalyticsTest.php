@@ -40,13 +40,13 @@ beforeEach(function () {
     $this->term = Term::current()->sole();
 });
 
-function fees(?int $classId = null): array
+function analyticsFees(?int $classId = null): array
 {
     return app(FeeFigures::class)->handle(test()->term, $classId);
 }
 
 it('agrees with Term billing, Collections and Debtors to the pesewa', function () {
-    $f = fees();
+    $f = analyticsFees();
     $billing = app(BillingSummaryReport::class)->handle($this->term)['totals'];
     $collections = app(CollectionsReport::class)->handle('2026-09-08', '2026-10-28');
     $debtors = app(DebtorsReport::class)->handle();
@@ -88,11 +88,11 @@ it('counts families on a plan who are up to date or behind', function () {
     }
     reportPay($this->bursar, $onPlan, '550.00');
 
-    expect(fees()['plans'])->toBe(['on_track' => 1, 'behind' => 1]);
+    expect(analyticsFees()['plans'])->toBe(['on_track' => 1, 'behind' => 1]);
 });
 
 it('narrows to one class', function () {
-    $f = fees($this->p1->id);
+    $f = analyticsFees($this->p1->id);
 
     expect($f['billed'])->toBe(330000)->and($f['classes'])->toHaveCount(1)->and($f['classes'][0]['class'])->toBe('Primary 1');
 });
