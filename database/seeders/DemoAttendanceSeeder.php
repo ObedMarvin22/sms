@@ -61,7 +61,7 @@ class DemoAttendanceSeeder extends Seeder
 
         $records = 0;
         foreach ($streams as $stream) {
-            $takenBy = $teachers->get($stream->id)?->staff?->user_id ?? $admin->id;
+            $takenBy = $teachers->get($stream->id)->staff->user_id ?? $admin->id;
             foreach ($days as $day) {
                 if (isset($taken["{$stream->id}:{$day}"]) || ($stream->id === $forgetful && crc32("missed-{$day}") % 9 === 0)) {
                     continue;
