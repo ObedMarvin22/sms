@@ -19,6 +19,7 @@ use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\SaasInvoicePdfController;
 use App\Http\Controllers\SchoolDocumentFileController;
 use App\Http\Controllers\SchoolLogoController;
+use App\Http\Controllers\StaffDocumentController;
 use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
@@ -180,6 +181,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware('school.ready')->group(function () {
                 Route::livewire('my-staff-file', StaffFile::class)->name('staff.mine');
                 Route::livewire('staff/{staff}/file', StaffFile::class)->whereNumber('staff')->name('staff.file');
+                Route::get('staff/{staff}/documents/{document}', StaffDocumentController::class)->whereNumber(['staff', 'document'])->name('staff.document');
             });
 
             // Online admissions (Sprint 11).

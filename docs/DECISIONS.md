@@ -2436,3 +2436,17 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Kinds of staff** (choice F) and **how they are paid** (bank, mobile money, cash) are enums;
   `StaffKind::paysSsnit()` is ready for payroll.
 
+## 2026-12-02 — Staff documents and staff dates (Sprint 14, step 2)
+
+- **Documents** (contract, certificate, teaching licence, ID, other) are PDFs or photos up to 5 MB
+  on the private disk, checked by their bytes (the same PrivateFile as chat and homework). Opened
+  only by HR staff and the person themself, like private details. Adding and removing are
+  logged; a removed document's file is deleted and its row soft-deleted.
+- **Staff dates reminder** (`hr:reminders`, 07:30 daily): contracts, probations and document
+  expiries in the next 30 days (or missed in the last 7) for people still working here, in one
+  email to everyone who manages HR. Each date is reminded once; a renewed date is reminded
+  afresh.
+- **Email, not in-app:** staff screens have no notification bell, so the reminder is an email,
+  and the same dates will show on the HR overview and the dashboard (step 6). The plan said "in
+  the app and by email".
+

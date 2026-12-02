@@ -521,7 +521,7 @@ themselves with a school late time; staff documents with expiry reminders 30 day
 staff (permanent, contract, part-time, national service, volunteer). Sprint 15 is payroll.
 
 - [x] 1. The staff file: employment, private details (encrypted), how they are paid; My staff file.
-- [ ] 2. Documents and expiry reminders.
+- [x] 2. Documents and expiry reminders.
 - [ ] 3. Leave types and balances.
 - [ ] 4. Asking for and approving leave; who is away.
 - [ ] 5. Staff sign-in and today's board.

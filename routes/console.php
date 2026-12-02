@@ -58,6 +58,11 @@ Schedule::command('fees:due-reminders')
     ->dailyAt('07:00')
     ->withoutOverlapping();
 
+// Staff dates coming up (SendHrReminders): contracts, probations and documents, every morning.
+Schedule::command('hr:reminders')
+    ->dailyAt('07:30')
+    ->withoutOverlapping();
+
 // PTA meeting notices (SendMeetingNotices): booking open, the evening before, an hour before.
 Schedule::command('meetings:notices')
     ->everyFifteenMinutes()
