@@ -153,6 +153,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-applications', fn (User $user): bool => $user->can(PermissionKey::AdmissionsManage->value)
             || $user->can(PermissionKey::PaymentsRecord->value));
 
+        // Staff leave (Sprint 14): those who decide it and those who manage HR.
+        Gate::define('manage-leave', fn (User $user): bool => $user->can(PermissionKey::LeaveApprove->value)
+            || $user->can(PermissionKey::HrManage->value));
+
         // Fee analytics (Sprint 13): whole-school figures and money, so both permissions.
         Gate::define('view-fee-analytics', fn (User $user): bool => $user->can(PermissionKey::AnalyticsView->value)
             && $user->can(PermissionKey::FinanceView->value));

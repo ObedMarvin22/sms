@@ -73,7 +73,9 @@ use App\Livewire\Grading\Scales as GradingScales;
 use App\Livewire\Guardians\ChangeRequests as GuardianChangeRequests;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
+use App\Livewire\Hr\Leave as HrLeave;
 use App\Livewire\Hr\LeaveTypes as HrLeaveTypes;
+use App\Livewire\Hr\MyLeave as HrMyLeave;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
@@ -187,6 +189,9 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:'.PermissionKey::HrManage->value, 'school.ready'])->group(function () {
                 Route::livewire('hr/leave-types', HrLeaveTypes::class)->name('hr.leave-types');
             });
+            Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
+                Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');
+            });
 
             // Online admissions (Sprint 11).
             Route::middleware(['can:'.PermissionKey::AdmissionsManage->value, 'school.ready'])->group(function () {
@@ -205,6 +210,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:view-timetable', 'school.ready'])->group(function () {
                 Route::livewire('timetable', TimetableView::class)->name('timetable.view');
                 Route::livewire('pta-meetings/mine', MeetingsMyTimes::class)->name('meetings.mine');
+                Route::livewire('my-leave', HrMyLeave::class)->name('leave.mine');
                 Route::livewire('pta-meetings/{meeting}/day', MeetingsDay::class)->whereNumber('meeting')->name('meetings.day');
                 Route::get('pta-meetings/{meeting}/day.pdf', MeetingDayPdfController::class)->whereNumber('meeting')->name('meetings.day.pdf');
                 Route::get('timetable/class/{stream}.pdf', [TimetablePdfController::class, 'stream'])->whereNumber('stream')->name('timetable.pdf.class');
