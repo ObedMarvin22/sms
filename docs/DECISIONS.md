@@ -2468,3 +2468,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - The leave requests table came in this step, since balances count it; asking and approving is
   step 4.
 
+## 2026-12-02 — Asking for and approving leave (Sprint 14, step 4)
+
+- **HR → My leave** (every member of staff): what is left of each kind, asking for leave with
+  the days worked out as dates are chosen, and their requests, which they can cancel while
+  waiting or until approved leave starts.
+- **HR → Leave** (`leave.approve` or `hr.manage`): requests waiting (approve, or decline with a
+  reason the person sees), who is away day by day for the next four weeks, and all leave with
+  search, status filter and pages. HR staff record leave for someone (asked on paper, or sick
+  leave already taken); it still needs a decision.
+- **Rules:** a balance never goes below zero (a request for more than is left is refused, and a
+  waiting request already counts, so approving cannot overdraw); no overlapping leave; nobody
+  decides their own leave; staff can ask for up to 14 days back (sick leave is often asked for
+  afterwards), older leave is recorded by HR; leave stays within one academic year.
+- **Emails:** a request to everyone who approves leave (not the person themself); the decision
+  to the person. Queued emails name the school in their links, since a queued job has no
+  request to take it from. Every request, decision and cancellation is logged.
+
