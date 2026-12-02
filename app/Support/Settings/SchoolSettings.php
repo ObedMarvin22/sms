@@ -40,6 +40,8 @@ final class SchoolSettings
         'pickup_substitute_cutoff' => '13:00',
         // Dashboards flag a pupil whose attendance this term is below this percentage (Sprint 13).
         'persistent_absence_below' => 90,
+        // Staff who sign in after this time (HH:MM) are late (Sprint 14).
+        'staff_late_after' => '07:30',
     ];
 
     /**
