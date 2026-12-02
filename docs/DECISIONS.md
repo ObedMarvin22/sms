@@ -2627,3 +2627,14 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   deadlines show); and a correction waiting for this month. This month is left to run.
 - Checked by eye: a demo payslip agrees with a hand calculation to the pesewa.
 
+## 2026-12-02 — Routes, stops and buses (Sprint 16, step 1)
+
+- **Permissions:** `transport.manage` (proprietor, headteacher, administrator) and
+  `transport.board` (proprietor and a new **Bus attendant / driver** role, the tenth default
+  role). Added once to existing schools by migration, including the new role.
+- **Transport → Routes and buses:** buses (name, number plate, seats for pupils), and routes with
+  a bus, driver, attendant (any staff) and optionally an optional Transport fee item (each fee
+  item charges one route only). Stops are kept in morning order with pick-up and drop-off times;
+  editing keeps each stop (so riders stay on it) and a stop pupils ride from cannot be removed.
+  Changes are logged (log "transport").
+

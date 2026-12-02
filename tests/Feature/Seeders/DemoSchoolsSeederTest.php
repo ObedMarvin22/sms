@@ -27,7 +27,7 @@ it('creates Greenhill and Hillview with their roles', function () {
 
     expect(School::orderBy('subdomain')->pluck('subdomain')->all())->toBe(['greenhill', 'hillview']);
 
-    School::all()->each(fn (School $school) => expect(Role::where('school_id', $school->id)->count())->toBe(9));
+    School::all()->each(fn (School $school) => expect(Role::where('school_id', $school->id)->count())->toBe(10));
 });
 
 it('gives each school an administrator and a class teacher in that school only', function () {

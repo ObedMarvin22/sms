@@ -8,7 +8,7 @@ use App\Enums\RoleKey;
 it('keeps the stored role names', function () {
     expect(array_column(RoleKey::cases(), 'value'))->toBe([
         'proprietor', 'headteacher', 'administrator', 'bursar', 'class_teacher',
-        'subject_teacher', 'house_master', 'gate_staff', 'parent',
+        'subject_teacher', 'house_master', 'gate_staff', 'bus_attendant', 'parent',
     ]);
 });
 
@@ -18,7 +18,7 @@ it('keeps the stored permission names', function () {
         'attendance.take', 'attendance.edit_locked', 'grades.enter', 'grades.approve',
         'fees.manage', 'payments.record', 'finance.view', 'messages.parents',
         'announcements.send', 'pickup.release', 'pickup.restrict', 'boarding.manage',
-        'exeat.approve', 'admissions.manage', 'audit.view', 'analytics.view', 'hr.manage', 'leave.approve', 'payroll.manage', 'payroll.approve', 'portal.children',
+        'exeat.approve', 'admissions.manage', 'audit.view', 'analytics.view', 'hr.manage', 'leave.approve', 'payroll.manage', 'payroll.approve', 'transport.manage', 'transport.board', 'portal.children',
     ]);
 });
 
