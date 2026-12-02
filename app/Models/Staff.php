@@ -34,6 +34,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property CarbonImmutable|null $employed_on
  * @property StaffStatus $status
  * @property array{start: string, end: string, weekends: bool}|null $chat_quiet_hours Null: the school's.
+ * @property CarbonImmutable|null $left_on the day they left (from Sprint 15)
  * @property StaffKind $kind
  * @property string|null $department
  * @property string|null $grade
@@ -128,6 +129,7 @@ class Staff extends Model
             'kind' => StaffKind::class,
             'pay_method' => PayMethod::class,
             'probation_ends_on' => 'immutable_date',
+            'left_on' => 'immutable_date',
             'contract_ends_on' => 'immutable_date',
             'qualifications' => 'array',
             'date_of_birth' => 'encrypted',

@@ -28,7 +28,7 @@ class MarkStaffLeft
 
         DB::transaction(function () use ($staff): void {
             $this->moveChatThreads->handle($staff);
-            $staff->forceFill(['status' => StaffStatus::Left])->save();
+            $staff->forceFill(['status' => StaffStatus::Left, 'left_on' => today()])->save();
             $staff->user?->forceFill(['deactivated_at' => now()])->save();
 
             TeachingAssignment::where('staff_id', $staff->id)->get()->each->delete();

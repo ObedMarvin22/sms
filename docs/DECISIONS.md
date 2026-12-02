@@ -2557,3 +2557,23 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Who sees pay:** payroll staff and the person (a "Pay this month" section on their own staff
   file). HR staff without payroll permission and the headteacher see none.
 
+## 2026-12-02 — The monthly payroll (Sprint 15, step 3)
+
+- **Payroll → Monthly payroll:** start a month (not in the future; one at a time, in order: a
+  month starts only when the one before is approved; only with rates for it). It is worked out
+  from the pay details at once and again on "Work out again" or any one-off line.
+- **Each payslip:** basic and allowances for the calendar days worked (choice B: from the start
+  date, to the day someone left, less approved unpaid leave), rounded half up; one-off lines
+  (bonus, overtime: ordinary taxable pay for now, as agreed; or a deduction); deductions; loan
+  repayments up to what is left. SSNIT on the paid basic, PAYE on chargeable income.
+- **A leaving date** (`staff.left_on`) is now recorded when someone is marked as having left,
+  so a leaver is paid for the days of their last month.
+- **Steps:** draft (payroll.manage) → submitted → approved (payroll.approve, never by whoever
+  submitted it; or sent back with a reason) → paid (with the day the school paid). Submitting
+  refuses a payslip that would take home less than nothing. Every step is logged with the
+  month's totals.
+- **Approved is locked for ever:** nothing recomputes, no one-off lines, no pay details in or
+  before that month (tested); loans count as repaid only from approved months. Each payslip keeps
+  a snapshot of the person's details (encrypted, since it holds account numbers), so it reads the
+  same even after their file changes.
+
