@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             $this->call(DemoTimetableSeeder::class); // teachers for every subject and a published timetable
             $this->call(DemoAdmissionsSeeder::class); // applications at every stage, and a place to admit
             $this->call(DemoFeesSeeder::class); // the whole school billed, eight weeks of payments
+            $this->call(DemoAttendanceSeeder::class); // a term of registers for the attendance dashboards
             $this->call(DemoMeetingsSeeder::class); // a PTA meeting with booking open, and families booked
         }
     }

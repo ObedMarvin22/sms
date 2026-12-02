@@ -2403,3 +2403,17 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   as headline figures; attendance by class; results by subject; fees; admissions; PTA meetings.
   Fee figures only for staff with finance.view.
 
+## 2026-12-02 — Analytics checks and demo registers (Sprint 13, step 7)
+
+- **DemoAttendanceSeeder** (full seed, before the PTA meetings): registers for every school day
+  of the term to yesterday, the same every run. About one pupil in 25 is often away (around 82%),
+  everyone else around 97%; the sixth week dips (the rains); one upper class misses about one day
+  in nine. Days that already have a register are left alone. Bulk inserts fire no model events,
+  so the seeder drops the dashboard cache itself. On the demo: about 95.7% attendance and 23
+  pupils below 90% at Greenhill.
+- **Tenancy:** with both demo schools seeded, each figure (pupils, attendance marks, money owed,
+  results) equals a count of that school's own rows only (tested).
+- **Speed:** with about 600 pupils and a term of registers, the overview takes about 0.8 s
+  worked out and well under 0.5 s from the cache (tested under 1 s and 0.5 s). Each detail
+  page's figures take under 0.5 s on the full demo.
+
