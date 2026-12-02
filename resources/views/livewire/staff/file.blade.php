@@ -99,6 +99,40 @@
                     @endforeach
                 </dl>
             </section>
+            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700/80 dark:bg-zinc-900 lg:col-span-2" data-test="documents">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <flux:heading class="flex items-center gap-2"><flux:icon.lock-closed variant="micro" class="text-zinc-400" />{{ __('Documents') }}</flux:heading>
+                    @if ($edit)<flux:button size="sm" variant="ghost" icon="plus" wire:click="startDocument">{{ __('Add a document') }}</flux:button>@endif
+                </div>
+                @php $documents = $this->documents(); @endphp
+                @if ($documents->isEmpty())
+                    <flux:text size="sm">{{ __('No documents yet. Add the contract, certificates and teaching licence.') }}</flux:text>
+                @else
+                    <ul class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        @foreach ($documents as $d)
+                            @php
+                                $soon = $d->expires_on !== null && $d->expires_on->lte(today()->addDays(30));
+                                $gone = $d->expires_on !== null && $d->expires_on->lt(today());
+                            @endphp
+                            <li class="flex flex-wrap items-center gap-3 py-2.5" wire:key="doc-{{ $d->id }}">
+                                <flux:icon :name="str_starts_with($d->mime, 'image/') ? 'photo' : 'document-text'" variant="mini" class="size-4 text-zinc-400" />
+                                <div class="min-w-0 flex-1">
+                                    <a href="{{ route('staff.document', ['staff' => $s->id, 'document' => $d->id]) }}" target="_blank" class="text-sm font-medium text-zinc-900 hover:underline dark:text-zinc-100">{{ $d->label }}</a>
+                                    <p class="text-xs text-zinc-500">{{ $d->kind->label() }} · {{ __('added :date', ['date' => $d->created_at->format('j M Y')]) }}</p>
+                                </div>
+                                @if ($d->expires_on)
+                                    <flux:badge size="sm" :color="$gone ? 'red' : ($soon ? 'amber' : 'zinc')" :icon="$soon ? 'exclamation-triangle' : null">
+                                        {{ $gone ? __('Expired :date', ['date' => $d->expires_on->format('j M Y')]) : __('Expires :date', ['date' => $d->expires_on->format('j M Y')]) }}
+                                    </flux:badge>
+                                @endif
+                                @if ($edit)
+                                    <flux:button size="sm" variant="ghost" icon="trash" wire:click="removeDocument({{ $d->id }})" wire:confirm="{{ __('Remove :label? The file is deleted.', ['label' => $d->label]) }}" :aria-label="__('Remove :label', ['label' => $d->label])" />
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
         @else
             <section class="flex items-center gap-3 rounded-xl border border-dashed border-zinc-300 p-5 text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400 lg:col-span-2" data-test="private-hidden">
                 <flux:icon.lock-closed class="size-5 shrink-0 text-zinc-400" />
@@ -108,6 +142,28 @@
     </div>
 
     @if ($edit)
+        <flux:modal name="staff-document" class="md:w-[30rem]">
+            <form wire:submit="addDocument" class="flex flex-col gap-4">
+                <flux:heading size="lg">{{ __('Add a document') }}</flux:heading>
+                <div>
+                    <flux:select wire:model="docKind" :label="__('What it is')">
+                        @foreach ($this->documentKinds() as $k)<flux:select.option :value="$k->value">{{ $k->label() }}</flux:select.option>@endforeach
+                    </flux:select>
+                    <flux:error name="kind" />
+                </div>
+                <div><flux:input wire:model="docLabel" :label="__('Name (optional)')" maxlength="120" :placeholder="__('e.g. NTC licence 2025–2028')" /><flux:error name="label" /></div>
+                <div><flux:input type="date" wire:model="docExpires" :label="__('Expires (optional)')" /><flux:error name="expires_on" /></div>
+                <div>
+                    <flux:input type="file" wire:model="upload" :label="__('PDF or photo, up to 5 MB')" accept="application/pdf,image/jpeg,image/png,image/webp" />
+                    <flux:error name="file" />
+                </div>
+                <div class="flex justify-end gap-2">
+                    <flux:modal.close><flux:button variant="ghost">{{ __('Cancel') }}</flux:button></flux:modal.close>
+                    <flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="upload,addDocument">{{ __('Add') }}</flux:button>
+                </div>
+            </form>
+        </flux:modal>
+
         <flux:modal name="staff-file" class="md:w-[36rem]">
             <form wire:submit="save" class="flex flex-col gap-4">
                 @if ($editing === 'employment')

@@ -3,19 +3,25 @@
 namespace App\Livewire\Staff;
 
 use App\Actions\Hr\SaveStaffFile;
+use App\Actions\Hr\StaffDocuments;
 use App\Actions\Hr\StaffFileAccess;
 use App\Actions\Timetable\TimetableAccess;
 use App\Enums\PayMethod;
+use App\Enums\StaffDocumentKind;
 use App\Enums\StaffKind;
 use App\Models\Staff;
+use App\Models\StaffDocument;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 /**
  * A staff member's file (Sprint 14, step 1): employment, private details and pay, each edited
@@ -24,6 +30,8 @@ use Livewire\Component;
 #[Title('Staff file')]
 class File extends Component
 {
+    use WithFileUploads;
+
     #[Locked]
     public int $staffId;
 
@@ -31,6 +39,15 @@ class File extends Component
 
     /** @var array<string, mixed> */
     public array $form = [];
+
+    public string $docKind = 'contract';
+
+    public string $docLabel = '';
+
+    public string $docExpires = '';
+
+    /** @var TemporaryUploadedFile|null */
+    public $upload = null;
 
     public function mount(?int $staff = null): void
     {
@@ -101,6 +118,50 @@ class File extends Component
         $this->editing = null;
         Flux::modal('staff-file')->close();
         Flux::toast(variant: 'success', text: __('Staff file saved.'));
+    }
+
+    /**
+     * @return Collection<int, StaffDocument>
+     */
+    public function documents(): Collection
+    {
+        return StaffDocument::where('staff_id', $this->staffId)->orderBy('kind')->orderByDesc('created_at')->get();
+    }
+
+    public function startDocument(): void
+    {
+        abort_unless($this->canEdit(), 403);
+        $this->resetErrorBag();
+        $this->reset('docKind', 'docLabel', 'docExpires', 'upload');
+        Flux::modal('staff-document')->show();
+    }
+
+    public function addDocument(StaffDocuments $documents): void
+    {
+        try {
+            $documents->add($this->user(), $this->staff(), ['kind' => $this->docKind, 'label' => $this->docLabel, 'expires_on' => $this->docExpires], $this->upload);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        $this->reset('docKind', 'docLabel', 'docExpires', 'upload');
+        Flux::modal('staff-document')->close();
+        Flux::toast(variant: 'success', text: __('Document added.'));
+    }
+
+    public function removeDocument(int $id, StaffDocuments $documents): void
+    {
+        $documents->remove($this->user(), StaffDocument::where('staff_id', $this->staffId)->findOrFail($id));
+        Flux::toast(text: __('Document removed.'));
+    }
+
+    /**
+     * @return list<StaffDocumentKind>
+     */
+    public function documentKinds(): array
+    {
+        return StaffDocumentKind::cases();
     }
 
     /**
