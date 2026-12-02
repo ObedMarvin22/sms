@@ -10,6 +10,7 @@ use App\Models\AttendanceSession;
 use App\Models\ClassTeacherAssignment;
 use App\Models\School;
 use App\Models\Stream;
+use App\Models\Student;
 use App\Models\Term;
 use App\Models\User;
 use App\Support\Analytics\AnalyticsCache;
@@ -59,6 +60,8 @@ class DemoAttendanceSeeder extends Seeder
         $taken = AttendanceSession::whereIn('date', $days)->get(['stream_id', 'date'])
             ->map(fn (AttendanceSession $s) => "{$s->stream_id}:{$s->date->toDateString()}")->flip();
 
+        // Every 25th pupil by admission number is often away: the same pupils on every seed.
+        $oftenAway = Student::orderBy('admission_number')->pluck('id')->filter(fn ($id, $i) => $i % 25 === 7)->flip();
         $records = 0;
         foreach ($streams as $stream) {
             $takenBy = $teachers->get($stream->id)->staff->user_id ?? $admin->id;
@@ -81,7 +84,7 @@ class DemoAttendanceSeeder extends Seeder
                 foreach ($enrolments as $enrolment) {
                     $rows[] = [
                         'school_id' => $school->id, 'attendance_session_id' => $session->id, 'enrolment_id' => $enrolment->id,
-                        'student_id' => $enrolment->student_id, 'status' => $this->status($enrolment->student_id, $day, $rainy)->value,
+                        'student_id' => $enrolment->student_id, 'status' => $this->status($enrolment->student_id, $day, $rainy, $oftenAway->has($enrolment->student_id))->value,
                         'created_at' => $session->taken_at, 'updated_at' => $session->taken_at,
                     ];
                 }
@@ -99,9 +102,8 @@ class DemoAttendanceSeeder extends Seeder
     /**
      * The same mark every run for a pupil on a day.
      */
-    private function status(int $studentId, string $day, bool $rainy): AttendanceStatus
+    private function status(int $studentId, string $day, bool $rainy, bool $often): AttendanceStatus
     {
-        $often = crc32("away-{$studentId}") % 25 === 0; // about one pupil in 25
         $roll = crc32("{$studentId}-{$day}") % 1000;
         $away = ($often ? 170 : 25) + ($rainy ? 50 : 0);
 

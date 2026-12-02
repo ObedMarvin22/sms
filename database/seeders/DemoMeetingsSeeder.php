@@ -136,14 +136,15 @@ class DemoMeetingsSeeder extends Seeder
         foreach ($children as $child) {
             // Children are enrolled round the classes in turn, so pick by a hash of the id, not
             // every fourth child (which would be the same three classes).
-            $n = crc32("demo-meeting-{$child->id}");
+            $n = crc32("demo-meeting-{$child->admission_number}"); // stable on every seed, unlike ids
             $guardianId = $guardians->get($child->id);
             $isDemo = $demoParent !== null && $guardianId === $demoParent->id;
-            if ($guardianId === null || (! $isDemo && $n % 4 !== 0)) {
+            if ($guardianId === null) {
                 continue;
             }
             $teachers = MeetingRules::forStudent($meeting, $child);
-            if ($teachers === []) {
+            // A quarter of families, and always the first family of each class teacher, so a small school still has some.
+            if ($teachers === [] || (! $isDemo && $n % 4 !== 0 && isset($taken[$teachers[0]['staff']->id]))) {
                 continue;
             }
             // The demo parent has booked their first child's class teacher only, to try the rest.
