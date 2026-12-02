@@ -2617,3 +2617,13 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   month's cost by department (from the payslips' snapshots). Kept out of the analytics pages,
   since heads there may not see salaries.
 
+## 2026-12-02 — Demo payroll (Sprint 15, step 7)
+
+- **DemoPayrollSeeder** (full seed, after HR): a proprietor (`proprietor@…test`) and a bursar
+  (`bursar@…test`) login with the demo password, so payroll can be tried (both need two-factor,
+  like the other money roles); pay details for everyone (basic by grade, responsibility allowance
+  for class teachers, transport, welfare dues, a few salary advances); the last three months
+  worked out, approved and paid, SSNIT and PAYE paid over except for the latest month (so the
+  deadlines show); and a correction waiting for this month. This month is left to run.
+- Checked by eye: a demo payslip agrees with a hand calculation to the pesewa.
+
