@@ -36,6 +36,11 @@
             <livewire:analytics.my-class />
         @endif
 
+        {{-- Staff dates coming up, for HR staff (Sprint 14). --}}
+        @can(\App\Enums\PermissionKey::HrManage->value)
+            <livewire:hr.coming-up />
+        @endcan
+
         {{-- Heads and proprietors: the whole school (Sprint 13). The bursar keeps the finance summary. --}}
         @can(\App\Enums\PermissionKey::AnalyticsView->value)
             <livewire:analytics.overview />

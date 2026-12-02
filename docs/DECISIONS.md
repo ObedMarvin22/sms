@@ -2498,3 +2498,14 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   replaces. A check against the school's location would need the phone's GPS and is easy to
   add later if a school asks.
 
+## 2026-12-02 — HR overview (Sprint 14, step 6)
+
+- **HR → HR overview** (`leave.approve` or `hr.manage`): staff working here by kind, signed in
+  today and on time over the last 30 days, on leave today, leave waiting; dates coming up in the
+  next 60 days (or ended in the last 30 and not dealt with), each linking to the staff file;
+  staff by department; leave taken this year by kind. No private details.
+- **Dashboard reminder** for HR staff: staff dates needing attention in the next 30 days, the
+  on-screen twin of the daily email.
+- **Staff list download** (Excel, HR staff only): employment details only. Private details never
+  leave the app in a download.
+
