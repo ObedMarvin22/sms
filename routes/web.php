@@ -73,6 +73,7 @@ use App\Livewire\Grading\Scales as GradingScales;
 use App\Livewire\Guardians\ChangeRequests as GuardianChangeRequests;
 use App\Livewire\Guardians\Index as GuardiansIndex;
 use App\Livewire\Homework\Index as HomeworkIndex;
+use App\Livewire\Hr\LeaveTypes as HrLeaveTypes;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
@@ -182,6 +183,9 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('my-staff-file', StaffFile::class)->name('staff.mine');
                 Route::livewire('staff/{staff}/file', StaffFile::class)->whereNumber('staff')->name('staff.file');
                 Route::get('staff/{staff}/documents/{document}', StaffDocumentController::class)->whereNumber(['staff', 'document'])->name('staff.document');
+            });
+            Route::middleware(['can:'.PermissionKey::HrManage->value, 'school.ready'])->group(function () {
+                Route::livewire('hr/leave-types', HrLeaveTypes::class)->name('hr.leave-types');
             });
 
             // Online admissions (Sprint 11).
