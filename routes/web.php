@@ -184,7 +184,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::view('dashboard', 'dashboard')->name('dashboard');
 
             // Staff files (Sprint 14). Who sees which file, and its private parts: StaffFileAccess.
-            Route::middleware('school.ready')->group(function () {
+            Route::middleware(['can:view-staff-files', 'school.ready'])->group(function () {
                 Route::livewire('my-staff-file', StaffFile::class)->name('staff.mine');
                 Route::livewire('staff/{staff}/file', StaffFile::class)->whereNumber('staff')->name('staff.file');
                 Route::get('staff/{staff}/documents/{document}', StaffDocumentController::class)->whereNumber(['staff', 'document'])->name('staff.document');
