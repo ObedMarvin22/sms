@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\Gender;
+use App\Enums\PayMethod;
+use App\Enums\StaffKind;
 use App\Enums\StaffStatus;
 use App\Models\Concerns\BelongsToSchool;
 use Carbon\CarbonImmutable;
@@ -32,6 +34,24 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property CarbonImmutable|null $employed_on
  * @property StaffStatus $status
  * @property array{start: string, end: string, weekends: bool}|null $chat_quiet_hours Null: the school's.
+ * @property StaffKind $kind
+ * @property string|null $department
+ * @property string|null $grade
+ * @property CarbonImmutable|null $probation_ends_on
+ * @property CarbonImmutable|null $contract_ends_on
+ * @property list<array{name: string, institution: string, year: string}>|null $qualifications
+ * @property string|null $next_of_kin_name
+ * @property string|null $next_of_kin_relationship
+ * @property string|null $next_of_kin_phone
+ * @property PayMethod|null $pay_method
+ * @property string|null $bank_name
+ * @property string|null $bank_branch
+ * @property string|null $date_of_birth encrypted, "Y-m-d"
+ * @property string|null $ghana_card encrypted
+ * @property string|null $ssnit_number encrypted
+ * @property string|null $address encrypted
+ * @property string|null $bank_account encrypted
+ * @property string|null $momo_number encrypted
  * @property-read string $full_name
  * @property-read User|null $user
  */
@@ -53,7 +73,13 @@ class Staff extends Model
      *
      * @var array<string, mixed>
      */
-    protected $attributes = ['status' => 'active'];
+    protected $attributes = ['status' => 'active', 'kind' => 'permanent'];
+
+    /**
+     * Private details (Sprint 14, Obed's choice B): encrypted at rest, shown only to staff who
+     * manage HR and to the person themself, and never written to the activity log as values.
+     */
+    public const PRIVATE = ['date_of_birth', 'ghana_card', 'ssnit_number', 'address', 'bank_account', 'momo_number'];
 
     /**
      * @return BelongsTo<User, $this>
@@ -84,7 +110,8 @@ class Staff extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()->useLogName('staff')
-            ->logOnly(['staff_number', 'first_name', 'last_name', 'other_names', 'phone', 'email', 'job_title', 'status', 'user_id'])
+            ->logOnly(['staff_number', 'first_name', 'last_name', 'other_names', 'phone', 'email', 'job_title', 'status', 'user_id',
+                'kind', 'department', 'grade', 'probation_ends_on', 'contract_ends_on', 'pay_method']) // never the private ones
             ->logOnlyDirty()->dontLogEmptyChanges();
     }
 
@@ -98,6 +125,17 @@ class Staff extends Model
             'gender' => Gender::class,
             'status' => StaffStatus::class,
             'employed_on' => 'immutable_date',
+            'kind' => StaffKind::class,
+            'pay_method' => PayMethod::class,
+            'probation_ends_on' => 'immutable_date',
+            'contract_ends_on' => 'immutable_date',
+            'qualifications' => 'array',
+            'date_of_birth' => 'encrypted',
+            'ghana_card' => 'encrypted',
+            'ssnit_number' => 'encrypted',
+            'address' => 'encrypted',
+            'bank_account' => 'encrypted',
+            'momo_number' => 'encrypted',
         ];
     }
 }

@@ -28,6 +28,8 @@ enum PermissionKey: string
     case AdmissionsManage = 'admissions.manage';
     case AuditView = 'audit.view';
     case AnalyticsView = 'analytics.view'; // whole-school dashboards (Sprint 13); fee figures also need finance.view
+    case HrManage = 'hr.manage'; // staff files, private details, documents, leave types (Sprint 14)
+    case LeaveApprove = 'leave.approve'; // approve or decline staff leave (Sprint 14)
     case PortalChildren = 'portal.children';
 
     /**
@@ -40,7 +42,7 @@ enum PermissionKey: string
             self::SettingsManage, self::RolesManage, self::StaffManage,
             self::AttendanceEditLocked, self::GradesApprove,
             self::FeesManage, self::PaymentsRecord, self::FinanceView,
-            self::PickupRestrict, self::AuditView,
+            self::PickupRestrict, self::AuditView, self::HrManage, self::LeaveApprove,
         ], true);
     }
 }

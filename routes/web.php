@@ -87,6 +87,7 @@ use App\Livewire\Results\Remarks as ResultsRemarks;
 use App\Livewire\Results\ReportCards as ResultsReportCards;
 use App\Livewire\School\Profile as SchoolProfile;
 use App\Livewire\Setup\Wizard as SetupWizard;
+use App\Livewire\Staff\File as StaffFile;
 use App\Livewire\Staff\Index as StaffIndex;
 use App\Livewire\Staff\TeachingAssignments as StaffTeachingAssignments;
 use App\Livewire\Students\ClassList as StudentsClassList;
@@ -174,6 +175,12 @@ Route::domain('{school}.'.config('app.base_domain'))
         // saas.read-only: banner for an overdue Orange Tree invoice; no changes once locked.
         Route::middleware(['auth', 'verified', 'two-factor.required', 'saas.read-only'])->group(function () {
             Route::view('dashboard', 'dashboard')->name('dashboard');
+
+            // Staff files (Sprint 14). Who sees which file, and its private parts: StaffFileAccess.
+            Route::middleware('school.ready')->group(function () {
+                Route::livewire('my-staff-file', StaffFile::class)->name('staff.mine');
+                Route::livewire('staff/{staff}/file', StaffFile::class)->whereNumber('staff')->name('staff.file');
+            });
 
             // Online admissions (Sprint 11).
             Route::middleware(['can:'.PermissionKey::AdmissionsManage->value, 'school.ready'])->group(function () {
