@@ -2540,3 +2540,20 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   console from the next month.
 - Staff who pay no SSNIT (national service, volunteers) pay PAYE on what the school pays them.
 
+## 2026-12-02 — Pay details (Sprint 15, step 2)
+
+- **Permissions** `payroll.manage` (proprietor, bursar) and `payroll.approve` (proprietor), both
+  sensitive; granted once to existing schools by migration. Gate `view-payroll` for either.
+- **Payroll → Pay details:** everyone with this month's basic, allowances, what is taken off and
+  an estimated take-home (the calculator on the month's rates); a panel per person to set the
+  basic salary, add or end allowances (taxable or not) and deductions, and add or stop loans.
+- **History is kept:** each pay item runs from a month until it ends; a raise ends the old basic
+  and starts the new one. Every change is logged (log "payroll").
+- **Loans and advances** (choice C): a total and a monthly repayment, taken until repaid; what is
+  repaid comes from approved payslips, so a stopped or finished loan stops on its own.
+- **Approved months never change:** pay items cannot start or end in or before the last approved
+  month (PayrollLock). The runs and payslips tables came in this step, since the lock and loan
+  balances read them; the run itself is step 3.
+- **Who sees pay:** payroll staff and the person (a "Pay this month" section on their own staff
+  file). HR staff without payroll permission and the headteacher see none.
+

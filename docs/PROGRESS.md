@@ -547,7 +547,7 @@ for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 S
 5.5% + 13%, 13.5% to Tier 1, GH₵587.79 to GH₵69,000.
 
 - [x] 1. Tax and SSNIT rates (console) and the calculator, tested to the pesewa.
-- [ ] 2. Pay details per person: basic, allowances, deductions, loans.
+- [x] 2. Pay details per person: basic, allowances, deductions, loans.
 - [ ] 3. The monthly run: draft, submit, approve, paid, locked.
 - [ ] 4. Payslips and My payslips.
 - [ ] 5. Payment lists, SSNIT and GRA files, deadline reminders.

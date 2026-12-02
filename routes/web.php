@@ -84,6 +84,7 @@ use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
 use App\Livewire\Meetings\MyTimes as MeetingsMyTimes;
+use App\Livewire\Payroll\PayDetailsPage as PayrollPayDetails;
 use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Reports\Billing as ReportsBilling;
@@ -194,6 +195,9 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:'.PermissionKey::HrManage->value, 'school.ready'])->group(function () {
                 Route::livewire('hr/leave-types', HrLeaveTypes::class)->name('hr.leave-types');
                 Route::get('hr/staff.xlsx', StaffListController::class)->name('hr.staff-list');
+            });
+            Route::middleware(['can:view-payroll', 'school.ready'])->group(function () {
+                Route::livewire('payroll/pay', PayrollPayDetails::class)->name('payroll.pay');
             });
             Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
                 Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');

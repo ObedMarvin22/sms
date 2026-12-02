@@ -30,6 +30,7 @@ final class StaffNavigation
             new NavItem('Change requests', 'pencil-square', 'change-requests.index', PermissionKey::StudentsManage, 'People'),
             new NavItem('Promotion', 'arrow-trending-up', 'students.promotion', PermissionKey::StudentsManage, 'People'),
             new NavItem('Staff', 'users', 'staff.index', PermissionKey::StaffManage, 'People'),
+            new NavItem('Pay details', 'banknotes', 'payroll.pay', 'view-payroll', 'Payroll'),
             new NavItem('HR overview', 'briefcase', 'hr.overview', 'manage-leave', 'HR'),
             new NavItem('Staff today', 'finger-print', 'hr.staff-today', 'manage-leave', 'HR'),
             new NavItem('Leave', 'sun', 'hr.leave', 'manage-leave', 'HR'),
