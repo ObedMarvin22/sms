@@ -58,6 +58,11 @@ Schedule::command('fees:due-reminders')
     ->dailyAt('07:00')
     ->withoutOverlapping();
 
+// SSNIT and PAYE to be paid over (SendPayrollDeadlines), every morning.
+Schedule::command('payroll:deadlines')
+    ->dailyAt('08:00')
+    ->withoutOverlapping();
+
 // Staff dates coming up (SendHrReminders): contracts, probations and documents, every morning.
 Schedule::command('hr:reminders')
     ->dailyAt('07:30')

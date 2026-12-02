@@ -45,6 +45,38 @@
         <x-analytics.kpi icon="wallet" :label="__('Take-home')" :value="$money($totals['net'])" :sub="__('Cost to the school :c', ['c' => $money($totals['cost'])])" />
     </div>
 
+    @if ($run->status->locked())
+        @php $deadlines = $run->deadlines(); @endphp
+        <section class="grid gap-4 rounded-xl border border-zinc-200 bg-white p-4 md:grid-cols-[1fr_auto] dark:border-zinc-700/80 dark:bg-zinc-900" data-test="files">
+            <div>
+                <flux:heading>{{ __('Pay, then pay over SSNIT and PAYE') }}</flux:heading>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    @foreach (\App\Actions\Payroll\PayrollFiles::FILES as $key => $label)
+                        <flux:button size="sm" icon="table-cells" :href="route('payroll.file', ['run' => $run->id, 'file' => $key])">{{ __($label) }}</flux:button>
+                    @endforeach
+                </div>
+                <flux:text size="sm" class="mt-2">{{ __('Excel files with every column the bank, SSNIT and GRA need. Payment lists hold full account numbers: keep them safe.') }}</flux:text>
+            </div>
+            <div class="flex flex-col gap-2 text-sm md:min-w-72">
+                @foreach (['ssnit' => __('SSNIT'), 'paye' => __('PAYE')] as $key => $label)
+                    @php $paid = $run->getAttribute($key.'_paid_on'); $late = ! $paid && $deadlines[$key]->lt(today()); @endphp
+                    <div class="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 px-3 py-2 dark:border-zinc-700">
+                        <span>
+                            <span class="font-medium text-zinc-900 dark:text-zinc-100">{{ $label }}</span>
+                            <span @class(['block text-xs', 'text-red-700 dark:text-red-400' => $late, 'text-zinc-500' => ! $late])>
+                                {{ $paid ? __('Paid over :date', ['date' => $paid->format('j M Y')]) : __('Due by :date', ['date' => $deadlines[$key]->format('D j M')]) }}
+                            </span>
+                        </span>
+                        @if (! $paid && $this->canManage())
+                            <flux:button size="xs" wire:click="markFiled('{{ $key }}')" wire:confirm="{{ __('Mark :what paid over today?', ['what' => $label]) }}">{{ __('Mark paid') }}</flux:button>
+                        @endif
+                    </div>
+                @endforeach
+                <flux:error name="filed" />
+            </div>
+        </section>
+    @endif
+
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div class="w-full sm:w-64"><flux:input wire:model.live.debounce.300ms="search" icon="magnifying-glass" :placeholder="__('Search staff')" :aria-label="__('Search staff')" /></div>
     </div>

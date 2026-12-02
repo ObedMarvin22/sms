@@ -24,6 +24,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $approved_at
  * @property CarbonImmutable|null $paid_on
  * @property int|null $paid_by
+ * @property CarbonImmutable|null $ssnit_paid_on
+ * @property CarbonImmutable|null $paye_paid_on
  * @property-read PayrollRates|null $rates
  * @property-read Collection<int, Payslip> $payslips
  */
@@ -53,6 +55,18 @@ class PayrollRun extends Model
         return $this->hasMany(Payslip::class);
     }
 
+    /**
+     * SSNIT is due by the 14th of the next month, PAYE by the 15th.
+     *
+     * @return array{ssnit: CarbonImmutable, paye: CarbonImmutable}
+     */
+    public function deadlines(): array
+    {
+        $next = $this->month->addMonthNoOverflow();
+
+        return ['ssnit' => $next->setDay(14), 'paye' => $next->setDay(15)];
+    }
+
     public function name(): string
     {
         return $this->month->format('F Y');
@@ -61,6 +75,6 @@ class PayrollRun extends Model
     protected function casts(): array
     {
         return ['month' => 'immutable_date', 'status' => PayrollStatus::class, 'submitted_at' => 'immutable_datetime',
-            'approved_at' => 'immutable_datetime', 'paid_on' => 'immutable_date'];
+            'approved_at' => 'immutable_datetime', 'paid_on' => 'immutable_date', 'ssnit_paid_on' => 'immutable_date', 'paye_paid_on' => 'immutable_date'];
     }
 }

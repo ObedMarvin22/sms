@@ -10,6 +10,7 @@ use App\Http\Controllers\HomeworkFileController;
 use App\Http\Controllers\MeetingDayPdfController;
 use App\Http\Controllers\ParentAppController;
 use App\Http\Controllers\PaymentProofController;
+use App\Http\Controllers\PayrollFilesController;
 use App\Http\Controllers\PayslipPdfController;
 use App\Http\Controllers\PaystackReturnController;
 use App\Http\Controllers\PaystackWebhookController;
@@ -210,6 +211,7 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('payroll', PayrollRuns::class)->name('payroll.runs');
                 Route::livewire('payroll/{run}', PayrollRunShow::class)->whereNumber('run')->name('payroll.run');
                 Route::get('payroll/{run}/payslips.pdf', [PayslipPdfController::class, 'all'])->whereNumber('run')->name('payroll.payslips');
+                Route::get('payroll/{run}/files/{file}', PayrollFilesController::class)->whereNumber('run')->whereIn('file', ['payments', 'ssnit', 'tier2', 'paye'])->name('payroll.file');
             });
             Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
                 Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');

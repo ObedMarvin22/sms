@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Payroll;
 
+use App\Actions\Payroll\PayrollFiles;
 use App\Actions\Payroll\RunPayroll;
 use App\Enums\PayrollStatus;
 use App\Enums\PermissionKey;
@@ -42,11 +43,14 @@ class RunShow extends Component
 
     public string $paidOn = '';
 
+    public string $filedOn = '';
+
     public function mount(int $run): void
     {
         abort_unless($this->user()->can('view-payroll'), 403);
         $this->runId = PayrollRun::findOrFail($run)->id;
         $this->paidOn = today()->toDateString();
+        $this->filedOn = today()->toDateString();
     }
 
     public function run(): PayrollRun
@@ -153,6 +157,11 @@ class RunShow extends Component
         if ($this->getErrorBag()->isEmpty()) {
             Flux::modal('mark-paid')->close();
         }
+    }
+
+    public function markFiled(string $which, PayrollFiles $files): void
+    {
+        $this->attempt(fn () => $files->markFiled($this->user(), $this->run(), $which, $this->filedOn), $which === 'ssnit' ? __('SSNIT marked paid over.') : __('PAYE marked paid over.'));
     }
 
     public function discard(RunPayroll $payroll): void
