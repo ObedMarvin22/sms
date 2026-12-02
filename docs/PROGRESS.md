@@ -574,13 +574,13 @@ an optional event); a Bus section and "Not taking the bus today" in the parent a
 
 - [x] 1. Routes, stops and buses; permissions and the Bus attendant role.
 - [x] 2. Riders: pupils on a route and stop, seats checked, fee option ticked.
-- [ ] 3. The trip: the attendant's phone screen and Transport today.
+- [x] 3. The trip: the attendant's phone screen and Transport today.
 - [ ] 4. Parents: Bus section, not today, notices.
 - [ ] 5. Reports and downloads.
 - [ ] 6. Demo, browser checks, full suite, summary.
 
 Done when:
-- [ ] a "must be met" pupil is never dropped off without a named collector from their approved pickup list (tested)
+- [x] a "must be met" pupil is never dropped off without a named collector from their approved pickup list (tested)
 - [x] a bus never takes more riders than its seats (tested)
 - [ ] parents see only their own children's bus (tested)
 - [ ] every change to routes and riders, and every drop-off or return to school, is in the activity log

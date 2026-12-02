@@ -158,6 +158,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-staff-files', fn (User $user): bool => $user->can(PermissionKey::HrManage->value)
             || $user->can(PermissionKey::StaffManage->value) || TimetableAccess::staffFor($user) !== null);
 
+        // Bus trips (Sprint 16): attendants and drivers mark their own route; the office marks any.
+        Gate::define('ride-bus', fn (User $user): bool => $user->can(PermissionKey::TransportBoard->value)
+            || $user->can(PermissionKey::TransportManage->value));
+
         // Payroll (Sprint 15): those who prepare it and those who approve it.
         Gate::define('view-payroll', fn (User $user): bool => $user->can(PermissionKey::PayrollManage->value)
             || $user->can(PermissionKey::PayrollApprove->value));
