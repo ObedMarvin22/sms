@@ -2591,3 +2591,16 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - Submitting works a draft out again, so its payslips are recreated; links to a payslip are only
   handed to staff once it is approved and fixed.
 
+## 2026-12-02 — Payroll files and deadlines (Sprint 15, step 5)
+
+- **Files for an approved month** (Excel, or PDF), from the payslips' own figures and snapshots
+  so they always match: **payment lists** (bank: name, bank, branch, full account number, amount;
+  mobile money; cash or not set, flagged), **SSNIT Tier 1** (SSNIT number, Ghana Card, insurable
+  basic, 5.5%, 13%, 18.5%, Tier 1, Tier 2; staff who pay none left out), **Tier 2**, and the
+  **GRA PAYE return** (TIN = Ghana Card, basic, taxable and untaxed allowances, SSNIT, chargeable
+  income, PAYE). Clean Excel for now (choice E); matched to SSNIT's and GRA's own templates when
+  Obed has them.
+- **Deadlines:** SSNIT by the 14th and PAYE by the 15th of the next month. Payroll staff get an
+  email three days before, on the day and the day after while unpaid (`payroll:deadlines`,
+  08:00); marking it "paid over" on the month stops them, and is logged.
+
