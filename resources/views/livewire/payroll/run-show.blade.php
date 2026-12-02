@@ -89,6 +89,7 @@
             <flux:table.column align="end">{{ __('PAYE') }}</flux:table.column>
             <flux:table.column align="end">{{ __('Other deductions') }}</flux:table.column>
             <flux:table.column align="end">{{ __('Take-home') }}</flux:table.column>
+            @if ($run->status->locked() && $this->canManage())<flux:table.column></flux:table.column>@endif
         </flux:table.columns>
         <flux:table.rows>
             @forelse ($slips as $p)
@@ -104,6 +105,9 @@
                     <flux:table.cell align="end" class="tabular-nums">{{ $money($p->paye) }}</flux:table.cell>
                     <flux:table.cell align="end" class="tabular-nums">{{ $money($p->deductions) }}</flux:table.cell>
                     <flux:table.cell align="end" @class(['tabular-nums font-medium', 'text-red-700' => $p->net < 0])>{{ $money($p->net) }}</flux:table.cell>
+                    @if ($run->status->locked() && $this->canManage())
+                        <flux:table.cell align="end"><flux:button size="xs" variant="ghost" wire:click="startCorrection({{ $p->id }})">{{ __('Correct') }}</flux:button></flux:table.cell>
+                    @endif
                 </flux:table.row>
             @empty
                 <flux:table.row><flux:table.cell colspan="6">{{ __('No payslips. Set basic salaries in Pay details, then work it out again.') }}</flux:table.cell></flux:table.row>
@@ -151,6 +155,28 @@
                 <div class="flex justify-end gap-2">
                     <flux:modal.close><flux:button variant="ghost">{{ __('Cancel') }}</flux:button></flux:modal.close>
                     <flux:button type="submit" variant="primary">{{ __('Add') }}</flux:button>
+                </div>
+            </form>
+        </flux:modal>
+    @endif
+
+    @if ($run->status->locked() && $this->canManage())
+        <flux:modal name="correct" class="md:w-[30rem]">
+            <form wire:submit="saveCorrection" class="flex flex-col gap-4">
+                <flux:heading size="lg">{{ __('Correct a payslip') }}</flux:heading>
+                <flux:text size="sm">{{ __(':month is approved and stays as it is. The correction goes into :next.', ['month' => $run->name(), 'next' => \App\Actions\Payroll\CorrectPayslip::nextOpenMonth()->format('F Y')]) }}</flux:text>
+                <flux:select wire:model.live="correction.kind" :label="__('What happened')">
+                    <flux:select.option value="pay">{{ __('Underpaid: pay what is still owed') }}</flux:select.option>
+                    <flux:select.option value="deduction">{{ __('Overpaid: take it back') }}</flux:select.option>
+                </flux:select>
+                <div><flux:input wire:model="correction.label" :label="__('What it is')" :placeholder="__('e.g. Responsibility allowance')" /><flux:error name="label" /></div>
+                <div><flux:input wire:model="correction.amount" :label="__('Amount, GH₵')" inputmode="decimal" /><flux:error name="amount" /></div>
+                @if ($correction['kind'] === 'pay')<flux:checkbox wire:model="correction.taxable" :label="__('Taxable pay')" />@endif
+                <div><flux:input wire:model="correction.reason" :label="__('Reason (on the payslip)')" maxlength="200" :placeholder="__('e.g. Allowance missed in October')" /><flux:error name="reason" /></div>
+                <flux:error name="correction" />
+                <div class="flex justify-end gap-2">
+                    <flux:modal.close><flux:button variant="ghost">{{ __('Cancel') }}</flux:button></flux:modal.close>
+                    <flux:button type="submit" variant="primary">{{ __('Add correction') }}</flux:button>
                 </div>
             </form>
         </flux:modal>

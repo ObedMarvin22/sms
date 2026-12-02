@@ -551,7 +551,7 @@ for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 S
 - [x] 3. The monthly run: draft, submit, approve, paid, locked.
 - [x] 4. Payslips and My payslips.
 - [x] 5. Payment lists, SSNIT and GRA files, deadline reminders.
-- [ ] 6. Corrections and payroll analytics.
+- [x] 6. Corrections and payroll analytics.
 - [ ] 7. Demo payroll; full suite; summary.
 
 Done when:
