@@ -2638,3 +2638,17 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   editing keeps each stop (so riders stay on it) and a stop pupils ride from cannot be removed.
   Changes are logged (log "transport").
 
+## 2026-12-02 — Bus riders (Sprint 16, step 2)
+
+- **Seats are checked per route and trip**, not across routes: a bus often does a first and a
+  second round, so each route it serves may fill it. Adding a pupil locks the route row so two
+  people cannot overfill the bus at once. A bus's seats cannot drop below its fullest trip.
+- **History is kept** like bed allocations: a change ends the old row the day before and starts a
+  new one (a second change on the same day replaces that day's row). Logged under "transport".
+- **The route's Transport fee item** is ticked when a pupil joins and unticked when they leave the
+  route or the bus (through SetFeeOption, so the fee change is logged under "fees" too).
+- **Must be met** is stored per rider, ticked by default for Creche, Nursery and KG, and can be
+  ticked for an older pupil. Pupils who leave the school or graduate stop riding.
+- Alternatives: one seat count across all routes of a bus (rejected: blocks second rounds);
+  working out "must be met" from the class each time (rejected: no way to flag an older pupil).
+
