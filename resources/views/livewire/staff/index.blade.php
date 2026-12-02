@@ -24,7 +24,7 @@
             @forelse ($this->staff as $member)
                 <flux:table.row :key="'staff-'.$member->id">
                     <flux:table.cell>
-                        <div class="font-medium" data-test="staff-name">{{ $member->full_name }}</div>
+                        <a href="{{ route('staff.file', $member->id) }}" wire:navigate class="font-medium hover:underline" data-test="staff-name">{{ $member->full_name }}</a>
                         <flux:text size="sm">{{ $member->email }} {{ $member->staff_number ? '· '.$member->staff_number : '' }}</flux:text>
                     </flux:table.cell>
                     <flux:table.cell>{{ $member->job_title }}</flux:table.cell>

@@ -18,7 +18,7 @@ it('keeps the stored permission names', function () {
         'attendance.take', 'attendance.edit_locked', 'grades.enter', 'grades.approve',
         'fees.manage', 'payments.record', 'finance.view', 'messages.parents',
         'announcements.send', 'pickup.release', 'pickup.restrict', 'boarding.manage',
-        'exeat.approve', 'admissions.manage', 'audit.view', 'analytics.view', 'portal.children',
+        'exeat.approve', 'admissions.manage', 'audit.view', 'analytics.view', 'hr.manage', 'leave.approve', 'portal.children',
     ]);
 });
 
@@ -55,6 +55,6 @@ it('marks money, approval and admin permissions as sensitive', function () {
 
     expect($sensitive)->toBe([
         'settings.manage', 'roles.manage', 'staff.manage', 'attendance.edit_locked', 'grades.approve',
-        'fees.manage', 'payments.record', 'finance.view', 'pickup.restrict', 'audit.view',
+        'fees.manage', 'payments.record', 'finance.view', 'pickup.restrict', 'audit.view', 'hr.manage', 'leave.approve',
     ]);
 });

@@ -2417,3 +2417,22 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   worked out and well under 0.5 s from the cache (tested under 1 s and 0.5 s). Each detail
   page's figures take under 0.5 s on the full demo.
 
+## 2026-12-02 — The staff file (Sprint 14, step 1)
+
+- **New permissions** `hr.manage` (proprietor, administrator) and `leave.approve` (proprietor,
+  headteacher), both sensitive (two-factor; only someone who holds one can give it). Granted once
+  to existing schools by migration.
+- **Staff file page** (Staff → a name; "My staff file" in the user menu). Employment details are
+  plain columns, logged as usual. **Private details** (date of birth, Ghana Card, SSNIT number,
+  address, bank account, mobile money number) use Laravel's `encrypted` cast, so the database
+  holds ciphertext; they cannot be searched or sorted in SQL, which nothing needs. A change to
+  them is logged as "private details changed" with the field names only; the model's own log
+  never includes them (tested by searching every log entry for the values).
+- **Who sees what:** staff who manage staff or HR see the file; private details and pay details
+  only HR staff and the person themself; only HR staff edit. Staff see their own file read-only
+  and are told to speak to the school office for changes.
+- **Formats checked:** Ghana Card `GHA-123456789-0`, SSNIT number a letter and 12 digits, phone
+  numbers normalised to +233, a contract needs an end date, bank pay needs a bank and account.
+- **Kinds of staff** (choice F) and **how they are paid** (bank, mobile money, cash) are enums;
+  `StaffKind::paysSsnit()` is ready for payroll.
+

@@ -61,6 +61,9 @@
                     <flux:menu.separator />
 
                     <flux:menu.radio.group>
+                        @if (\App\Actions\Timetable\TimetableAccess::staffFor(auth()->user()))
+                            <flux:menu.item :href="route('staff.mine')" icon="identification" wire:navigate>{{ __('My staff file') }}</flux:menu.item>
+                        @endif
                         <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                             {{ __('Settings') }}
                         </flux:menu.item>

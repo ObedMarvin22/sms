@@ -511,3 +511,28 @@ Done when:
 
 **STOP for review.**
 
+### Sprint 14 — HR: staff records, leave and attendance (started 2026-12-02, Obed's choice)
+
+Choices (Obed, "Go" with the recommendations): `hr.manage` for the proprietor and
+administrator, `leave.approve` for the headteacher and proprietor (both sensitive); private
+details encrypted and seen only by HR staff and the person themself, changes logged by field;
+leave types set by each school from Labour Act defaults, counted in working days; staff sign in
+themselves with a school late time; staff documents with expiry reminders 30 days ahead; kinds of
+staff (permanent, contract, part-time, national service, volunteer). Sprint 15 is payroll.
+
+- [x] 1. The staff file: employment, private details (encrypted), how they are paid; My staff file.
+- [ ] 2. Documents and expiry reminders.
+- [ ] 3. Leave types and balances.
+- [ ] 4. Asking for and approving leave; who is away.
+- [ ] 5. Staff sign-in and today's board.
+- [ ] 6. HR overview and staff list download.
+- [ ] 7. Demo staff files, leave and sign-ins; full suite; summary.
+
+Done when:
+- [ ] private staff details cannot be seen or changed without `hr.manage`, except by staff seeing their own (tested)
+- [ ] a leave balance never goes below zero, and leave days skip weekends and holidays (tested)
+- [ ] every change to staff details, documents and leave is in the activity log
+- [ ] local suite green
+
+**STOP for review.**
+

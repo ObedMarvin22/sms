@@ -64,6 +64,7 @@ enum RoleKey: string
                 P::AdmissionsManage,
                 P::AuditView,
                 P::AnalyticsView,
+                P::HrManage, P::LeaveApprove,
             ],
             self::Headteacher => [
                 P::SettingsManage, P::RolesManage, P::StaffManage,
@@ -77,6 +78,7 @@ enum RoleKey: string
                 P::AdmissionsManage,
                 P::AuditView,
                 P::AnalyticsView,
+                P::LeaveApprove,
             ],
             self::Administrator => [
                 P::SettingsManage, P::RolesManage, P::StaffManage,
@@ -87,6 +89,7 @@ enum RoleKey: string
                 P::AdmissionsManage,
                 P::AuditView,
                 P::AnalyticsView,
+                P::HrManage,
             ],
             self::Bursar => [
                 P::StudentsView,
