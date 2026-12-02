@@ -3,6 +3,7 @@ import { whenSignedOut } from './api.js';
 import { session } from './session.js';
 import Account from './pages/Account.vue';
 import Announcement from './pages/Announcement.vue';
+import Bus from './pages/Bus.vue';
 import Calendar from './pages/Calendar.vue';
 import Child from './pages/Child.vue';
 import Children from './pages/Children.vue';
@@ -35,6 +36,7 @@ export const router = createRouter({
         { path: '/news', name: 'news', component: News },
         { path: '/pickup', name: 'pickup', component: Pickup },
         { path: '/exeats', name: 'exeats', component: Exeats },
+        { path: '/bus', name: 'bus', component: Bus },
         { path: '/documents', name: 'documents', component: Documents },
         { path: '/calendar', name: 'calendar', component: Calendar },
         { path: '/meetings', name: 'meetings', component: Meetings },

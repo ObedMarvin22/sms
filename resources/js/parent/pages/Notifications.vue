@@ -26,6 +26,7 @@ const kinds = {
     slip: { icon: 'check', tone: 'bg-late-soft text-late' },
     fee_reminder: { icon: 'cash', tone: 'bg-late-soft text-late' },
     meeting: { icon: 'clock', tone: 'bg-excused-soft text-excused' },
+    bus: { icon: 'bus', tone: 'bg-excused-soft text-excused' },
 };
 
 async function load(more = false) {
@@ -76,6 +77,12 @@ async function open(notice) {
     if (notice.kind === 'exeat') {
         markRead(notice);
         router.push({ name: 'exeats' });
+
+        return;
+    }
+    if (notice.kind === 'bus') {
+        markRead(notice);
+        router.push({ name: 'bus' });
 
         return;
     }

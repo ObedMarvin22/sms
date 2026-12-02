@@ -61,12 +61,13 @@
                         </div>
                         <ul class="divide-y divide-zinc-100 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-700/80 dark:bg-zinc-900">
                             @foreach ($rows as $row)
-                                @php $rider = $row['rider']; $mark = $row['mark']; $status = $mark?->status; $s = $rider->student; @endphp
+                                @php $rider = $row['rider']; $mark = $row['mark']; $status = $mark?->status; $s = $rider->student; $away = $row['away']; @endphp
                                 <li class="flex flex-col gap-2 px-4 py-3" wire:key="r-{{ $rider->student_id }}">
                                     <div class="flex items-start justify-between gap-3">
                                         <div class="min-w-0">
                                             <p class="truncate font-medium text-zinc-900 dark:text-zinc-100">{{ $s->full_name }}</p>
                                             @if ($rider->must_be_met)<p class="mt-0.5 flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-400"><flux:icon.hand-raised variant="micro" />{{ __('Must be met') }}</p>@endif
+                                            @if ($away)<p class="mt-0.5 flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400" data-test="away"><flux:icon.calendar-days variant="micro" />{{ __('Parent says: not taking the bus') }}@if ($away->note) · {{ $away->note }}@endif</p>@endif
                                         </div>
                                         @if ($status)
                                             <flux:badge size="sm" :color="match ($status) { TripStatus::OnBoard => 'sky', TripStatus::DroppedOff => 'green', TripStatus::BackToSchool => 'amber', TripStatus::NotHere => 'zinc' }">{{ $status->label($this->trip) }}</flux:badge>
