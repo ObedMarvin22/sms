@@ -548,7 +548,7 @@ for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 S
 
 - [x] 1. Tax and SSNIT rates (console) and the calculator, tested to the pesewa.
 - [x] 2. Pay details per person: basic, allowances, deductions, loans.
-- [ ] 3. The monthly run: draft, submit, approve, paid, locked.
+- [x] 3. The monthly run: draft, submit, approve, paid, locked.
 - [ ] 4. Payslips and My payslips.
 - [ ] 5. Payment lists, SSNIT and GRA files, deadline reminders.
 - [ ] 6. Corrections and payroll analytics.
@@ -556,7 +556,7 @@ for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 S
 
 Done when:
 - [x] PAYE and SSNIT match worked examples to the pesewa, including band edges and the SSNIT limits (tested)
-- [ ] an approved or paid month never changes (tested)
+- [x] an approved or paid month never changes (tested)
 - [ ] salaries are seen only by payroll staff and the person themself (tested)
 - [ ] every change to pay details, runs and corrections is in the activity log
 - [ ] local suite green

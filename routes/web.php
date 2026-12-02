@@ -85,6 +85,8 @@ use App\Livewire\Meetings\Day as MeetingsDay;
 use App\Livewire\Meetings\Index as MeetingsIndex;
 use App\Livewire\Meetings\MyTimes as MeetingsMyTimes;
 use App\Livewire\Payroll\PayDetailsPage as PayrollPayDetails;
+use App\Livewire\Payroll\Runs as PayrollRuns;
+use App\Livewire\Payroll\RunShow as PayrollRunShow;
 use App\Livewire\Pickup\Handover as PickupHandover;
 use App\Livewire\Pickup\Restrictions as PickupRestrictions;
 use App\Livewire\Reports\Billing as ReportsBilling;
@@ -198,6 +200,8 @@ Route::domain('{school}.'.config('app.base_domain'))
             });
             Route::middleware(['can:view-payroll', 'school.ready'])->group(function () {
                 Route::livewire('payroll/pay', PayrollPayDetails::class)->name('payroll.pay');
+                Route::livewire('payroll', PayrollRuns::class)->name('payroll.runs');
+                Route::livewire('payroll/{run}', PayrollRunShow::class)->whereNumber('run')->name('payroll.run');
             });
             Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
                 Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');
