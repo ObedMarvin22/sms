@@ -38,7 +38,7 @@ beforeEach(function () {
     $this->yaw = feeStudent('Yaw');
 });
 
-function overview(): array
+function analyticsOverview(): array
 {
     return app(SchoolOverview::class)->handle(Term::current()->sole());
 }
@@ -47,7 +47,7 @@ it('counts pupils on roll, and who joined and left this term', function () {
     app(AdmitStudent::class)->handle(['first_name' => 'Kwame', 'last_name' => 'Boateng', 'stream_id' => $this->stream->id, 'admitted_on' => '2026-10-05']);
 
     // The four admitted on the first day were there from the start; Kwame joined during the term.
-    expect(overview()['pupils'])->toBe(['now' => 5, 'atStart' => 4, 'joined' => 1, 'left' => 0]);
+    expect(analyticsOverview()['pupils'])->toBe(['now' => 5, 'atStart' => 4, 'joined' => 1, 'left' => 0]);
 });
 
 it('counts attendance the way the registers do: present or late, over every mark', function () {
@@ -55,7 +55,7 @@ it('counts attendance the way the registers do: present or late, over every mark
     register($this->teacher, $this->stream, [$this->kofi->id => 'absent', $this->esi->id => 'excused', $this->yaw->id => 'absent'], '2026-10-28');
     register($this->head, $this->stream, [], '2026-10-14', 'Entered from the paper register'); // two weeks before; the week between has no register
 
-    $a = overview()['attendance'];
+    $a = analyticsOverview()['attendance'];
     $weeks = collect($a['weeks'])->keyBy('start');
 
     expect($a['today'])->toBe(25.0) // 1 of 4 today
@@ -68,7 +68,7 @@ it('counts attendance the way the registers do: present or late, over every mark
 });
 
 it('notices a class with no register today', function () {
-    expect(overview()['attendance']['missing'])->toBe(1);
+    expect(analyticsOverview()['attendance']['missing'])->toBe(1);
 });
 
 it('takes fee figures from the finance reports, so they always agree', function () {
