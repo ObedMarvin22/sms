@@ -20,6 +20,7 @@ enum SmsEvent: string
     case FeeDue = 'fee_due';
     case AdmissionUpdate = 'admission_update';
     case MeetingReminder = 'meeting_reminder';
+    case Bus = 'bus';
 
     public function label(): string
     {
@@ -34,6 +35,7 @@ enum SmsEvent: string
             self::FeeDue => 'A fee instalment is due soon or missed',
             self::AdmissionUpdate => 'An applicant is invited or offered a place',
             self::MeetingReminder => 'A PTA meeting reminder, the evening before',
+            self::Bus => 'A child gets on or off the school bus',
         };
     }
 
@@ -44,7 +46,7 @@ enum SmsEvent: string
      */
     public static function optional(): array
     {
-        return [self::Absence, self::Payment, self::Collected, self::FeeDue, self::AdmissionUpdate, self::MeetingReminder];
+        return [self::Absence, self::Payment, self::Collected, self::FeeDue, self::AdmissionUpdate, self::MeetingReminder, self::Bus];
     }
 
     public static function tryOptional(string $value): ?self

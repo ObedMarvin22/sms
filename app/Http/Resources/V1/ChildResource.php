@@ -31,6 +31,7 @@ class ChildResource extends JsonResource
             'admission_number' => $student->admission_number,
             'status' => $student->status->value,
             'boarder' => $student->residence === Residence::Boarding,
+            'bus' => $this->resource->bus, // rides the school bus (Sprint 16)
             'class' => $stream?->full_name,
             'relationship' => $link->relationship->value,
             'access' => $link->access_level->value,

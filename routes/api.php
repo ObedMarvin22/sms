@@ -3,6 +3,7 @@
 use App\Enums\PermissionKey;
 use App\Http\Controllers\Api\V1\AbsenceReportsController;
 use App\Http\Controllers\Api\V1\AnnouncementsController;
+use App\Http\Controllers\Api\V1\BusController;
 use App\Http\Controllers\Api\V1\CalendarController;
 use App\Http\Controllers\Api\V1\ChatController;
 use App\Http\Controllers\Api\V1\ChildAttendanceController;
@@ -115,6 +116,11 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::get('exeats', [ExeatsController::class, 'index'])->name('exeats.index');
                 Route::post('exeats', [ExeatsController::class, 'store'])->middleware('throttle:parent-pickup')->name('exeats.store');
                 Route::delete('exeats/{exeat}', [ExeatsController::class, 'destroy'])->whereNumber('exeat')->name('exeats.destroy');
+
+                // The school bus (Sprint 16): each child's route and today's trips, and "not today".
+                Route::get('bus', [BusController::class, 'index'])->name('bus.index');
+                Route::post('bus-absences', [BusController::class, 'store'])->middleware('throttle:parent-pickup')->name('bus.absences.store');
+                Route::delete('bus-absences/{absence}', [BusController::class, 'destroy'])->whereNumber('absence')->name('bus.absences.destroy');
 
                 // Web push on this phone (Sprint 7): the browser's push subscription.
                 Route::post('push-subscriptions', [PushSubscriptionsController::class, 'store'])->name('push.store');

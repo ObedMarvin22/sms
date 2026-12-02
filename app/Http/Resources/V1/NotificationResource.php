@@ -4,6 +4,7 @@ namespace App\Http\Resources\V1;
 
 use App\Models\Notification;
 use App\Notifications\AnnouncementPosted;
+use App\Notifications\BusUpdate;
 use App\Notifications\ChildCollected;
 use App\Notifications\ExeatDecided;
 use App\Notifications\FeeDue;
@@ -45,6 +46,7 @@ class NotificationResource extends JsonResource
                 PermissionSlipSent::class => 'slip',
                 FeeReminder::class, FeeDue::class => 'fee_reminder',
                 PtaMeetingNotice::class => 'meeting',
+                BusUpdate::class => 'bus',
                 default => 'notice',
             },
             'message' => $data['message'] ?? '',

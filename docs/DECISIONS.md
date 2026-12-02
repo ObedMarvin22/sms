@@ -2673,3 +2673,17 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   pupil as collected at the gate and send a second notice); hand-over by name only, without the PIN
   (rejected: weaker than the gate, and the PIN is what pickup persons already carry).
 
+## 2026-12-02 — Parents and the bus (Sprint 16, step 4)
+
+- **Bus section** in the parent app (`/parent#/bus`, linked from Children when a child rides):
+  route, bus, stop and times, today's trips as the attendant marks them (the page checks again
+  every 30 seconds while open), and the days off the bus. Parents see only their own children.
+- **Not taking the bus:** a guardian with full access picks today or a day in the next four weeks
+  and the morning, afternoon or both; a trip that has already left today cannot be changed. One
+  entry per child per day; undo deletes it (logged). The attendant sees it on their sheet.
+- **Notices (choice E):** in-app and push when a child gets on the bus, is dropped off (at school
+  in the morning, at the stop in the afternoon, with the collector's name) or is brought back to
+  school. "Not here" sends nothing. SMS only through the new optional event "A child gets on or
+  off the school bus", off until the school turns it on. Sent at once, like the gate's notice.
+- The children list loads the bus flag for all children in one query (the query-count test).
+

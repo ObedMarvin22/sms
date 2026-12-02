@@ -5,6 +5,7 @@ namespace App\Actions\ParentApp;
 use App\Enums\GuardianAccess;
 use App\Models\AttendanceRecord;
 use App\Models\Bill;
+use App\Models\BusRider;
 use App\Models\Guardian;
 use App\Models\GuardianStudent;
 use App\Models\LedgerEntry;
@@ -49,7 +50,9 @@ class ListParentChildren
         $bills = $term === null || $fullIds === [] ? collect() : Bill::with('instalments')->where('term_id', $term->id)
             ->whereIn('student_id', $fullIds)->get()->filter(fn (Bill $b) => $b->instalments->count() > 1)->keyBy('student_id');
 
-        return array_values($links->map(function (GuardianStudent $link) use ($today, $fullIds, $balances, $bills): ParentChild {
+        $riders = BusRider::current()->whereIn('student_id', $ids)->pluck('student_id')->flip();
+
+        return array_values($links->map(function (GuardianStudent $link) use ($today, $fullIds, $balances, $bills, $riders): ParentChild {
             $full = in_array($link->student_id, $fullIds, true);
             $owing = (int) ($balances[$link->student_id] ?? 0);
             $bill = $bills->get($link->student_id);
@@ -59,6 +62,7 @@ class ListParentChildren
                 $today->get($link->student_id)?->status,
                 $full ? Money::pesewas($owing) : null,
                 $bill === null ? null : InstalmentSchedule::next($bill, $owing),
+                $riders->has($link->student_id),
             );
         })->all());
     }

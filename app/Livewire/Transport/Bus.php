@@ -5,6 +5,7 @@ namespace App\Livewire\Transport;
 use App\Actions\Pickup\HandoverRules;
 use App\Actions\Transport\RunTrip;
 use App\Enums\TripStatus;
+use App\Models\BusAbsence;
 use App\Models\BusRider;
 use App\Models\BusRoute;
 use App\Models\BusTrip;
@@ -81,7 +82,7 @@ class Bus extends Component
     }
 
     /**
-     * @return Collection<int, array{rider: BusRider, mark: BusTripMark|null}>
+     * @return Collection<int, array{rider: BusRider, mark: BusTripMark|null, away: BusAbsence|null}>
      */
     #[Computed]
     public function sheet(): Collection

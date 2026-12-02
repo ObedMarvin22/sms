@@ -19,5 +19,6 @@ final readonly class ParentChild
         public ?Money $balance,
         /** @var array{due_on: CarbonImmutable, amount: Money, overdue: bool}|null */
         public ?array $nextDue = null,
+        public bool $bus = false, // rides the school bus (Sprint 16)
     ) {}
 }
