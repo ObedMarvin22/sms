@@ -2450,3 +2450,21 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   and the same dates will show on the HR overview and the dashboard (step 6). The plan said "in
   the app and by email".
 
+## 2026-12-02 — Leave types and balances (Sprint 14, step 3)
+
+- **HR → Leave types** (`hr.manage`): an empty school is offered the usual types in one click:
+  annual 15 working days, sick (no limit, recorded), maternity 84 calendar days (12 weeks,
+  women), paternity 5 working days (men), compassionate 3, study (no limit, unpaid). Each school
+  changes any; a type is switched off rather than deleted, so past leave keeps its name.
+- **The leave year is the academic year.** Schools plan in academic years; a calendar-year
+  leave year would split a school year in two.
+- **Working days** skip weekends and public holidays and closures on the school calendar;
+  calendar-day types (maternity) count every day. A request keeps the days worked out when it
+  was made, so a holiday added later never changes it.
+- **Balances** per person and year: the type's days (or their own, for part-time or someone who
+  joined mid-year), plus days carried over (up to the type's limit), less approved and pending
+  leave. Shown on the staff file; HR staff adjust a person's days, never below what they have
+  already taken or asked for. Changes to types and a person's days are logged.
+- The leave requests table came in this step, since balances count it; asking and approving is
+  step 4.
+

@@ -99,6 +99,40 @@
                     @endforeach
                 </dl>
             </section>
+            @php $balances = $this->balances(); @endphp
+            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700/80 dark:bg-zinc-900 lg:col-span-2" data-test="leave">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <flux:heading>{{ __('Leave this year') }}</flux:heading>
+                </div>
+                @if ($balances === [])
+                    <flux:text size="sm">{{ __('No leave types set up yet.') }}@if ($edit) <flux:link :href="route('hr.leave-types')" wire:navigate>{{ __('Set them up') }}</flux:link>@endif</flux:text>
+                @else
+                    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($balances as $b)
+                            <div class="rounded-lg border border-zinc-200 p-3 dark:border-zinc-700" wire:key="bal-{{ $b['type']->id }}">
+                                <div class="flex items-start justify-between gap-2">
+                                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ $b['type']->name }}</p>
+                                    @if ($edit && $b['type']->limited())
+                                        <button type="button" wire:click="startLeave({{ $b['type']->id }})" class="text-xs font-medium text-zinc-500 hover:text-zinc-900 hover:underline dark:hover:text-zinc-100">{{ __('Adjust') }}</button>
+                                    @endif
+                                </div>
+                                @if ($b['left'] === null)
+                                    <p class="mt-1 text-sm text-zinc-500">{{ __('No limit · :n days taken', ['n' => $b['taken']]) }}</p>
+                                @else
+                                    <p class="mt-1 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-white">{{ $b['left'] }}<span class="text-sm font-normal text-zinc-500"> {{ __('of :n days left', ['n' => $b['days'] + $b['carried']]) }}</span></p>
+                                    <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800" aria-hidden="true">
+                                        <div class="h-full rounded-full bg-sky-600" style="width: {{ ($b['days'] + $b['carried']) > 0 ? min(100, ($b['taken'] + $b['pending']) * 100 / ($b['days'] + $b['carried'])) : 0 }}%"></div>
+                                    </div>
+                                    <p class="mt-1.5 text-xs text-zinc-500">
+                                        {{ __(':taken taken', ['taken' => $b['taken']]) }}@if ($b['pending']) · {{ __(':n waiting', ['n' => $b['pending']]) }}@endif @if ($b['carried']) · {{ __(':n carried over', ['n' => $b['carried']]) }}@endif @if ($b['own']) · {{ __('own days') }}@endif
+                                    </p>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
+
             <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700/80 dark:bg-zinc-900 lg:col-span-2" data-test="documents">
                 <div class="mb-3 flex items-center justify-between gap-3">
                     <flux:heading class="flex items-center gap-2"><flux:icon.lock-closed variant="micro" class="text-zinc-400" />{{ __('Documents') }}</flux:heading>
@@ -142,6 +176,21 @@
     </div>
 
     @if ($edit)
+        <flux:modal name="staff-leave" class="md:w-[26rem]">
+            <form wire:submit="saveLeave" class="flex flex-col gap-4">
+                <flux:heading size="lg">{{ __('Leave days this year') }}</flux:heading>
+                <flux:text size="sm">{{ __('For someone part-time or who joined during the year. Leave it at the usual number otherwise.') }}</flux:text>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div><flux:input wire:model="leaveDays" :label="__('Days')" inputmode="numeric" /><flux:error name="days" /></div>
+                    <div><flux:input wire:model="leaveCarried" :label="__('Carried over')" inputmode="numeric" /><flux:error name="carried" /></div>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <flux:modal.close><flux:button variant="ghost">{{ __('Cancel') }}</flux:button></flux:modal.close>
+                    <flux:button type="submit" variant="primary">{{ __('Save') }}</flux:button>
+                </div>
+            </form>
+        </flux:modal>
+
         <flux:modal name="staff-document" class="md:w-[30rem]">
             <form wire:submit="addDocument" class="flex flex-col gap-4">
                 <flux:heading size="lg">{{ __('Add a document') }}</flux:heading>

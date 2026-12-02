@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Staff;
 
+use App\Actions\Hr\LeaveBalances;
 use App\Actions\Hr\SaveStaffFile;
 use App\Actions\Hr\StaffDocuments;
 use App\Actions\Hr\StaffFileAccess;
@@ -9,6 +10,8 @@ use App\Actions\Timetable\TimetableAccess;
 use App\Enums\PayMethod;
 use App\Enums\StaffDocumentKind;
 use App\Enums\StaffKind;
+use App\Models\AcademicYear;
+use App\Models\LeaveType;
 use App\Models\Staff;
 use App\Models\StaffDocument;
 use App\Models\User;
@@ -48,6 +51,12 @@ class File extends Component
 
     /** @var TemporaryUploadedFile|null */
     public $upload = null;
+
+    public ?int $leaveTypeId = null;
+
+    public string $leaveDays = '';
+
+    public string $leaveCarried = '0';
 
     public function mount(?int $staff = null): void
     {
@@ -118,6 +127,50 @@ class File extends Component
         $this->editing = null;
         Flux::modal('staff-file')->close();
         Flux::toast(variant: 'success', text: __('Staff file saved.'));
+    }
+
+    /**
+     * This academic year's leave balances.
+     *
+     * @return list<array{type: LeaveType, days: int|null, carried: int, taken: int, pending: int, left: int|null, own: bool}>
+     */
+    public function balances(): array
+    {
+        $year = AcademicYear::current()->first();
+
+        return $year === null ? [] : app(LeaveBalances::class)->for($this->staff(), $year);
+    }
+
+    public function startLeave(int $typeId): void
+    {
+        abort_unless($this->canEdit(), 403);
+        $row = collect($this->balances())->first(fn ($r) => $r['type']->id === $typeId);
+        abort_if($row === null, 404);
+        $this->resetErrorBag();
+        $this->leaveTypeId = $typeId;
+        $this->leaveDays = (string) $row['days'];
+        $this->leaveCarried = (string) $row['carried'];
+        Flux::modal('staff-leave')->show();
+    }
+
+    public function saveLeave(LeaveBalances $balances): void
+    {
+        $year = AcademicYear::current()->first();
+        if ($year === null || $this->leaveTypeId === null) {
+            return;
+        }
+        $type = LeaveType::findOrFail($this->leaveTypeId);
+        try {
+            $days = trim($this->leaveDays);
+            $balances->set($this->user(), $this->staff(), $type, $year,
+                $days === '' || (int) $days === $type->days_per_year ? null : (ctype_digit($days) ? (int) $days : -1), (int) $this->leaveCarried);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        Flux::modal('staff-leave')->close();
+        Flux::toast(variant: 'success', text: __('Leave days saved.'));
     }
 
     /**
