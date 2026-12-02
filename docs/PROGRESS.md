@@ -536,3 +536,30 @@ Done when:
 
 **STOP for review.**
 
+### Sprint 15 — payroll (started 2026-12-02, Obed's choice)
+
+Choices (Obed, "Go" with the recommendations and the rates as listed): `payroll.manage` for the
+bursar and proprietor, `payroll.approve` for the proprietor (both sensitive; nobody approves a
+payroll they submitted); part months and unpaid leave by calendar days; loans and advances with
+balances; payslips in the app (one combined PDF to print), not emailed; SSNIT and GRA files as
+clean Excel until their own templates are to hand. Bonus and overtime are ordinary taxable pay
+for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 Sep 2026; SSNIT
+5.5% + 13%, 13.5% to Tier 1, GH₵587.79 to GH₵69,000.
+
+- [x] 1. Tax and SSNIT rates (console) and the calculator, tested to the pesewa.
+- [ ] 2. Pay details per person: basic, allowances, deductions, loans.
+- [ ] 3. The monthly run: draft, submit, approve, paid, locked.
+- [ ] 4. Payslips and My payslips.
+- [ ] 5. Payment lists, SSNIT and GRA files, deadline reminders.
+- [ ] 6. Corrections and payroll analytics.
+- [ ] 7. Demo payroll; full suite; summary.
+
+Done when:
+- [x] PAYE and SSNIT match worked examples to the pesewa, including band edges and the SSNIT limits (tested)
+- [ ] an approved or paid month never changes (tested)
+- [ ] salaries are seen only by payroll staff and the person themself (tested)
+- [ ] every change to pay details, runs and corrections is in the activity log
+- [ ] local suite green
+
+**STOP for review.**
+

@@ -2,6 +2,7 @@
 
 use App\Models\Activity;
 use App\Models\Concerns\BelongsToSchool;
+use App\Models\PayrollRates;
 use App\Models\PaystackEvent;
 use App\Models\Plan;
 use App\Models\SaasInvoice;
@@ -29,6 +30,8 @@ const PLATFORM_MODELS = [
     SaasInvoice::class,
     SaasInvoiceSequence::class,
     SaasPayment::class,
+    // Ghana's PAYE bands and SSNIT rates (Sprint 15): national law, the same for every school.
+    PayrollRates::class,
 ];
 
 arch('school-owned models use BelongsToSchool')
