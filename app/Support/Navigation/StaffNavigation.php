@@ -30,6 +30,8 @@ final class StaffNavigation
             new NavItem('Change requests', 'pencil-square', 'change-requests.index', PermissionKey::StudentsManage, 'People'),
             new NavItem('Promotion', 'arrow-trending-up', 'students.promotion', PermissionKey::StudentsManage, 'People'),
             new NavItem('Staff', 'users', 'staff.index', PermissionKey::StaffManage, 'People'),
+            new NavItem('My bus', 'map-pin', 'transport.bus', 'ride-bus', 'Transport'),
+            new NavItem('Transport today', 'signal', 'transport.today', PermissionKey::TransportManage, 'Transport'),
             new NavItem('Routes and buses', 'truck', 'transport.routes', PermissionKey::TransportManage, 'Transport'),
             new NavItem('Bus riders', 'user-group', 'transport.riders', PermissionKey::TransportManage, 'Transport'),
             new NavItem('Monthly payroll', 'calculator', 'payroll.runs', 'view-payroll', 'Payroll', ['payroll.run']),

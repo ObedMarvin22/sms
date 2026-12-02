@@ -115,8 +115,10 @@ use App\Livewire\Timetable\BellSchedules;
 use App\Livewire\Timetable\Builder as TimetableBuilder;
 use App\Livewire\Timetable\PeriodTargets;
 use App\Livewire\Timetable\View as TimetableView;
+use App\Livewire\Transport\Bus as TransportBus;
 use App\Livewire\Transport\Riders as TransportRiders;
 use App\Livewire\Transport\Routes as TransportRoutes;
+use App\Livewire\Transport\Today as TransportToday;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -212,6 +214,11 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:'.PermissionKey::TransportManage->value, 'school.ready'])->group(function () {
                 Route::livewire('transport/routes', TransportRoutes::class)->name('transport.routes');
                 Route::livewire('transport/riders', TransportRiders::class)->name('transport.riders');
+                Route::livewire('transport/today', TransportToday::class)->name('transport.today');
+            });
+            Route::middleware(['can:ride-bus', 'school.ready'])->group(function () {
+                Route::livewire('transport/bus', TransportBus::class)->name('transport.bus');
+                Route::get('transport/photos/{kind}/{id}', PickupPhotoController::class)->whereIn('kind', ['person', 'substitute', 'restriction'])->whereNumber('id')->name('transport.photo');
             });
             Route::middleware(['can:view-payroll', 'school.ready'])->group(function () {
                 Route::livewire('payroll/pay', PayrollPayDetails::class)->name('payroll.pay');

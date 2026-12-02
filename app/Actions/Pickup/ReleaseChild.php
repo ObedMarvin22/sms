@@ -92,6 +92,32 @@ class ReleaseChild
     }
 
     /**
+     * Checks a collector from the child's approved list the same way the gate does: a guardian
+     * by face, a pickup person by PIN and face, a substitute by one-time code and face. Used by
+     * the bus attendant for a pupil who must be met at the stop (Sprint 16). Returns who it was.
+     *
+     * @param  array{id?: int|string|null, code?: string|null, face_checked?: bool}  $input
+     * @return array{collector_kind: PickupCollector, guardian_id?: int, pickup_person_id?: int, one_time_pickup_id?: int, collector_name: string}
+     */
+    public function verifyCollector(User $staff, Student $student, PickupCollector $kind, array $input): array
+    {
+        $options = HandoverRules::optionsFor($student, now()->toImmutable());
+        $id = (int) ($input['id'] ?? 0);
+        $face = (bool) ($input['face_checked'] ?? false);
+        $record = match ($kind) {
+            PickupCollector::Guardian => $this->guardian($options['guardians'], $id, $face),
+            PickupCollector::PickupPerson => $this->person($options['persons'], $id, (string) ($input['code'] ?? ''), $face, $staff),
+            PickupCollector::Substitute => $this->substitute($options['substitutes'], $id, (string) ($input['code'] ?? ''), $face),
+            default => throw ValidationException::withMessages(['id' => 'Choose someone on the approved pickup list.']),
+        };
+
+        return array_filter([
+            'collector_kind' => $kind, 'guardian_id' => $record['guardian_id'] ?? null, 'pickup_person_id' => $record['pickup_person_id'] ?? null,
+            'one_time_pickup_id' => $record['one_time_pickup_id'] ?? null,
+        ]) + ['collector_name' => (string) $record['collector_name']];
+    }
+
+    /**
      * The child is kept: the person could not be verified. Guardians are told at once.
      */
     public function hold(User $staff, Student $student, string $name, string $notes): Pickup

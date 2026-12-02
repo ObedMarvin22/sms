@@ -2652,3 +2652,24 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - Alternatives: one seat count across all routes of a bus (rejected: blocks second rounds);
   working out "must be met" from the class each time (rejected: no way to flag an older pupil).
 
+## 2026-12-02 — Bus trips (Sprint 16, step 3)
+
+- **One trip per route, direction and day**, started from the attendant's phone (Transport → My
+  bus). Each rider gets one mark: on the bus, not here, dropped off (at school in the morning, at
+  their stop in the afternoon) or back to school. Riders are listed in stop order, reversed in the
+  afternoon. "Arrived at school" marks everyone still on the bus as at school; the afternoon trip
+  cannot finish while anyone is on the bus.
+- **Must be met:** the attendant hands the pupil only to someone on their approved list, checked
+  exactly as at the gate (`ReleaseChild::verifyCollector`): a guardian who may pick up by face; a
+  pickup person by PIN and face; today's substitute by one-time code and face. Restricted people are
+  never offered. The collector is stored on the mark. Otherwise the pupil comes back to school.
+- **The office is told** on Transport today, which refreshes every 15 seconds (polling, as the
+  shared-hosting rules require) and lists pupils brought back to school at the top. Parents are
+  told in step 4.
+- **Who marks:** the route's named driver or attendant (`transport.board`), or anyone with
+  `transport.manage` for any route. Bus staff may see the pickup photos of pupils on their routes
+  only, for the face check.
+- Alternatives: creating a gate `Pickup` record for each bus hand-over (rejected: it would show the
+  pupil as collected at the gate and send a second notice); hand-over by name only, without the PIN
+  (rejected: weaker than the gate, and the PIN is what pickup persons already carry).
+
