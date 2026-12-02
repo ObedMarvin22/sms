@@ -20,6 +20,7 @@ use App\Http\Controllers\SaasInvoicePdfController;
 use App\Http\Controllers\SchoolDocumentFileController;
 use App\Http\Controllers\SchoolLogoController;
 use App\Http\Controllers\StaffDocumentController;
+use App\Http\Controllers\StaffListController;
 use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
@@ -76,6 +77,7 @@ use App\Livewire\Homework\Index as HomeworkIndex;
 use App\Livewire\Hr\Leave as HrLeave;
 use App\Livewire\Hr\LeaveTypes as HrLeaveTypes;
 use App\Livewire\Hr\MyLeave as HrMyLeave;
+use App\Livewire\Hr\Overview as HrOverview;
 use App\Livewire\Hr\StaffToday as HrStaffToday;
 use App\Livewire\Invitations\AcceptInvitation;
 use App\Livewire\Meetings\Day as MeetingsDay;
@@ -189,10 +191,12 @@ Route::domain('{school}.'.config('app.base_domain'))
             });
             Route::middleware(['can:'.PermissionKey::HrManage->value, 'school.ready'])->group(function () {
                 Route::livewire('hr/leave-types', HrLeaveTypes::class)->name('hr.leave-types');
+                Route::get('hr/staff.xlsx', StaffListController::class)->name('hr.staff-list');
             });
             Route::middleware(['can:manage-leave', 'school.ready'])->group(function () {
                 Route::livewire('hr/leave', HrLeave::class)->name('hr.leave');
                 Route::livewire('hr/staff-today', HrStaffToday::class)->name('hr.staff-today');
+                Route::livewire('hr', HrOverview::class)->name('hr.overview');
             });
 
             // Online admissions (Sprint 11).
