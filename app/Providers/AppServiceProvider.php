@@ -162,6 +162,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-payroll', fn (User $user): bool => $user->can(PermissionKey::PayrollManage->value)
             || $user->can(PermissionKey::PayrollApprove->value));
 
+        // Payslips (Sprint 15): payroll staff, and anyone working here (for their own).
+        Gate::define('view-payslips', fn (User $user): bool => $user->can('view-payroll') || TimetableAccess::staffFor($user) !== null);
+
         // Staff leave (Sprint 14): those who decide it and those who manage HR.
         Gate::define('manage-leave', fn (User $user): bool => $user->can(PermissionKey::LeaveApprove->value)
             || $user->can(PermissionKey::HrManage->value));

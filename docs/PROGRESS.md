@@ -549,7 +549,7 @@ for now (GRA's special rates to be confirmed). Rates: GRA monthly bands from 1 S
 - [x] 1. Tax and SSNIT rates (console) and the calculator, tested to the pesewa.
 - [x] 2. Pay details per person: basic, allowances, deductions, loans.
 - [x] 3. The monthly run: draft, submit, approve, paid, locked.
-- [ ] 4. Payslips and My payslips.
+- [x] 4. Payslips and My payslips.
 - [ ] 5. Payment lists, SSNIT and GRA files, deadline reminders.
 - [ ] 6. Corrections and payroll analytics.
 - [ ] 7. Demo payroll; full suite; summary.

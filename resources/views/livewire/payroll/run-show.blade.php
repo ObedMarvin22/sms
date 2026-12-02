@@ -17,6 +17,7 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-2">
+            <flux:button size="sm" variant="ghost" icon="document-arrow-down" :href="route('payroll.payslips', $run->id)">{{ __('All payslips (PDF)') }}</flux:button>
             @if ($draft && $this->canManage())
                 <flux:button size="sm" variant="ghost" icon="arrow-path" wire:click="recompute">{{ __('Work out again') }}</flux:button>
                 <flux:button size="sm" variant="ghost" icon="plus" wire:click="startOneOff">{{ __('One-off line') }}</flux:button>
@@ -61,7 +62,7 @@
             @forelse ($slips as $p)
                 <flux:table.row :key="'p'.$p->id">
                     <flux:table.cell>
-                        <span class="font-medium">{{ $p->snapshot['name'] }}</span>
+                        <a href="{{ route('payroll.payslip', $p->id) }}" class="font-medium hover:underline">{{ $p->snapshot['name'] }}</a>
                         <span class="block text-xs text-zinc-500">
                             {{ $p->lines->where('kind', 'pay')->pluck('label')->join(', ') }}@if ($p->days_paid < $p->days_in_month) · <span class="text-amber-700 dark:text-amber-400">{{ __(':d of :n days', ['d' => $p->days_paid, 'n' => $p->days_in_month]) }}</span>@endif
                         </span>

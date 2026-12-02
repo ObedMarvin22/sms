@@ -37,6 +37,7 @@ final class StaffNavigation
             new NavItem('Leave', 'sun', 'hr.leave', 'manage-leave', 'HR'),
             new NavItem('Leave types', 'calendar-days', 'hr.leave-types', PermissionKey::HrManage, 'HR'),
             new NavItem('My leave', 'calendar', 'leave.mine', 'view-timetable', 'HR'),
+            new NavItem('My payslips', 'document-text', 'payroll.mine', 'view-timetable', 'HR'),
 
             new NavItem('Messages', 'chat-bubble-left-right', 'messages.index', PermissionKey::MessagesParents, 'Parents'),
             new NavItem('Message review', 'shield-check', 'messages.review', PermissionKey::AuditView, 'Parents'),

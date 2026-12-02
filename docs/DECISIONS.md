@@ -2577,3 +2577,17 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   a snapshot of the person's details (encrypted, since it holds account numbers), so it reads the
   same even after their file changes.
 
+## 2026-12-02 — Payslips (Sprint 15, step 4)
+
+- **Payslip PDF** (one A4 page each): the person's details from the payslip's snapshot, pay lines
+  (untaxed ones marked), what was taken off (SSNIT on its base, PAYE on chargeable income,
+  deductions, loan repayments), take-home, what the school paid to SSNIT and how it splits
+  between Tier 1 and Tier 2, what is left on each loan, and this calendar year so far (approved
+  months). Only the last four digits of an account or mobile money number are printed.
+- **My payslips** (HR menu): a member of staff's payslips from approved months; drafts are never
+  shown to staff (a draft's PDF says "draft, not approved" for payroll staff). Others' payslips
+  answer "not found", like other people's private records.
+- **All payslips in one PDF** for payroll staff to print and hand out (choice D); none are emailed.
+- Submitting works a draft out again, so its payslips are recreated; links to a payslip are only
+  handed to staff once it is approved and fixed.
+
