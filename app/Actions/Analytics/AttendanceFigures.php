@@ -42,14 +42,14 @@ class AttendanceFigures
      *
      * @return list<array{start: string, rate: float|null, present: int, total: int}>
      */
-    public function weekly(Term $term, ?int $classId = null): array
+    public function weekly(Term $term, ?int $classId = null, ?int $streamId = null): array
     {
         $end = CarbonImmutable::today()->min($term->ends_on);
         $first = $term->starts_on->startOfWeek();
         if ($end->lt($term->starts_on)) {
             return [];
         }
-        $byWeek = $this->records($term->starts_on, $end, $classId)
+        $byWeek = $this->records($term->starts_on, $end, $classId, $streamId)
             ->selectRaw('attendance_sessions.date AS day, attendance_records.status, COUNT(*) AS n')
             ->groupBy('attendance_sessions.date', 'attendance_records.status')->toBase()->get();
 
@@ -171,13 +171,13 @@ class AttendanceFigures
      *
      * @return list<array{student_id: int, name: string, stream: string, marked: int, present: int, late: int, absent: int, excused: int, rate: float}>
      */
-    public function byPupil(Term $term, ?int $classId = null): array
+    public function byPupil(Term $term, ?int $classId = null, ?int $streamId = null): array
     {
         $end = CarbonImmutable::today()->min($term->ends_on);
         if ($end->lt($term->starts_on)) {
             return [];
         }
-        $marks = $this->records($term->starts_on, $end, $classId)
+        $marks = $this->records($term->starts_on, $end, $classId, $streamId)
             ->selectRaw('attendance_records.student_id, attendance_records.status, COUNT(*) AS n')
             ->groupBy('attendance_records.student_id', 'attendance_records.status')->toBase()->get()->groupBy('student_id');
         $students = Student::with('currentEnrolment.stream')->whereIn('id', $marks->keys())->get()->keyBy('id');
@@ -210,11 +210,12 @@ class AttendanceFigures
     /**
      * @return Builder<AttendanceRecord>
      */
-    private function records(CarbonImmutable $from, CarbonImmutable $to, ?int $classId): Builder
+    private function records(CarbonImmutable $from, CarbonImmutable $to, ?int $classId, ?int $streamId = null): Builder
     {
         return AttendanceRecord::query()
             ->join('attendance_sessions', 'attendance_sessions.id', '=', 'attendance_records.attendance_session_id')
             ->whereBetween('attendance_sessions.date', [$from->toDateString(), $to->toDateString()])
-            ->when($classId !== null, fn ($q) => $q->join('streams', 'streams.id', '=', 'attendance_sessions.stream_id')->where('streams.school_class_id', $classId));
+            ->when($classId !== null, fn ($q) => $q->join('streams', 'streams.id', '=', 'attendance_sessions.stream_id')->where('streams.school_class_id', $classId))
+            ->when($streamId !== null, fn ($q) => $q->where('attendance_sessions.stream_id', $streamId));
     }
 }

@@ -9,7 +9,7 @@
             <flux:heading size="xl">{{ __('Fees') }}</flux:heading>
             <flux:text>{{ __('Every total here comes from the finance reports, so the two always agree.') }}</flux:text>
         </div>
-        @include('livewire.analytics.filters')
+        @include('livewire.analytics.filters', ['export' => 'fees'])
     </div>
 
     @if ($figures === null)

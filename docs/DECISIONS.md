@@ -2384,3 +2384,22 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   this year (teaching assignments), on the same page heads see, marked "For internal use".
   Teachers cannot open the page.
 
+## 2026-12-02 — Pupils and families, the class teacher's panel, taking it away (Sprint 13, step 6)
+
+- **Analytics → Pupils and families:** on roll by class (girls and boys), who joined (admitted
+  after the first day of term) and left (withdrawn or transferred out), this academic year's
+  applications by where each stands now, and PTA meetings (booked, walk-ins, came).
+- **Applications "where they stand", not a funnel:** the system keeps each application's
+  current status, not the path it took, so a true funnel (how many ever reached interview)
+  would be a guess. In analytics a new application reads "Waiting for a decision" (the parent's
+  word "Received" clashed with "all applications received").
+- **The class teacher's panel** (choice A) on their dashboard: their own class only, with this
+  term's attendance by week, today's register (a button to take it), pupils below the line,
+  and the class's average once results are compiled.
+- **Taking it away (choice F):** each analytics page downloads as an **Excel workbook (a sheet
+  per panel) or PDF**, through the same export the finance reports use, rather than CSV files.
+  Excel opens anywhere a CSV does and keeps each panel separate. The "Term at a glance" PDF is
+  one A4 page (checked with the demo data): pupils, attendance, results and, with finance, fees
+  as headline figures; attendance by class; results by subject; fees; admissions; PTA meetings.
+  Fee figures only for staff with finance.view.
+

@@ -15,7 +15,7 @@
             <flux:heading size="xl">{{ __('Results') }}</flux:heading>
             <flux:text>{{ __('From the compiled term results: each pupil\'s total out of 100 in each subject, as on the report card. :pass or more is a pass.', ['pass' => ResultFigures::PASS_MARK]) }}</flux:text>
         </div>
-        @include('livewire.analytics.filters')
+        @include('livewire.analytics.filters', ['export' => 'results'])
     </div>
 
     @if ($figures === null || $figures['count'] === 0)
