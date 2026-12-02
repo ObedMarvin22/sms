@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             $this->call(DemoFeesSeeder::class); // the whole school billed, eight weeks of payments
             $this->call(DemoAttendanceSeeder::class); // a term of registers for the attendance dashboards
             $this->call(DemoMeetingsSeeder::class); // a PTA meeting with booking open, and families booked
+            $this->call(DemoHrSeeder::class); // staff files, leave and four weeks of sign-ins
         }
     }
 }

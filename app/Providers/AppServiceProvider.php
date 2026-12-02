@@ -153,6 +153,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-applications', fn (User $user): bool => $user->can(PermissionKey::AdmissionsManage->value)
             || $user->can(PermissionKey::PaymentsRecord->value));
 
+        // Staff files (Sprint 14): staff see their own; HR and staff managers see others'.
+        // Which file and which parts of it: StaffFileAccess, checked on the page.
+        Gate::define('view-staff-files', fn (User $user): bool => $user->can(PermissionKey::HrManage->value)
+            || $user->can(PermissionKey::StaffManage->value) || TimetableAccess::staffFor($user) !== null);
+
         // Staff leave (Sprint 14): those who decide it and those who manage HR.
         Gate::define('manage-leave', fn (User $user): bool => $user->can(PermissionKey::LeaveApprove->value)
             || $user->can(PermissionKey::HrManage->value));

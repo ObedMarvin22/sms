@@ -2509,3 +2509,16 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
 - **Staff list download** (Excel, HR staff only): employment details only. Private details never
   leave the app in a download.
 
+## 2026-12-02 — Demo HR data (Sprint 14, step 7)
+
+- **DemoHrSeeder** (full seed, after the PTA meetings): every member of staff gets a kind
+  (mostly permanent, some contract, a national service person), a department from the classes
+  they teach, a grade, start date, gender, made-up private details and a way to be paid; two
+  contracts and a teaching licence end within the month, to show the reminders; the usual
+  leave types, some leave taken this year, two requests waiting and someone on leave today; and
+  four weeks of sign-ins on working days (about 5% late), with today left for the demo user.
+  The same every run; a school with sign-ins already is left alone.
+- **Route gate for staff files:** the route guard test needs a `can:` check on every signed-in
+  screen, so the staff file routes need `view-staff-files` (an active staff record, or
+  `staff.manage` or `hr.manage`); which file and which parts are still checked on the page.
+
