@@ -2518,4 +2518,7 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   leave types, some leave taken this year, two requests waiting and someone on leave today; and
   four weeks of sign-ins on working days (about 5% late), with today left for the demo user.
   The same every run; a school with sign-ins already is left alone.
+- **Route gate for staff files:** the route guard test needs a `can:` check on every signed-in
+  screen, so the staff file routes need `view-staff-files` (an active staff record, or
+  `staff.manage` or `hr.manage`); which file and which parts are still checked on the page.
 

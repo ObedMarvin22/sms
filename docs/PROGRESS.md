@@ -511,7 +511,7 @@ Done when:
 
 **STOP for review.**
 
-### Sprint 14 — HR: staff records, leave and attendance (started 2026-12-02, Obed's choice)
+### Sprint 14 — HR: staff records, leave and attendance (done 2026-12-02, Obed's choice)
 
 Choices (Obed, "Go" with the recommendations): `hr.manage` for the proprietor and
 administrator, `leave.approve` for the headteacher and proprietor (both sensitive); private
@@ -526,13 +526,13 @@ staff (permanent, contract, part-time, national service, volunteer). Sprint 15 i
 - [x] 4. Asking for and approving leave; who is away.
 - [x] 5. Staff sign-in and today's board.
 - [x] 6. HR overview and staff list download.
-- [ ] 7. Demo staff files, leave and sign-ins; full suite; summary.
+- [x] 7. Demo staff files, leave and sign-ins; full suite; summary.
 
 Done when:
-- [ ] private staff details cannot be seen or changed without `hr.manage`, except by staff seeing their own (tested)
-- [ ] a leave balance never goes below zero, and leave days skip weekends and holidays (tested)
-- [ ] every change to staff details, documents and leave is in the activity log
-- [ ] local suite green
+- [x] private staff details cannot be seen or changed without `hr.manage`, except by staff seeing their own (tested)
+- [x] a leave balance never goes below zero, and leave days skip weekends and holidays (tested)
+- [x] every change to staff details, documents and leave is in the activity log
+- [x] local suite green (1,867 passed, 2 skipped, 2026-12-02)
 
 **STOP for review.**
 
