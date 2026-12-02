@@ -2604,3 +2604,16 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   email three days before, on the day and the day after while unpaid (`payroll:deadlines`,
   08:00); marking it "paid over" on the month stops them, and is logged.
 
+## 2026-12-02 — Payroll corrections and cost (Sprint 15, step 6)
+
+- **Corrections** ("Correct" on an approved month's payslip): pay still owed or an overpayment to
+  take back, with a reason, into the next open month (the month after the last approved one).
+  The approved payslip never changes; the new payslip shows "Correction for October 2026: …".
+  Pay still owed is taxed in the month it is paid, at that month's rates (simple and how most
+  payroll does it; GRA allows the earlier month to be re-filed instead, which is out of scope).
+  A correction can be withdrawn while its month is not yet submitted; logged both ways.
+- **Payroll at a glance** on Monthly payroll, for payroll staff only: cost to the school (gross
+  plus the school's 13% SSNIT) and take-home for the last twelve approved months, and the latest
+  month's cost by department (from the payslips' snapshots). Kept out of the analytics pages,
+  since heads there may not see salaries.
+

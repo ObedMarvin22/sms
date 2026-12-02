@@ -2,8 +2,11 @@
 
 namespace App\Livewire\Payroll;
 
+use App\Actions\Payroll\CorrectPayslip;
+use App\Actions\Payroll\PayrollLock;
 use App\Actions\Payroll\RunPayroll;
 use App\Enums\PermissionKey;
+use App\Models\PayrollAdjustment;
 use App\Models\PayrollRun;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -40,6 +43,28 @@ class Runs extends Component
     public function runs(): Collection
     {
         return PayrollRun::orderByDesc('month')->get()->toBase();
+    }
+
+    /**
+     * Corrections waiting to go into a month not yet approved.
+     *
+     * @return Collection<int, PayrollAdjustment>
+     */
+    public function corrections(): Collection
+    {
+        $locked = PayrollLock::lastLocked();
+
+        return PayrollAdjustment::whereNotNull('corrects_payslip_id')
+            ->when($locked !== null, fn ($q) => $q->whereDate('month', '>', $locked))->orderBy('month')->get()->toBase();
+    }
+
+    public function withdraw(int $id, CorrectPayslip $correct): void
+    {
+        try {
+            $correct->withdraw($this->user(), PayrollAdjustment::findOrFail($id));
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+        }
     }
 
     public function start(RunPayroll $payroll): void

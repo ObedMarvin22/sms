@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Payroll;
 
+use App\Actions\Payroll\CorrectPayslip;
 use App\Actions\Payroll\PayrollFiles;
 use App\Actions\Payroll\RunPayroll;
 use App\Enums\PayrollStatus;
@@ -44,6 +45,11 @@ class RunShow extends Component
     public string $paidOn = '';
 
     public string $filedOn = '';
+
+    public ?int $correcting = null;
+
+    /** @var array<string, mixed> */
+    public array $correction = ['kind' => 'pay', 'label' => '', 'amount' => '', 'taxable' => true, 'reason' => ''];
 
     public function mount(int $run): void
     {
@@ -162,6 +168,28 @@ class RunShow extends Component
     public function markFiled(string $which, PayrollFiles $files): void
     {
         $this->attempt(fn () => $files->markFiled($this->user(), $this->run(), $which, $this->filedOn), $which === 'ssnit' ? __('SSNIT marked paid over.') : __('PAYE marked paid over.'));
+    }
+
+    public function startCorrection(int $payslipId): void
+    {
+        abort_unless($this->canManage() && $this->run()->status->locked(), 403);
+        $this->resetErrorBag();
+        $this->correcting = Payslip::where('payroll_run_id', $this->runId)->findOrFail($payslipId)->id;
+        $this->correction = ['kind' => 'pay', 'label' => '', 'amount' => '', 'taxable' => true, 'reason' => ''];
+        Flux::modal('correct')->show();
+    }
+
+    public function saveCorrection(CorrectPayslip $correct): void
+    {
+        if ($this->correcting === null) {
+            return;
+        }
+        $this->attempt(fn () => $correct->handle($this->user(), Payslip::with('run')->findOrFail($this->correcting), (string) $this->correction['kind'],
+            (string) $this->correction['label'], (string) $this->correction['amount'], (bool) $this->correction['taxable'], (string) $this->correction['reason']),
+            __('Correction added to :month.', ['month' => CorrectPayslip::nextOpenMonth()->format('F Y')]));
+        if ($this->getErrorBag()->isEmpty()) {
+            Flux::modal('correct')->close();
+        }
     }
 
     public function discard(RunPayroll $payroll): void
