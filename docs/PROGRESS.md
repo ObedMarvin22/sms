@@ -499,7 +499,7 @@ a one-page "Term at a glance" PDF.
       age, instalments on track.
 - [x] 5. Results: averages and pass rates by class and subject, grade spread, term on term,
       falling averages, per-teacher averages for heads.
-- [ ] 6. Enrolment, admissions funnel, PTA turnout, the class teacher's panel, CSV and the
+- [x] 6. Enrolment, admissions funnel, PTA turnout, the class teacher's panel, CSV and the
       "Term at a glance" PDF.
 - [ ] 7. Speed, tenancy and screenshot checks; full suite; summary.
 

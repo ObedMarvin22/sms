@@ -14,7 +14,21 @@
             @endforeach
         </flux:select>
     @endif
-    <div class="ms-auto flex items-center gap-2 pb-2 text-xs text-zinc-500" wire:loading.class="opacity-50">
+    <div class="ms-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-2 pb-1">
+    @if (! empty($export))
+        @php $query = array_filter(['term' => $termId ?: null, 'class' => $classId ?: null]); @endphp
+        <flux:dropdown position="bottom" align="end">
+            <flux:button size="sm" icon="arrow-down-tray" icon:trailing="chevron-down">{{ __('Download') }}</flux:button>
+            <flux:menu>
+                <flux:menu.item icon="table-cells" :href="route('analytics.export', ['page' => $export, ...$query])">{{ __('Excel workbook') }}</flux:menu.item>
+                <flux:menu.item icon="document-text" :href="route('analytics.export', ['page' => $export, 'format' => 'pdf', ...$query])">{{ __('PDF') }}</flux:menu.item>
+            </flux:menu>
+        </flux:dropdown>
+    @endif
+    @if (! empty($glance))
+        <flux:button size="sm" icon="document-arrow-down" :href="route('analytics.glance', array_filter(['term' => $termId ?: null]))">{{ __('Term at a glance (PDF)') }}</flux:button>
+    @endif
+    <div class="flex items-center gap-2 text-xs text-zinc-500" wire:loading.class="opacity-50">
         @if ($figuresAt)
             <span>{{ __('Updated :time', ['time' => \Carbon\CarbonImmutable::parse($figuresAt)->format('H:i')]) }}</span>
             <span aria-hidden="true">·</span>
@@ -22,5 +36,6 @@
         <button type="button" wire:click="refreshFigures" class="inline-flex items-center gap-1 font-medium text-zinc-700 hover:underline dark:text-zinc-300">
             <flux:icon.arrow-path variant="micro" wire:loading.class="animate-spin" wire:target="refreshFigures" />{{ __('Refresh') }}
         </button>
+    </div>
     </div>
 </div>

@@ -10,7 +10,7 @@
             <flux:heading size="xl">{{ __('Attendance') }}</flux:heading>
             <flux:text>{{ __('Counted as the registers count it: present or late, of every mark made. Days with no register are left out.') }}</flux:text>
         </div>
-        @include('livewire.analytics.filters')
+        @include('livewire.analytics.filters', ['export' => 'attendance'])
     </div>
 
     @if ($figures === null)

@@ -2,6 +2,7 @@
 
 use App\Enums\PermissionKey;
 use App\Http\Controllers\AdmissionDocumentController;
+use App\Http\Controllers\AnalyticsExportController;
 use App\Http\Controllers\ChatAttachmentController;
 use App\Http\Controllers\ChatReviewAttachmentController;
 use App\Http\Controllers\ClassListPdfController;
@@ -31,6 +32,7 @@ use App\Livewire\Admissions\Intakes as AdmissionIntakes;
 use App\Livewire\Admissions\Track as AdmissionTrack;
 use App\Livewire\Analytics\Attendance as AnalyticsAttendance;
 use App\Livewire\Analytics\Fees as AnalyticsFees;
+use App\Livewire\Analytics\People as AnalyticsPeople;
 use App\Livewire\Analytics\Results as AnalyticsResults;
 use App\Livewire\Announcements\Documents as AnnouncementDocuments;
 use App\Livewire\Announcements\Index as AnnouncementsIndex;
@@ -261,6 +263,9 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:'.PermissionKey::AnalyticsView->value, 'school.ready'])->group(function () {
                 Route::livewire('analytics/attendance', AnalyticsAttendance::class)->name('analytics.attendance');
                 Route::livewire('analytics/results', AnalyticsResults::class)->name('analytics.results');
+                Route::livewire('analytics/people', AnalyticsPeople::class)->name('analytics.people');
+                Route::get('analytics/term.pdf', [AnalyticsExportController::class, 'glance'])->name('analytics.glance');
+                Route::get('analytics/{page}/export', [AnalyticsExportController::class, 'page'])->whereIn('page', ['attendance', 'fees', 'results', 'people'])->name('analytics.export');
                 Route::livewire('analytics/fees', AnalyticsFees::class)->middleware('can:view-fee-analytics')->name('analytics.fees');
             });
 

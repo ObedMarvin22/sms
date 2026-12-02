@@ -29,6 +29,11 @@
             <livewire:timetable.now-next />
         @endif
 
+        {{-- A class teacher's own class (Sprint 13). --}}
+        @if (\App\Livewire\Analytics\MyClass::streamsFor(auth()->user())->isNotEmpty())
+            <livewire:analytics.my-class />
+        @endif
+
         {{-- Heads and proprietors: the whole school (Sprint 13). The bursar keeps the finance summary. --}}
         @can(\App\Enums\PermissionKey::AnalyticsView->value)
             <livewire:analytics.overview />

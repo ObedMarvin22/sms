@@ -17,7 +17,7 @@
                 </flux:text>
             @endif
         </div>
-        @include('livewire.analytics.filters', ['withClass' => false])
+        @include('livewire.analytics.filters', ['withClass' => false, 'glance' => true])
     </div>
 
     @if ($figures['failed'])
