@@ -18,6 +18,7 @@ enum RoleKey: string
     case SubjectTeacher = 'subject_teacher';
     case HouseMaster = 'house_master';
     case GateStaff = 'gate_staff';
+    case BusAttendant = 'bus_attendant';
     case Parent = 'parent';
 
     public function label(): string
@@ -31,6 +32,7 @@ enum RoleKey: string
             self::SubjectTeacher => 'Subject teacher',
             self::HouseMaster => 'House master / mistress',
             self::GateStaff => 'Gate / pickup staff',
+            self::BusAttendant => 'Bus attendant / driver',
             self::Parent => 'Parent / Guardian',
         };
     }
@@ -66,6 +68,7 @@ enum RoleKey: string
                 P::AnalyticsView,
                 P::HrManage, P::LeaveApprove,
                 P::PayrollManage, P::PayrollApprove,
+                P::TransportManage, P::TransportBoard,
             ],
             self::Headteacher => [
                 P::SettingsManage, P::RolesManage, P::StaffManage,
@@ -80,6 +83,7 @@ enum RoleKey: string
                 P::AuditView,
                 P::AnalyticsView,
                 P::LeaveApprove,
+                P::TransportManage,
             ],
             self::Administrator => [
                 P::SettingsManage, P::RolesManage, P::StaffManage,
@@ -91,6 +95,7 @@ enum RoleKey: string
                 P::AuditView,
                 P::AnalyticsView,
                 P::HrManage,
+                P::TransportManage,
             ],
             self::Bursar => [
                 P::StudentsView,
@@ -117,6 +122,9 @@ enum RoleKey: string
             ],
             self::GateStaff => [
                 P::PickupRelease,
+            ],
+            self::BusAttendant => [
+                P::TransportBoard,
             ],
             self::Parent => [
                 P::PortalChildren,

@@ -32,6 +32,8 @@ enum PermissionKey: string
     case LeaveApprove = 'leave.approve'; // approve or decline staff leave (Sprint 14)
     case PayrollManage = 'payroll.manage'; // pay details and preparing the monthly payroll (Sprint 15)
     case PayrollApprove = 'payroll.approve'; // approving the monthly payroll (Sprint 15)
+    case TransportManage = 'transport.manage'; // routes, buses, riders, reports (Sprint 16)
+    case TransportBoard = 'transport.board'; // marking pupils on and off a bus (Sprint 16)
     case PortalChildren = 'portal.children';
 
     /**

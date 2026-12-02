@@ -115,6 +115,7 @@ use App\Livewire\Timetable\BellSchedules;
 use App\Livewire\Timetable\Builder as TimetableBuilder;
 use App\Livewire\Timetable\PeriodTargets;
 use App\Livewire\Timetable\View as TimetableView;
+use App\Livewire\Transport\Routes as TransportRoutes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -205,6 +206,10 @@ Route::domain('{school}.'.config('app.base_domain'))
             Route::middleware(['can:view-payslips', 'school.ready'])->group(function () {
                 Route::livewire('my-payslips', PayrollMyPayslips::class)->name('payroll.mine');
                 Route::get('payslips/{payslip}.pdf', [PayslipPdfController::class, 'one'])->whereNumber('payslip')->name('payroll.payslip');
+            });
+            // Transport (Sprint 16).
+            Route::middleware(['can:'.PermissionKey::TransportManage->value, 'school.ready'])->group(function () {
+                Route::livewire('transport/routes', TransportRoutes::class)->name('transport.routes');
             });
             Route::middleware(['can:view-payroll', 'school.ready'])->group(function () {
                 Route::livewire('payroll/pay', PayrollPayDetails::class)->name('payroll.pay');

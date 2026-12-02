@@ -37,10 +37,10 @@ it('creates a trial school with its levels', function () {
         ->levels_offered->all()->toBe([SchoolLevel::Primary, SchoolLevel::Jhs]);
 });
 
-it('seeds the nine default roles for the new school', function () {
+it('seeds the ten default roles for the new school', function () {
     $school = createSchool();
 
-    expect(Role::where('school_id', $school->id)->count())->toBe(9);
+    expect(Role::where('school_id', $school->id)->count())->toBe(10);
 });
 
 it('creates the first administrator in that school only', function () {
