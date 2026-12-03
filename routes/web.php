@@ -27,6 +27,7 @@ use App\Http\Controllers\StaffPushSubscriptionController;
 use App\Http\Controllers\StatementPdfController;
 use App\Http\Controllers\StudentImportTemplateController;
 use App\Http\Controllers\TimetablePdfController;
+use App\Http\Controllers\TransportReportController;
 use App\Livewire\Academic\CreateYear as CreateAcademicYear;
 use App\Livewire\Academic\Years as AcademicYears;
 use App\Livewire\Admissions\Applications as AdmissionApplications;
@@ -116,6 +117,7 @@ use App\Livewire\Timetable\Builder as TimetableBuilder;
 use App\Livewire\Timetable\PeriodTargets;
 use App\Livewire\Timetable\View as TimetableView;
 use App\Livewire\Transport\Bus as TransportBus;
+use App\Livewire\Transport\Reports as TransportReports;
 use App\Livewire\Transport\Riders as TransportRiders;
 use App\Livewire\Transport\Routes as TransportRoutes;
 use App\Livewire\Transport\Today as TransportToday;
@@ -215,6 +217,8 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('transport/routes', TransportRoutes::class)->name('transport.routes');
                 Route::livewire('transport/riders', TransportRiders::class)->name('transport.riders');
                 Route::livewire('transport/today', TransportToday::class)->name('transport.today');
+                Route::livewire('transport/reports', TransportReports::class)->name('transport.reports');
+                Route::get('transport/reports/{report}/export', TransportReportController::class)->whereIn('report', ['riders', 'trips', 'handovers'])->name('transport.reports.export');
             });
             Route::middleware(['can:ride-bus', 'school.ready'])->group(function () {
                 Route::livewire('transport/bus', TransportBus::class)->name('transport.bus');
