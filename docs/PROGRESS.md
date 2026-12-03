@@ -576,7 +576,7 @@ an optional event); a Bus section and "Not taking the bus today" in the parent a
 - [x] 2. Riders: pupils on a route and stop, seats checked, fee option ticked.
 - [x] 3. The trip: the attendant's phone screen and Transport today.
 - [x] 4. Parents: Bus section, not today, notices.
-- [ ] 5. Reports and downloads.
+- [x] 5. Reports and downloads.
 - [ ] 6. Demo, browser checks, full suite, summary.
 
 Done when:

@@ -2687,3 +2687,15 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   off the school bus", off until the school turns it on. Sent at once, like the gate's notice.
 - The children list loads the bus flag for all children in one query (the query-count test).
 
+## 2026-12-03 — Transport reports (Sprint 16, step 5)
+
+- **Transport → Transport reports** (transport.manage), three reports built as `ReportTable`s so
+  they show on screen and download as Excel or PDF through the existing `ReportExport`:
+  riders by route and stop (with "must be met" and the main contact's phone, plus seats by route),
+  the trip register for a period (rode, not here, back to school, marked, start and finish
+  times), and hand-overs and returns (afternoon only: pupils brought back to school, and pupils
+  who must be met with who they were handed to).
+- Figures at the top: riders, seats filled (the fuller trip of each route against its bus, so a
+  bus doing two rounds counts its seats once per route), trips and rides in the period, and
+  pupils brought back to school. Periods are a year or less; the default is the last 30 days.
+
