@@ -2699,3 +2699,16 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   bus doing two rounds counts its seats once per route), trips and rides in the period, and
   pupils brought back to school. Periods are a year or less; the default is the last 30 days.
 
+## 2026-12-05 — Demo transport (Sprint 16, step 6)
+
+- `DemoTransportSeeder` (run by `migrate:fresh --seed`): per demo school three buses and routes
+  with stops, drivers, a bus attendant login (`bus@{sub}.test`, the demo password) who runs Adenta –
+  East Legon, about one day pupil in nine riding (the demo parent's day children from Ritz
+  Junction, the Primary 4A child flagged "must be met" so the aunt's PIN hand-over can be tried),
+  ten past school days of trips (a few "not here", one pupil brought back to school, every
+  must-be-met drop-off with a named guardian), and one "not taking the bus" day ahead. Today's trips
+  are left for the demo user. A school that already has routes is left alone.
+- Past trips are written straight to the tables (not through `RunTrip`), so no notices are sent
+  for history.
+- Route stops are now logged too (log "transport"), closing a gap found in the final check.
+

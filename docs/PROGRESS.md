@@ -577,14 +577,14 @@ an optional event); a Bus section and "Not taking the bus today" in the parent a
 - [x] 3. The trip: the attendant's phone screen and Transport today.
 - [x] 4. Parents: Bus section, not today, notices.
 - [x] 5. Reports and downloads.
-- [ ] 6. Demo, browser checks, full suite, summary.
+- [x] 6. Demo, browser checks, full suite, summary.
 
 Done when:
 - [x] a "must be met" pupil is never dropped off without a named collector from their approved pickup list (tested)
 - [x] a bus never takes more riders than its seats (tested)
 - [x] parents see only their own children's bus (tested)
-- [ ] every change to routes and riders, and every drop-off or return to school, is in the activity log
-- [ ] local suite green
+- [x] every change to routes and riders, and every drop-off or return to school, is in the activity log
+- [x] local suite green (1,948 passed, 2 skipped, 5 Dec 2026)
 
 **STOP for review.**
 

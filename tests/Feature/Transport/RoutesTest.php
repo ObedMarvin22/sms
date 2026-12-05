@@ -9,6 +9,7 @@ use App\Livewire\Transport\Routes;
 use App\Models\Bus;
 use App\Models\BusRoute;
 use App\Models\FeeItem;
+use App\Models\RouteStop;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Validation\ValidationException;
@@ -61,7 +62,8 @@ it('saves a route with its stops in order, and keeps stops when edited', functio
 
     expect($route->stops->pluck('name')->all())->toBe(['Adenta Barrier', 'Ritz Junction'])
         ->and($route->stops->first()->morning_at)->toBe('06:30:00')
-        ->and(Activity::where(['log_name' => 'transport', 'subject_type' => BusRoute::class])->count())->toBe(1);
+        ->and(Activity::where(['log_name' => 'transport', 'subject_type' => BusRoute::class])->count())->toBe(1)
+        ->and(Activity::where(['log_name' => 'transport', 'subject_type' => RouteStop::class])->count())->toBe(2);
 
     $stops = $route->stops;
     saveRoute(['stops' => [
