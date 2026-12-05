@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             $this->call(DemoMeetingsSeeder::class); // a PTA meeting with booking open, and families booked
             $this->call(DemoHrSeeder::class); // staff files, leave and four weeks of sign-ins
             $this->call(DemoPayrollSeeder::class); // three months of payroll, a proprietor and a bursar login
+            $this->call(DemoTransportSeeder::class); // three bus routes, riders and two weeks of trips
         }
     }
 }
