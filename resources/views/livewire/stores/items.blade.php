@@ -69,7 +69,7 @@
                                         @elseif ($i->isLow())
                                             <flux:badge size="sm" color="amber">{{ __('Low') }}</flux:badge>
                                         @endif
-                                        <span class="font-medium tabular-nums text-zinc-900 dark:text-zinc-100">{{ number_format($i->on_hand) }}</span>
+                                        <button type="button" wire:click="openCard({{ $i->id }})" class="rounded font-medium tabular-nums text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:text-zinc-100 dark:decoration-zinc-600 dark:hover:decoration-zinc-300 dark:focus-visible:outline-zinc-100" aria-label="{{ __('Stock card for :item', ['item' => $i->label]) }}">{{ number_format($i->on_hand) }}</button>
                                     </span>
                                 </flux:table.cell>
                                 <flux:table.cell align="end" class="tabular-nums max-md:hidden">{{ $i->reorder_level ?: '—' }}</flux:table.cell>
@@ -131,5 +131,75 @@
                 <flux:button type="submit" variant="primary">{{ __('Save') }}</flux:button>
             </div>
         </form>
+    </flux:modal>
+
+    <flux:modal name="card" class="md:w-[44rem]">
+        @if ($card = $this->card())
+            <div class="flex flex-col gap-5" data-test="stock-card">
+                <div class="flex flex-wrap items-start justify-between gap-3 pe-8">
+                    <div>
+                        <flux:heading size="lg">{{ $card->label }}</flux:heading>
+                        <flux:text>{{ $card->category->name }} · {{ __(':count :unit in stock', ['count' => number_format($card->on_hand), 'unit' => $card->unit]) }} · {{ __('average cost :cost', ['cost' => \App\Support\Money\Money::pesewas($card->average_cost)->format()]) }}</flux:text>
+                    </div>
+                    @unless ($adjust['open'] ?? false)
+                        <div class="flex gap-2">
+                            <flux:button size="sm" icon="plus" wire:click="startAdjust('in')">{{ __('Add stock') }}</flux:button>
+                            <flux:button size="sm" icon="minus" wire:click="startAdjust('out')" :disabled="$card->on_hand <= 0">{{ __('Take out') }}</flux:button>
+                        </div>
+                    @endunless
+                </div>
+
+                @if ($adjust['open'] ?? false)
+                    @php $reasons = ($adjust['direction'] ?? '') === 'in' ? \App\Actions\Stores\AdjustStock::REASONS_IN : \App\Actions\Stores\AdjustStock::REASONS_OUT; @endphp
+                    <form wire:submit="saveAdjustment" class="flex flex-col gap-4 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-700 dark:bg-zinc-800/50" data-test="adjust-form">
+                        <flux:heading>{{ ($adjust['direction'] ?? '') === 'in' ? __('Add stock') : __('Take stock out') }}</flux:heading>
+                        <div class="grid gap-4 sm:grid-cols-3">
+                            <div>
+                                <flux:select wire:model="adjust.reason" :label="__('Reason')" :placeholder="__('Choose')">
+                                    @foreach ($reasons as $key => $label)<flux:select.option :value="$key">{{ $label }}</flux:select.option>@endforeach
+                                </flux:select>
+                                <flux:error name="reason" />
+                            </div>
+                            <div><flux:input wire:model="adjust.quantity" inputmode="numeric" :label="__('How many')" /><flux:error name="quantity" /></div>
+                            @if (($adjust['direction'] ?? '') === 'in')
+                                <div><flux:input wire:model="adjust.unit_cost" inputmode="decimal" :label="__('Cost each (GH₵)')" :placeholder="__('Average cost')" /><flux:error name="unit_cost" /></div>
+                            @endif
+                        </div>
+                        <div><flux:input wire:model="adjust.note" :label="__('Note')" :placeholder="__('What happened')" maxlength="150" /><flux:error name="note" /></div>
+                        <flux:text size="sm">{{ __('Deliveries from suppliers go under Goods received. An adjustment cannot be undone, only balanced by another one.') }}</flux:text>
+                        <div class="flex justify-end gap-2">
+                            <flux:button variant="ghost" wire:click="$set('adjust.open', false)">{{ __('Cancel') }}</flux:button>
+                            <flux:button type="submit" variant="primary">{{ __('Save') }}</flux:button>
+                        </div>
+                    </form>
+                @endif
+
+                @if ($this->movements()->isEmpty())
+                    <flux:text>{{ __('No stock has moved yet. Record a delivery under Goods received, or add opening stock here.') }}</flux:text>
+                @else
+                    <flux:table data-test="movements">
+                        <flux:table.columns>
+                            <flux:table.column>{{ __('Date') }}</flux:table.column>
+                            <flux:table.column>{{ __('What') }}</flux:table.column>
+                            <flux:table.column align="end">{{ __('In / out') }}</flux:table.column>
+                            <flux:table.column align="end">{{ __('Balance') }}</flux:table.column>
+                        </flux:table.columns>
+                        <flux:table.rows>
+                            @foreach ($this->movements() as $m)
+                                <flux:table.row :key="'m'.$m->id">
+                                    <flux:table.cell class="whitespace-nowrap tabular-nums">{{ $m->moved_on->format('j M Y') }}</flux:table.cell>
+                                    <flux:table.cell>
+                                        <span class="block text-zinc-900 dark:text-zinc-100">{{ $m->type->label() }}</span>
+                                        <span class="block text-xs text-zinc-500">{{ collect([$this->describe($m), $m->author?->name])->filter()->implode(' · ') }}</span>
+                                    </flux:table.cell>
+                                    <flux:table.cell align="end" @class(['tabular-nums font-medium', 'text-green-700 dark:text-green-400' => $m->quantity > 0, 'text-zinc-900 dark:text-zinc-100' => $m->quantity < 0])>{{ $m->quantity > 0 ? '+' : '−' }}{{ number_format(abs($m->quantity)) }}</flux:table.cell>
+                                    <flux:table.cell align="end" class="tabular-nums">{{ number_format($m->balance_after) }}</flux:table.cell>
+                                </flux:table.row>
+                            @endforeach
+                        </flux:table.rows>
+                    </flux:table>
+                @endif
+            </div>
+        @endif
     </flux:modal>
 </div>

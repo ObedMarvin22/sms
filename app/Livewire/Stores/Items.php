@@ -2,9 +2,12 @@
 
 namespace App\Livewire\Stores;
 
+use App\Actions\Stores\AdjustStock;
 use App\Actions\Stores\SaveStoreItem;
 use App\Enums\PermissionKey;
+use App\Models\StockMovement;
 use App\Models\StoreCategory;
+use App\Models\StoreDelivery;
 use App\Models\StoreItem;
 use App\Models\User;
 use App\Support\Money\Money;
@@ -39,6 +42,12 @@ class Items extends Component
 
     /** @var array<string, mixed> */
     public array $form = [];
+
+    /** The size whose stock card is open. */
+    public ?int $cardId = null;
+
+    /** @var array<string, mixed> */
+    public array $adjust = [];
 
     public function mount(): void
     {
@@ -137,6 +146,65 @@ class Items extends Component
         Flux::modal('item')->close();
         Flux::toast(variant: 'success', text: __('Item saved.'));
         unset($this->all, $this->categories, $this->groups, $this->figures);
+    }
+
+    #[Computed]
+    public function card(): ?StoreItem
+    {
+        return $this->cardId === null ? null : StoreItem::with('category')->find($this->cardId);
+    }
+
+    /**
+     * The open stock card's latest movements, newest first.
+     *
+     * @return Collection<int, StockMovement>
+     */
+    #[Computed]
+    public function movements(): Collection
+    {
+        return $this->cardId === null ? collect() : StockMovement::with(['source', 'author'])->where('store_item_id', $this->cardId)->orderByDesc('id')->limit(50)->get()->toBase();
+    }
+
+    public function openCard(int $id): void
+    {
+        $this->cardId = StoreItem::findOrFail($id)->id;
+        $this->resetErrorBag();
+        $this->adjust = ['open' => false, 'direction' => 'out', 'reason' => '', 'quantity' => '', 'unit_cost' => '', 'note' => ''];
+        unset($this->card, $this->movements);
+        Flux::modal('card')->show();
+    }
+
+    public function startAdjust(string $direction): void
+    {
+        $this->resetErrorBag();
+        $this->adjust = ['open' => true, 'direction' => $direction === 'in' ? 'in' : 'out', 'reason' => $direction === 'in' && $this->card()?->on_hand === 0 && $this->movements()->isEmpty() ? 'opening' : '', 'quantity' => '', 'unit_cost' => '', 'note' => ''];
+    }
+
+    public function saveAdjustment(AdjustStock $adjust): void
+    {
+        $item = $this->card();
+        abort_if($item === null, 404);
+        try {
+            $adjust->handle($this->user(), $item, $this->adjust);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+
+            return;
+        }
+        $this->adjust['open'] = false;
+        Flux::toast(variant: 'success', text: __('Stock adjusted.'));
+        unset($this->all, $this->groups, $this->figures, $this->card, $this->movements);
+    }
+
+    /**
+     * What a movement was, in a few words: the supplier for a delivery, else its note.
+     */
+    public function describe(StockMovement $m): string
+    {
+        return match (true) {
+            $m->source instanceof StoreDelivery => __('From :supplier', ['supplier' => $m->source->supplier]).($m->source->reference ? " · {$m->source->reference}" : ''),
+            default => $m->note ?? '',
+        };
     }
 
     public function clearFilters(): void
