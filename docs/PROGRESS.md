@@ -563,7 +563,7 @@ Done when:
 
 **STOP for review.**
 
-### Sprint 16 — school transport (started 2026-12-02, Obed's choice)
+### Sprint 16 — school transport (2026-12-02 to 2026-12-05, done)
 
 Choices (Obed, "Go" with the recommendations): a route charges an optional Transport fee item,
 ticked for its riders and billed like other optional items; `transport.manage` for the
@@ -588,3 +588,25 @@ Done when:
 
 **STOP for review.**
 
+### Sprint 17 — inventory and stores (started 2026-12-07, Obed's choice)
+
+Choices (Obed, "Go" with the recommendations): a pupil's purchase is charged to their fee account
+("Store: …"), or paid in cash at the counter (a charge and a receipt); a return reverses it;
+average cost; `stores.manage` (proprietor, administrator, bursar, the new Storekeeper role),
+`stores.request` for staff, `stores.approve` for the head and administrator; each size is its own
+item grouped under one name; one store per school; a daily low-stock email to the storekeeper and
+bursar, and a dashboard card.
+
+- [x] 1. Categories, items and sizes, prices, reorder levels; permissions and the Storekeeper role; the stock ledger.
+- [ ] 2. Goods received and adjustments.
+- [ ] 3. The counter: sales charged to the fee account or paid in cash; returns.
+- [ ] 4. Staff requests: ask, approve, issue, by department.
+- [ ] 5. Stock-take, low-stock email, reports and downloads, dashboard card.
+- [ ] 6. Demo, browser checks, full suite, summary.
+
+Done when:
+- [x] stock never goes below zero (tested)
+- [x] an item's quantity always equals the sum of its stock movements, which are never changed (tested)
+- [ ] a pupil's purchase is on their fee account and a return reverses it (tested)
+- [ ] every change to items, stock, sales and requests is in the activity log
+- [ ] local suite green

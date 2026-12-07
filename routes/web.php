@@ -105,6 +105,7 @@ use App\Livewire\Setup\Wizard as SetupWizard;
 use App\Livewire\Staff\File as StaffFile;
 use App\Livewire\Staff\Index as StaffIndex;
 use App\Livewire\Staff\TeachingAssignments as StaffTeachingAssignments;
+use App\Livewire\Stores\Items as StoreItems;
 use App\Livewire\Students\ClassList as StudentsClassList;
 use App\Livewire\Students\Import as StudentsImport;
 use App\Livewire\Students\Index as StudentsIndex;
@@ -212,6 +213,11 @@ Route::domain('{school}.'.config('app.base_domain'))
                 Route::livewire('my-payslips', PayrollMyPayslips::class)->name('payroll.mine');
                 Route::get('payslips/{payslip}.pdf', [PayslipPdfController::class, 'one'])->whereNumber('payslip')->name('payroll.payslip');
             });
+            // Inventory and stores (Sprint 17).
+            Route::middleware(['can:'.PermissionKey::StoresManage->value, 'school.ready'])->group(function () {
+                Route::livewire('stores/items', StoreItems::class)->name('stores.items');
+            });
+
             // Transport (Sprint 16).
             Route::middleware(['can:'.PermissionKey::TransportManage->value, 'school.ready'])->group(function () {
                 Route::livewire('transport/routes', TransportRoutes::class)->name('transport.routes');
