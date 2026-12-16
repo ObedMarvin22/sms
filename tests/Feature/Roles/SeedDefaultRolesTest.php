@@ -30,7 +30,7 @@ function rolesOf(School $school): array
         ->all();
 }
 
-it('creates the ten default roles with their default permissions', function () {
+it('creates the eleven default roles with their default permissions', function () {
     $this->seed->handle($this->schoolA);
 
     $expected = collect(RoleKey::cases())
@@ -66,7 +66,7 @@ it('creates each permission once, shared by all schools', function () {
 it('gives each school its own copy of the roles', function () {
     $this->seed->handle($this->schoolA);
 
-    expect(rolesOf($this->schoolA))->toHaveCount(10)
+    expect(rolesOf($this->schoolA))->toHaveCount(11)
         ->and(rolesOf($this->schoolB))->toBe([]);
 });
 
@@ -78,7 +78,7 @@ it('is safe to run again and keeps a school\'s own edits', function () {
 
     $this->seed->handle($this->schoolA);
 
-    expect(Role::where('school_id', $this->schoolA->id)->count())->toBe(10)
+    expect(Role::where('school_id', $this->schoolA->id)->count())->toBe(11)
         ->and(rolesOf($this->schoolA)['bursar'])->not->toContain('payments.record');
 });
 
