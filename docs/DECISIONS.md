@@ -2733,3 +2733,18 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   zero, keeps `on_hand` (a cached sum of the movements) and the average cost (choice B), and
   records the balance after each movement. Costs are pesewas per unit; stock coming in at a cost
   moves the average, everything else moves at the current average.
+
+## 2026-12-07 — Goods received and adjustments (Sprint 17, step 2)
+
+- **Stores → Goods received:** a delivery is the supplier, their invoice or waybill number, the
+  day it came in (today or in the past year) and its lines (item, quantity, cost of one). The
+  lines are the delivery's stock movements (source = the delivery), not a second table, so the
+  ledger stays the only record of stock. All lines are saved or none. Picking an item fills the
+  cost with its average cost as a starting point.
+- A delivery is never changed or deleted (like the ledger); a mistake is put right with an
+  adjustment, which keeps the history honest.
+- **Adjustments** live on each size's **stock card** (open it from the stock figure on Store
+  items), beside its movements and running balance. Adding: opening stock, found, other. Taking
+  out: damaged, lost or stolen, expired, other. "Other" needs a note; the reason and note are kept
+  on the movement. Stock added may carry a cost (opening stock usually does), otherwise it comes in
+  at the average cost.

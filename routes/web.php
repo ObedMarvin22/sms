@@ -105,6 +105,7 @@ use App\Livewire\Setup\Wizard as SetupWizard;
 use App\Livewire\Staff\File as StaffFile;
 use App\Livewire\Staff\Index as StaffIndex;
 use App\Livewire\Staff\TeachingAssignments as StaffTeachingAssignments;
+use App\Livewire\Stores\Deliveries as StoreDeliveries;
 use App\Livewire\Stores\Items as StoreItems;
 use App\Livewire\Students\ClassList as StudentsClassList;
 use App\Livewire\Students\Import as StudentsImport;
@@ -216,6 +217,7 @@ Route::domain('{school}.'.config('app.base_domain'))
             // Inventory and stores (Sprint 17).
             Route::middleware(['can:'.PermissionKey::StoresManage->value, 'school.ready'])->group(function () {
                 Route::livewire('stores/items', StoreItems::class)->name('stores.items');
+                Route::livewire('stores/deliveries', StoreDeliveries::class)->name('stores.deliveries');
             });
 
             // Transport (Sprint 16).

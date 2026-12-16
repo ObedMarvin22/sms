@@ -598,7 +598,7 @@ item grouped under one name; one store per school; a daily low-stock email to th
 bursar, and a dashboard card.
 
 - [x] 1. Categories, items and sizes, prices, reorder levels; permissions and the Storekeeper role; the stock ledger.
-- [ ] 2. Goods received and adjustments.
+- [x] 2. Goods received and adjustments.
 - [ ] 3. The counter: sales charged to the fee account or paid in cash; returns.
 - [ ] 4. Staff requests: ask, approve, issue, by department.
 - [ ] 5. Stock-take, low-stock email, reports and downloads, dashboard card.
