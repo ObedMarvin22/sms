@@ -2712,3 +2712,24 @@ Obed chose the recommended options for Sprint 9 (listed in PROGRESS.md). For col
   for history.
 - Route stops are now logged too (log "transport"), closing a gap found in the final check.
 
+## 2026-12-07 — Store items and the stock ledger (Sprint 17, step 1)
+
+- **Permissions:** `stores.manage` (items, stock, counter, issuing: proprietor, administrator,
+  bursar, Storekeeper), `stores.request` (asking the store: every staff role except gate and bus
+  staff) and `stores.approve` (approving requests: proprietor, headteacher, administrator). Manage
+  and approve are sensitive (money and approvals). Added to existing schools by a migration, like
+  transport. A third permission for approving was needed so the head can approve without running
+  the store.
+- **Storekeeper role** without required two-factor, like gate and bus staff: SPEC section 5 names
+  the four roles that need it. Open for Obed: the storekeeper takes cash at the counter, so it may
+  belong on that list.
+- **Sizes are rows (choice D):** each size is its own `store_items` row sharing the item's name,
+  category and unit; the form saves them together. Unique per school on name + size (size '' for
+  an item without sizes). A size with stock history cannot be removed, only marked not stocked.
+- **Categories** are typed with suggestions and created on first use, rather than a separate
+  settings screen.
+- **Stock ledger:** `stock_movements` is append-only (changes and deletes throw, like the fee
+  ledger). `StockLedger::post()` is the only writer: it locks the item row, refuses to go below
+  zero, keeps `on_hand` (a cached sum of the movements) and the average cost (choice B), and
+  records the balance after each movement. Costs are pesewas per unit; stock coming in at a cost
+  moves the average, everything else moves at the current average.

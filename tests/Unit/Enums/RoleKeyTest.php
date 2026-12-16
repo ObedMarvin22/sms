@@ -8,7 +8,7 @@ use App\Enums\RoleKey;
 it('keeps the stored role names', function () {
     expect(array_column(RoleKey::cases(), 'value'))->toBe([
         'proprietor', 'headteacher', 'administrator', 'bursar', 'class_teacher',
-        'subject_teacher', 'house_master', 'gate_staff', 'bus_attendant', 'parent',
+        'subject_teacher', 'house_master', 'gate_staff', 'bus_attendant', 'storekeeper', 'parent',
     ]);
 });
 
@@ -18,7 +18,7 @@ it('keeps the stored permission names', function () {
         'attendance.take', 'attendance.edit_locked', 'grades.enter', 'grades.approve',
         'fees.manage', 'payments.record', 'finance.view', 'messages.parents',
         'announcements.send', 'pickup.release', 'pickup.restrict', 'boarding.manage',
-        'exeat.approve', 'admissions.manage', 'audit.view', 'analytics.view', 'hr.manage', 'leave.approve', 'payroll.manage', 'payroll.approve', 'transport.manage', 'transport.board', 'portal.children',
+        'exeat.approve', 'admissions.manage', 'audit.view', 'analytics.view', 'hr.manage', 'leave.approve', 'payroll.manage', 'payroll.approve', 'transport.manage', 'transport.board', 'stores.manage', 'stores.request', 'stores.approve', 'portal.children',
     ]);
 });
 
@@ -56,6 +56,6 @@ it('marks money, approval and admin permissions as sensitive', function () {
     expect($sensitive)->toBe([
         'settings.manage', 'roles.manage', 'staff.manage', 'attendance.edit_locked', 'grades.approve',
         'fees.manage', 'payments.record', 'finance.view', 'pickup.restrict', 'audit.view', 'hr.manage', 'leave.approve',
-        'payroll.manage', 'payroll.approve',
+        'payroll.manage', 'payroll.approve', 'stores.manage', 'stores.approve',
     ]);
 });

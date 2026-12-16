@@ -19,6 +19,7 @@ enum RoleKey: string
     case HouseMaster = 'house_master';
     case GateStaff = 'gate_staff';
     case BusAttendant = 'bus_attendant';
+    case Storekeeper = 'storekeeper';
     case Parent = 'parent';
 
     public function label(): string
@@ -33,6 +34,7 @@ enum RoleKey: string
             self::HouseMaster => 'House master / mistress',
             self::GateStaff => 'Gate / pickup staff',
             self::BusAttendant => 'Bus attendant / driver',
+            self::Storekeeper => 'Storekeeper',
             self::Parent => 'Parent / Guardian',
         };
     }
@@ -69,6 +71,7 @@ enum RoleKey: string
                 P::HrManage, P::LeaveApprove,
                 P::PayrollManage, P::PayrollApprove,
                 P::TransportManage, P::TransportBoard,
+                P::StoresManage, P::StoresRequest, P::StoresApprove,
             ],
             self::Headteacher => [
                 P::SettingsManage, P::RolesManage, P::StaffManage,
@@ -84,6 +87,7 @@ enum RoleKey: string
                 P::AnalyticsView,
                 P::LeaveApprove,
                 P::TransportManage,
+                P::StoresRequest, P::StoresApprove,
             ],
             self::Administrator => [
                 P::SettingsManage, P::RolesManage, P::StaffManage,
@@ -96,11 +100,13 @@ enum RoleKey: string
                 P::AnalyticsView,
                 P::HrManage,
                 P::TransportManage,
+                P::StoresManage, P::StoresRequest, P::StoresApprove,
             ],
             self::Bursar => [
                 P::StudentsView,
                 P::FeesManage, P::PaymentsRecord, P::FinanceView,
                 P::PayrollManage,
+                P::StoresManage, P::StoresRequest,
             ],
             self::ClassTeacher => [
                 P::StudentsView,
@@ -108,23 +114,29 @@ enum RoleKey: string
                 P::GradesEnter,
                 P::MessagesParents, P::AnnouncementsSend,
                 P::PickupRelease,
+                P::StoresRequest,
             ],
             self::SubjectTeacher => [
                 P::StudentsView,
                 P::GradesEnter,
                 P::MessagesParents,
+                P::StoresRequest,
             ],
             self::HouseMaster => [
                 P::StudentsView,
                 P::MessagesParents,
                 P::PickupRelease,
                 P::BoardingManage, P::ExeatApprove,
+                P::StoresRequest,
             ],
             self::GateStaff => [
                 P::PickupRelease,
             ],
             self::BusAttendant => [
                 P::TransportBoard,
+            ],
+            self::Storekeeper => [
+                P::StoresManage, P::StoresRequest,
             ],
             self::Parent => [
                 P::PortalChildren,

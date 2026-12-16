@@ -34,6 +34,9 @@ enum PermissionKey: string
     case PayrollApprove = 'payroll.approve'; // approving the monthly payroll (Sprint 15)
     case TransportManage = 'transport.manage'; // routes, buses, riders, reports (Sprint 16)
     case TransportBoard = 'transport.board'; // marking pupils on and off a bus (Sprint 16)
+    case StoresManage = 'stores.manage'; // store items, stock, counter sales, issuing (Sprint 17)
+    case StoresRequest = 'stores.request'; // asking the store for items for a department (Sprint 17)
+    case StoresApprove = 'stores.approve'; // approving staff requests to the store (Sprint 17)
     case PortalChildren = 'portal.children';
 
     /**
@@ -48,6 +51,7 @@ enum PermissionKey: string
             self::FeesManage, self::PaymentsRecord, self::FinanceView,
             self::PickupRestrict, self::AuditView, self::HrManage, self::LeaveApprove,
             self::PayrollManage, self::PayrollApprove,
+            self::StoresManage, self::StoresApprove,
         ], true);
     }
 }
